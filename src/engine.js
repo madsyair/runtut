@@ -161,7 +161,7 @@ export class Engine {
       for (const i of r.issues) { if (i.rule === 'indonesian') { if (told || indo) continue; told = true; } all.push({ ...i, start: i.start + p.start + lead, end: i.end + p.start + lead }); }
     }
     this.old = this.cache; this.cache = new Map();
-    const terms = repeated(all); let issues = all.filter(i => !TYPO.has(i.rule) || !terms.has(i.text.toLowerCase()));
+    const terms = repeated(all); let issues = all.filter(i => !TYPO.has(i.rule) || !terms.has(i.text.toLowerCase())); issues = surnames(source, issues);
     const doc = documentChecks(text, cleaned, { refAt, refEnd, lists, dialect: opts.dialect || 'us', latex, field, words: this.id?.rules });
     issues = dedupe(issues.concat(doc.issues.map(i => ({ ...i, doc: true }))));
     if (text !== source) issues.forEach(i => { if (i.text === text.slice(i.start, i.end)) i.text = source.slice(i.start, i.end); });
@@ -171,6 +171,13 @@ export class Engine {
 }
 const TYPO = new Set(['SpellCheck', 'ejaan']);
 // An unknown word used three times or more is a term, unless a known word is only one slip away ("seperate").
+// A capitalised word at the start of a sentence is the name of an author when a citation goes with it, when the same word stands with a capital inside a sentence, or when it opens an entry of the reference list.
+const CITED = /^(?:['’]s?)?(?:,? et al|,? (?:and|&) (?:\p{Lu}|(?:his |her |their )?(?:colleagues|co-?workers|co-?authors|associates|collaborators))|, \p{Lu}[\p{L}'’-]+(?:,| and | & )|,? ?[[(] ?(?:\d|see |e\.g))/u, SAYS = /^ (?:argue|propose|show|prove|suggest|introduce|claim|report|demonstrate|describe|define|note|observe|observ|develop|extend|conclude|find|found|write|wrote|call|assert|maintain|present|derive|establish|analy[sz]e|use|consider|discuss|examine|investigate|estimate|criticize|criticise|distinguish)(?:s|d|ed)?\b/;
+function surnames(s, issues) {
+  const at = issues.filter(i => (i.rule === 'SpellCheck' || i.rule === 'variant') && /^\p{Lu}\p{Ll}/u.test(i.text)); if (!at.length) return issues; const drop = new Set();
+  for (const i of at) { const w = i.text.replace(/['’]s$/, ''), next = s.slice(i.start + w.length, i.start + w.length + 60); if (CITED.test(next) || new RegExp(`[\\p{Ll}\\d,;(&] \\(?${w}(?![\\p{L}])|(?:^|\\n)\\s*(?:\\[?\\d+[\\].]\\s*)?${w},? (?:\\p{Lu}\\.|\\p{Lu}{1,3}[,. ])`, 'u').test(s)) drop.add(i); else if (i.rule === 'SpellCheck' && SAYS.test(next) && !misspelt(w)) { i.fix = []; i.sev = 1; } }
+  return issues.filter(i => !drop.has(i));
+}
 function joined(s, latex) {
   if (!s.includes('\n')) return s; const L = s.split('\n'); let out = L[0], last = L[0];
   for (let i = 1; i < L.length; i++) { const x = L[i], m = /^[ \t]*(?=[a-z])/.exec(x), end = out.length - out.trimEnd().length; 

@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 11, 1 Januari 2027, sesudah putaran 10 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 12, 1 Januari 2027, sesudah putaran 11 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -50,7 +50,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | C# → panel | `selesai` | run, lengkap atau dibatalkan, ragam terbanyak, jumlah yang dilewati per alasan |
    | C# → panel | `berubah` | run, id, hash baru, teks baru, atau hilang; `baru` untuk paragraf tambahan dengan id sebelumnya |
    | panel → C# | `pilih` | permintaan, run, id, hash, awal, akhir |
-   | panel → C# | `ganti` | permintaan, run, id, hash, awal, akhir, teks lama, teks baru |
+   | panel → C# | `ganti` | permintaan, waktu kirim (milidetik sejak 1970), run, id, hash, awal, akhir (satuan UTF-16 dalam teks bersih), teks lama, teks baru |
    | panel → C# | `tandaiInggris` | permintaan, ragam, lingkup (pilihan atau seluruh dokumen) |
    | panel → C# | `tambahKata`, `hapusKata`, `abaikanAturan`, `pulihkanAturan`, `ubahSetelan` | permintaan, satu perubahan |
    | C# → panel | `jawab` | permintaan, berhasil, atau kode alasan |
@@ -125,7 +125,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 9. **Mengganti.** Sebelum mengganti, paragraf dibaca ulang; hash harus sama. Hanya huruf yang berbeda yang diganti, dalam satu `UndoRecord`, jadi miring dan tebal tetap dan Track Changes dihormati. **Sesudahnya** C# membaca ulang paragraf itu, menghitung hash baru, dan mengirim `berubah`; panel menggeser posisi saran lain dan memeriksa ulang paragraf itu, sehingga saran kedua di paragraf yang sama tetap dapat dipakai. Alasan penolakan mengikuti tabel kode di nomor 4. `revisi` hanya dipakai bila di dalam huruf yang akan diganti ada potongan terhapus, potongan yang dipindah, atau batas sebuah revisi; seluruhnya di dalam satu sisipan terlacak boleh diganti.
 10. **Pemeriksaan tingkat dokumen** (singkatan, keseragaman ejaan, sitasi terhadap daftar pustaka, melewati daftar pustaka) sama dengan LibreOffice. Fungsi `tidy`, `reference`, `back`, dan `DO.doc` dipindahkan dari `libreoffice/mesin.mjs` ke `src/dokumen.js` dan dipakai keduanya. Berjalan otomatis sesudah semua paragraf selesai dan diulang 2 detik sesudah penggantian terakhir. Pemeriksaan mendalam dan "Susun ulang" tidak termasuk versi Word pertama; keduanya ada di halaman luring.
 11. **Setelan dan kamus** disimpan C# di `%LOCALAPPDATA%\Runtut\setelan.json` (ditulis ke berkas sementara lalu diganti; isi rusak kembali ke bawaan). Naskah tidak pernah ditulis. Pilihan "Abaikan" untuk satu tempat berlaku sampai panel ditutup; "Abaikan aturan ini" disimpan.
-12. **Keadaan selalu terlihat.** "Belum diperiksa"; "Diperiksa 14.32, 212 paragraf"; "3 paragraf berubah, belum diperiksa". Pemicunya hanya tombol. Jumlah perubahan dihitung saat panel mendapat fokus: mula-mula jumlah paragraf dan akhir dokumen, lalu hash dalam putaran 40 milidetik.
+12. **Keadaan selalu terlihat.** "Belum diperiksa"; "Diperiksa 14.32, 212 paragraf"; "3 paragraf berubah, belum diperiksa". Pemicunya tombol, dan perubahan `bidang` atau `ragam` di panel itu sendiri; panel lain hanya menandai "Belum diperiksa". Jumlah perubahan dihitung saat panel mendapat fokus: mula-mula jumlah paragraf dan akhir dokumen, lalu hash dalam putaran 40 milidetik.
 13. Ejaan biasa dilipat menjadi "Ejaan (n), sudah ditandai Word". Pemeriksa bawaan Word tidak dimatikan.
 14. Worker yang diam lebih dari 25 detik dijalankan ulang, dan paragraf penyebabnya dilewati. Paragraf di atas 10.000 karakter dilewati.
 15. **Papan tik dan pembaca layar.** Tombol pita "Periksa" (punya KeyTip) membuka panel dan memindahkan fokus ke sana. Tab berpindah antarsaran; Enter pada saran memilih katanya di Word dan fokus tetap di panel; Enter sekali lagi atau Esc berpindah ke Word. Sesudah `ganti`, fokus ke saran berikutnya. Satu baris `role=status` untuk kemajuan (paling sering tiap 5 detik), penolakan, dan jumlah saran. Bahasa panel mengikuti `setelan.json` (bawaan: bahasa tampilan Word, Indonesia atau Inggris); semua teks pada tabel di atas disimpan dalam dua bahasa di satu berkas.
