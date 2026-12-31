@@ -65,9 +65,15 @@ try:
     ps = menu.paragraphs(doc); ok('all paragraphs, note and table included', any('note' in a for a, b, c in ps) and any(a == 'She go home.' for a, b, c in ps), [a for a, b, c in ps])
     P = L.Pemeriksa(ctx); mine = lambda t, props=(): [(L.text_at(t, {'a': e.nErrorStart, 'b': e.nErrorStart + e.nErrorLength}), e.aRuleIdentifier) for e in P.doProofreading('1', t, US, 0, len(t), props).aErrors]
     first = ps[[i for i, a in enumerate(ps) if a[0].startswith('We has')][0]][0]; until(lambda: mine(first)); ok('around a note', [a for a, b in mine(first)] == ['has', 'go'], (first, mine(first)))
-    menu.check(); until(lambda: any('checked at' in s for s in said)); ok('document check answers', any('checked at' in s for s in said), said)
+    menu.check(); until(lambda: any('Checked at' in s for s in said)); ok('document check answers', any('Checked at' in s for s in said), said)
     line = [a for a, b, c in ps if a.startswith('Table')][0]; ok('spelling variant across the document', ('colour', 'variant') in mine(line), mine(line)); ok('a repeated unknown word is a term', 'irigators' not in str(mine(line)), mine(line))
     cite = [a for a, b, c in ps if 'Jones' in a][0]; ok('citation without a reference', any('Jones' in a for a, b in mine(cite)), mine(cite)); ref = [a for a, b, c in ps if 'We has datas' in a][0]; ok('reference list is left alone', mine(ref) == [], mine(ref))
+    # an accepted suggestion keeps the other marks of the paragraph; another document keeps its own
+    both = 'The colour of this sample was recorded in the first survey (Jones, 2019), and it was compared with the reports of Lee (2021).'; D = lambda *a: L.whole(*a[:2], L.G['key'](a[1]))[0]
+    e = {'uid': 'A', 'keys': {L.G['key'](both)}, 'extra': {L.G['key'](both): [{'a': 4, 'b': 10, 'rule': 'variant'}, {'a': 60, 'b': 71, 'rule': 'cite-missing'}]}, 'refs': set(), 'terms': {'zorbals'}, 'last': ''}; e['old'] = [(both.encode('utf-16-le'), e['extra'][L.G['key'](both)])]
+    L.G['docs'].append(e); ok('marks of the document', len(D('77', both)) == 2); step = both.replace('colour', 'color'); ok('kept after a change', D('77', step) == [{'a': 59, 'b': 70, 'rule': 'cite-missing'}], D('77', step))
+    step = step.replace('was recorded', 'were recorded'); ok('and after the next', [i['a'] for i in D('77', step)] == [60], D('77', step)); ok('not in another document', D('78', step) == [] and L.whole('78', 'The zorbals were counted in that document only once.', 'x')[2] == ()); L.G['docs'].remove(e)
+    ok('odd settings files', L.valid(None, ['general']) == L.valid([], ['general']) == L.DEFAULT and L.valid({'words': [1, None, 'a'], 'field': 'x', 'explain': 'zz'}, ['general']) == dict(L.DEFAULT, words=['a']))
     menu.mark(True); langs = {b.Language for a, b, c in menu.paragraphs(doc) if a.strip()}; ok('mark as English', langs == {'en'}, langs)
     doc.UndoManager.undo(); langs = {b.Language for a, b, c in menu.paragraphs(doc) if a.strip()}; ok('one undo takes it back', 'en' in langs, langs)
     said.clear(); menu.status(); ok('status', 'Active' in said[-1] and 'without internet' in said[-1], said)
@@ -75,8 +81,13 @@ try:
     ok('settings are kept', '"economics"' in open(L.G['user'] + '/setelan.json').read() and 'We has' not in open(L.G['user'] + '/setelan.json').read()); until(lambda: mine('He go home.'))
     ok('explanations in Indonesian', 'tidak sesuai' in P.doProofreading('1', 'He go home.', US, 0, 11, ()).aErrors[0].aFullComment)
 
+    doc.setPropertyValue('RecordChanges', True); said.clear(); menu.status(); ok('recorded changes are named', 'recorded changes' in said[-1], said); doc.setPropertyValue('RecordChanges', False)
+    two = make('com.sun.star.frame.Desktop').loadComponentFromURL('private:factory/swriter', '_blank', 0, ()); two.StyleFamilies.getByName('ParagraphStyles').getByName('Standard').CharLocale = ID; two.Text.setString('The colour of the sample was red.\nThe color of the other sample was blue.')
+    menu.document = lambda: two; said.clear(); n = len(L.G['docs']); menu.check(); ok('the check goes on after “mark as English”', until(lambda: any('Checked at' in s for s in said)) and len(L.G['docs']) == n + 1, said); two.close(True); menu.document = lambda: doc
+    limits = open('/proc/%d/limits' % L.G['mesin'].proc.pid).read(); ok('no core file', any(l.startswith('Max core file size') and l.split()[4] == l.split()[5] == '0' for l in limits.splitlines()))
+
     # the engine dies
-    M = L.G['mesin']; fired = []; M.again = lambda: fired.append(1); M.paragraph('Start again, he go home.', [], [], 'general', 'us'); until(lambda: M.state()['ready'])
+    M = L.G['mesin']; fired = []; M.again = lambda: fired.append(1); M.stop(); t = time.time(); ok('the first paragraph waits for the engine', (M.paragraph('Start again, he go home.', [], [], 'general', 'us') or {}).get('issues'), time.time() - t); until(lambda: M.state()['ready'])
     os.kill(M.proc.pid, signal.SIGKILL); until(lambda: not M.proc); ok('starts again by itself', until(lambda: M.paragraph('After it stopped, he go home.', [], [], 'general', 'us')) is not None)
     os.kill(M.proc.pid, signal.SIGSTOP); s = M.proc.pid; t = time.time(); M.paragraph('Now it hangs.', [], [], 'general', 'us'); ok('waits half a second at most', time.time() - t < .8); ok('a hanging engine is replaced', until(lambda: not M.proc or M.proc.pid != s, 9)); ok('the paragraph is not tried again', (M.paragraph('Now it hangs.', [], [], 'general', 'us') or {}).get('skip') == 'long'); ok('LibreOffice is asked to check again', until(lambda: fired))
     M.stop(); before = subprocess.run(['pgrep', '-cf', T], capture_output=True, text=True).stdout

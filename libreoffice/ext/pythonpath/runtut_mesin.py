@@ -2,7 +2,7 @@
 # Manuscript text is only sent to that process: it is never logged, stored or written, and the answers are kept under a hash.
 import collections, hashlib, json, os, queue, shutil, stat, subprocess, sys, threading, time
 
-WAIT, LIMIT, LIMIT_DOC, LIMIT_LOAD, IDLE, RESTARTS, LONGEST = 0.4, 5.0, 120.0, 40.0, 900.0, 3, 10000
+WAIT, WAIT_LOAD, LIMIT, LIMIT_DOC, LIMIT_LOAD, IDLE, RESTARTS, LONGEST = 0.4, 6.0, 5.0, 120.0, 40.0, 900.0, 3, 10000
 
 
 def key(*parts):
@@ -30,9 +30,19 @@ class Mesin:
                 os.chmod(exe, os.stat(exe).st_mode | stat.S_IXUSR | stat.S_IRUSR)
             except OSError:                                          # installed for all users, read only: keep a copy of our own
                 own = os.path.join(self.spare, 'node-' + key(exe, os.path.getsize(exe))[:12])
-                if not os.path.isfile(own):
-                    os.makedirs(self.spare, mode=0o700, exist_ok=True)
-                    part = '%s.%d' % (own, os.getpid()); shutil.copyfile(exe, part); os.chmod(part, 0o700); os.replace(part, own)
+                if not os.path.isfile(own) or os.path.getsize(own) != os.path.getsize(exe):
+                    os.makedirs(self.spare, mode=0o700, exist_ok=True); part = '%s.%d' % (own, os.getpid())
+                    try:
+                        shutil.copyfile(exe, part); os.chmod(part, 0o700); os.replace(part, own)
+                    finally:
+                        if os.path.exists(part):                     # the disk is full
+                            os.remove(part)
+                for old in os.listdir(self.spare):                   # copies of earlier versions, about 120 MB each
+                    if old.startswith('node-') and old != os.path.basename(own):
+                        try:
+                            os.remove(os.path.join(self.spare, old))
+                        except OSError:
+                            pass
                 exe = own
         return exe
 
@@ -47,6 +57,10 @@ class Mesin:
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=self.folder, env=env, close_fds=True, **more)
         except OSError:
             self.off = 'start'; return
+        try:                                                         # Linux: no memory image on the disk if the process crashes
+            import resource; resource.prlimit(self.proc.pid, resource.RLIMIT_CORE, (0, 0))
+        except (ImportError, AttributeError, OSError, ValueError):
+            pass
         self.ready = False; self.since = self.used = time.monotonic(); out = queue.Queue()
         self.out = out
         threading.Thread(target=self._write, args=(self.proc, out), daemon=True).start()
@@ -130,7 +144,7 @@ class Mesin:
                 self.failures += 1
                 if lost and was and lost[0]['key']:
                     self.bad.add(lost[0]['key'])                     # the text it stopped on is not tried again
-                if self.failures > RESTARTS:
+                if self.failures >= RESTARTS:
                     self.off = 'crash'
             if lost and not self.off:
                 self.fire_at = time.monotonic() + .3                 # the others are asked for again
@@ -183,9 +197,10 @@ class Mesin:
                 return None
             p = next((p for p in self.pending.values() if p['key'] == k), None) or self._send(
                 {'do': 'para', 'text': text, 'notes': notes, 'fields': fields, 'field': field, 'dialect': dialect}, k, LIMIT)
-            if not self.ready:
-                p['late'] = True; return None
-        p['event'].wait(WAIT)
+            loading = not self.ready; wait = WAIT
+            if loading:                                              # once, a few seconds: the spelling dialog (F7) does not ask a second time
+                wait = max(0.0, self.since + WAIT_LOAD - time.monotonic())
+        p['event'].wait(wait)
         with self.lock:
             if k in self.cache:
                 self.seen.add(k); return self.cache[k]

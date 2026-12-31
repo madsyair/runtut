@@ -69,6 +69,7 @@ export class Engine {
       if (rule === 'SpellCheck' || (rule === 'OxfordComma' && this.gb) || (kind === 'Repetition' && /^(?:had had|that that)$/i.test(cur))) continue;
       if (rule === 'AnA' && /^\s+[a-z]?[a-z]*[A-Z\d]/.test(text.slice(b)) && /^\s+(?:[A-Za-z][a-z]*[A-Z\d]|[a-z]\w*[A-Z\d])/.test(text.slice(b))) continue;      // HbA1c, mRNA: read letter by letter or not, only the author knows
       if (rule === 'AnA' && cur === 'A' && /\S\s+$/.test(text.slice(0, a)) && !/[.!?:]["”’)]*\s+$/.test(text.slice(0, a))) continue;
+      if (rule === 'ThereIsAgreement' && /^['’]/.test(text.slice(b))) continue;      // there is students' work
       if (rule === 'HowTo' && !/^\s+(?:use|make|do|apply|get|solve|find|build|write|calculate|compute|measure|create|develop|improve|determine|implement)\s+(?:the|a|an|this|these|those|it|them|our|their)\b/i.test(text.slice(b))) continue;
       if (rule === 'AnA' && /[(\[]$/.test(text.slice(0, a))) continue;
       let fix = l.suggestions().slice(0, 3).map(s => s.kind() === 1 ? '' : s.kind() === 2 ? cur + s.get_replacement_text() : s.get_replacement_text()).filter(x => x !== cur);

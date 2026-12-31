@@ -15,10 +15,10 @@ T = {
     'off_crash': ('The checker stopped several times. Nothing is being checked now.', 'Pemeriksa beberapa kali terhenti. Naskah sekarang tidak diperiksa.'),
     'retry': ('Start it again?', 'Jalankan lagi?'),
     'loading': ('The checker is loading. Marks appear in a few seconds.', 'Pemeriksa sedang dimuat. Tandanya muncul beberapa detik lagi.'),
-    'active': ('Active. {n} paragraphs checked since LibreOffice was opened.', 'Aktif. {n} paragraf sudah diperiksa sejak LibreOffice dibuka.'),
-    'waiting': ('{n} paragraphs are still waiting.', '{n} paragraf masih menunggu.'),
+    'active': ('Active. Paragraphs checked since LibreOffice was opened: {n}.', 'Aktif. {n} paragraf sudah diperiksa sejak LibreOffice dibuka.'),
+    'waiting': ('Paragraphs still waiting: {n}.', '{n} paragraf masih menunggu.'),
     'idle': ('Ready. No English paragraph has been checked yet.', 'Siap. Belum ada paragraf berbahasa Inggris yang diperiksa.'),
-    'skipped': ('{n} paragraphs were skipped because they are very long or could not be read.', '{n} paragraf dilewati karena sangat panjang atau tidak bisa dibaca.'),
+    'skipped': ('Skipped because they are very long or could not be read: {n} (paragraphs).', '{n} paragraf dilewati karena sangat panjang atau tidak bisa dibaca.'),
     'other': ('Another grammar checker ({x}) is chosen for English, so Runtut is not used. Use Runtut for English instead?', 'Pemeriksa tata bahasa lain ({x}) dipilih untuk bahasa Inggris, jadi Runtut tidak dipakai. Pakai Runtut untuk bahasa Inggris?'),
     'none': ('Runtut is not switched on for English. Switch it on?', 'Runtut belum dinyalakan untuk bahasa Inggris. Nyalakan?'),
     'auto': ('Checking as you type is switched off, so no marks can appear. Switch it on?', 'Pemeriksaan saat mengetik sedang dimatikan, jadi tandanya tidak bisa muncul. Nyalakan?'),
@@ -28,9 +28,10 @@ T = {
     'nodoc': ('Open a text document first.', 'Buka dokumen teks lebih dahulu.'),
     'noenglish': ('No paragraph in this document is marked as English, so nothing was checked. Mark the text as English now?', 'Tidak ada paragraf yang bertanda bahasa Inggris, jadi tidak ada yang diperiksa. Tandai teksnya sebagai bahasa Inggris sekarang?'),
     'failed': ('The document could not be checked as a whole. Paragraphs are still checked one by one.', 'Dokumen gagal diperiksa secara utuh. Paragraf tetap diperiksa satu per satu.'),
-    'done': ('{w} words in {n} English paragraphs checked at {t}.', '{w} kata dalam {n} paragraf berbahasa Inggris diperiksa pukul {t}.'),
-    'found': ('{n} suggestions concern the document as a whole. They are underlined in the text; right-click to see them.', '{n} saran menyangkut dokumen secara utuh. Letaknya digarisbawahi di naskah; klik kanan untuk membacanya.'),
+    'done': ('Checked at {t}: {w} words, English paragraphs: {n}.', '{w} kata dalam {n} paragraf berbahasa Inggris diperiksa pukul {t}.'),
+    'found': ('Suggestions about the document as a whole: {n}. They are underlined in the text, together with the suggestions for each sentence. Right-click an underlined word to read them.', 'Saran yang menyangkut dokumen secara utuh: {n}. Letaknya digarisbawahi di naskah, bersama saran untuk tiap kalimat. Klik kanan kata yang bergaris bawah untuk membacanya.'),
     'nofound': ('No suggestions about the document as a whole. Other suggestions stay underlined in the text.', 'Tidak ada saran yang menyangkut dokumen secara utuh. Saran lainnya tetap digarisbawahi di naskah.'),
+    'redline': ('This document has recorded changes. Deleted text that is still shown is read as part of the sentence, so marks beside a change can be wrong. Hide or accept the changes for a clean check.', 'Dokumen ini berisi perubahan yang direkam. Teks terhapus yang masih tampil ikut terbaca sebagai bagian kalimat, jadi tanda di dekat perubahan bisa keliru. Sembunyikan atau terima perubahannya agar pemeriksaan bersih.'),
     'again': ('After larger changes, run this check again.', 'Setelah banyak perubahan, jalankan pemeriksaan ini lagi.'),
     'markall': ('Nothing is selected. Mark the whole document as {x}?', 'Tidak ada teks yang dipilih. Tandai seluruh dokumen sebagai {x}?'),
     'settings': ('Runtut settings', 'Setelan Runtut'),
@@ -64,6 +65,47 @@ def ui_language(ctx):
         return 0
 
 
+def valid(s, fields):                                                # whatever the settings file holds, the checker starts
+    out = {k: (list(v) if isinstance(v, list) else v) for k, v in DEFAULT.items()}
+    if isinstance(s, dict):
+        out.update({k: s[k] for k in DEFAULT if isinstance(s.get(k), type(DEFAULT[k]))})
+    for k in ('ignored', 'words'):
+        out[k] = [x for x in out[k] if isinstance(x, str)]
+    out['field'] = out['field'] if out['field'] in fields else 'general'; out['explain'] = out['explain'] if out['explain'] in ('', 'en', 'id') else ''
+    return out
+
+
+# What the whole-document check found, per document. It lives in memory only, until LibreOffice closes.
+def entry_of(doc, own, long):
+    """The entry for the document LibreOffice names `doc`; a long paragraph tells which one it is."""
+    e = G['ids'].get(doc)
+    if e and any(e is x for x in G['docs']):
+        return e
+    for e in reversed(G['docs']):
+        if own in e['keys']:
+            if long:
+                G['ids'][doc] = e
+            return e
+    return None
+
+
+def whole(doc, text, own):
+    """(findings, in the reference list, terms) of the document check for this paragraph, also after a small edit."""
+    with LOCK:
+        e = entry_of(doc, own, len(text) > 40)
+        if not e:
+            return [], False, ()
+        if own not in e['keys'] and own not in e['extra']:
+            new = text.encode('utf-16-le', 'surrogatepass')
+            for old, issues in reversed(e['old']):
+                a = len(os.path.commonprefix([old, new])) // 2; b = len(os.path.commonprefix([old[2 * a:][::-1], new[2 * a:][::-1]])) // 2; n = len(old) // 2
+                if a + b < 12 or (a + b) * 2 < n:
+                    continue
+                d = len(new) // 2 - n; e['extra'][own] = [i if i['b'] <= a else dict(i, a=i['a'] + d, b=i['b'] + d) for i in issues if i['b'] <= a or i['a'] >= n - b]
+                e['old'].append((new, e['extra'][own])); e['old'] = e['old'][-2000:]; break
+        return e['extra'].get(own, []), own in e['refs'], e['terms']
+
+
 def shared(ctx):
     with LOCK:
         if not G:
@@ -71,15 +113,15 @@ def shared(ctx):
             paths = ctx.ServiceManager.createInstanceWithContext('com.sun.star.util.PathSubstitution', ctx)
             user = os.path.join(uno.fileUrlToSystemPath(paths.substituteVariables('$(user)', True)), 'runtut')
             import runtut_mesin
-            G.update(home=home, user=user, ui=ui_language(ctx), set=dict(DEFAULT), extra={}, refs=set(), terms=set(), listeners=[], key=runtut_mesin.key)
+            G.update(home=home, user=user, ui=ui_language(ctx), set=dict(DEFAULT), docs=[], ids={}, listeners=[], key=runtut_mesin.key)
             try:
                 with open(os.path.join(user, 'setelan.json'), encoding='utf-8') as f:
                     s = json.load(f)
-                G['set'].update({k: s[k] for k in DEFAULT if k in s and isinstance(s[k], type(DEFAULT[k]))})
-            except (OSError, ValueError, AttributeError):
-                pass
+            except (OSError, ValueError):
+                s = None
             with open(os.path.join(home, 'bidang.json'), encoding='utf-8') as f:
                 G['fields'] = json.load(f)
+            G['set'] = valid(s, [f[0] for f in G['fields']])
             G['mesin'] = runtut_mesin.Mesin(os.path.join(home, 'mesin'), user, again); G['mesin'].words = list(G['set']['words'])
     return G
 
@@ -157,24 +199,25 @@ class Pemeriksa(unohelper.Base, XProofreader, XServiceInfo, XServiceName, XServi
         r.nStartOfSentencePosition = start; r.nBehindEndOfSentencePosition = n; r.nStartOfNextSentencePosition = n
         try:
             if text.strip():
-                r.aErrors = tuple(self.errors(text, locale, start, props))
+                r.aErrors = tuple(self.errors(doc, text, locale, start, props))
         except Exception:                                            # never let a fault reach Writer
             pass
         return r
 
-    def errors(self, text, locale, start, props):
+    def errors(self, doc, text, locale, start, props):
         g = shared(self.ctx); s = g['set']; own = g['key'](text)
-        if own in g['refs']:
+        extra, listed, terms = whole(doc, text, own)
+        if listed:
             return []
         a = g['mesin'].paragraph(text, positions(props, 'FootnotePositions'), positions(props, 'FieldPositions'), s['field'], dialect(locale))
         if not a:
             return []
         lang = s['explain'] or ('id' if g['ui'] else 'en'); spell = s['spell'] or not spelled_by_office(self.ctx, locale)
-        extra = g['extra'].get(own, []); out = []
+        out = []
         def hidden(i): return i['rule'] in s['ignored'] or (i['sev'] < 2 and not s['style']) or (i['word'] and not spell) or i['a'] < start
         extra = [i for i in extra if not hidden(i)]
         for i in extra + [i for i in a['issues'] if not hidden(i) and not any(i['a'] < x['b'] and i['b'] > x['a'] for x in extra)]:
-            if i['word'] and text_at(text, i).lower() in g['terms']:
+            if i['word'] and text_at(text, i).lower() in terms:
                 continue
             e = SingleProofreadingError(); e.nErrorStart = i['a']; e.nErrorLength = max(1, i['b'] - i['a']); e.nErrorType = 2; e.aRuleIdentifier = i['rule']
             e.aShortComment = e.aFullComment = i['idn'] if lang == 'id' else i['en']; e.aSuggestions = tuple(i['fix'])
@@ -257,38 +300,53 @@ class Menu(unohelper.Base, XJobExecutor, XServiceInfo):
         ps = [x for x in self.paragraphs(doc) if x[0].strip()]; other = sum(1 for x in ps if x[1].Language != 'en')
         if other:
             out.append(tr('lang', n=other, m=len(ps)))
-        if G.get('last'):
-            out.append(G['last'])
+        last = [e['last'] for e in G['docs'] if e['uid'] == doc.RuntimeUID]
+        if last:
+            out.append(last[0])
+        if self.redlines(doc):
+            out.append(tr('redline'))
         self.box('\n\n'.join(out + [tr('limits')]))
 
-    def check(self):
+    def redlines(self, doc):
+        try:
+            return bool(doc.getPropertyValue('RecordChanges')) or doc.getRedlines().createEnumeration().hasMoreElements()
+        except Exception:
+            return False
+
+    def check(self, second=False):
         doc = self.document()
         if not doc or not self.usable():
             return
         ps = [x for x in self.paragraphs(doc) if x[1].Language == 'en' and x[0].strip()]
         if not ps:
-            if self.box(tr('noenglish'), True):
-                self.mark(True)
+            if second:
+                self.box(tr('failed'))
+            elif self.box(tr('noenglish'), True):
+                self.mark(True); self.check(True)
             return
         send = [{'text': t} for t, l, p in ps]; bar = doc.getCurrentController().getFrame().createStatusIndicator(); bar.start(tr('checking'), 1); back = self.make('com.sun.star.awt.AsyncCallback')
-        countries = [l.Country for t, l, p in ps]; most = max(set(countries), key=countries.count)
+        uid = doc.RuntimeUID; red = self.redlines(doc); countries = [l.Country for t, l, p in ps]; most = max(set(countries), key=countries.count)
 
         def done(a):                                                 # comes from another thread: go back to the main one first
-            back.addCallback(Later(lambda: self.finish(a, ps, bar)), None)
+            back.addCallback(Later(lambda: self.finish(a, ps, bar, uid, red)), None)
         if not G['mesin'].document(send, G['set']['field'], dialect(Locale('en', most, '')), done):
             bar.end(); self.box(tr('failed'))
 
-    def finish(self, a, ps, bar):
+    def finish(self, a, ps, bar, uid, red):
         try:
             bar.end()
         except Exception:                                            # the document was closed in the meantime
             pass
         if not a:
             self.box(tr('failed')); return
-        G['extra'] = {G['key'](ps[n][0]): i for n, i in enumerate(a['issues']) if i}; G['refs'] = {G['key'](ps[n][0]) for n in a['refs']}; G['terms'] = set(a['terms'])
+        keys = [G['key'](x[0]) for x in ps]; found = [(n, i) for n, i in enumerate(a['issues']) if i]
+        new = {'uid': uid, 'keys': set(keys), 'extra': {keys[n]: i for n, i in found}, 'old': [(ps[n][0].encode('utf-16-le', 'surrogatepass'), i) for n, i in found], 'refs': {keys[n] for n in a['refs']}, 'terms': set(a['terms'])}
         s = G['set']; n = sum(1 for l in a['issues'] for i in l if i['rule'] not in s['ignored'] and (i['sev'] > 1 or s['style']))
-        G['last'] = tr('done', w=a['words'], n=len(ps), t=time.strftime('%H.%M' if G['ui'] else '%H:%M')); again()
-        self.box('\n\n'.join([G['last'], tr('found', n=n) if n else tr('nofound')] + ([tr('skipped', n=a['long'])] if a['long'] else []) + [tr('again')]))
+        new['last'] = tr('done', w=a['words'], n=len(ps), t=time.strftime('%H.%M' if G['ui'] else '%H:%M'))
+        with LOCK:
+            G['ids'] = {k: new if e['uid'] == uid else e for k, e in G['ids'].items()}; G['docs'] = [e for e in G['docs'] if e['uid'] != uid][-19:] + [new]
+        again()
+        self.box('\n\n'.join([new['last'], tr('found', n=n) if n else tr('nofound')] + ([tr('skipped', n=a['long'])] if a['long'] else []) + ([tr('redline')] if red else []) + [tr('again')]))
 
     def mark(self, all=False):
         doc = self.document()
