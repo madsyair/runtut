@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 7, 31 Desember 2026, sesudah putaran 6 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 8, 1 Januari 2027, sesudah putaran 7 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -68,6 +68,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | `sibuk` | Tutup dialog yang terbuka di Word, lalu coba lagi. |
    | `tanpa-dokumen` | Buka dokumen dahulu. |
    | `tidak-tersimpan` | Setelan ini tidak dapat disimpan di komputer ini. |
+   | `run-lama` | (tidak ditampilkan) |
    | `gagal` | Word tidak dapat melakukan ini. Tidak ada yang berubah. (hanya sesudah paragrafnya dibaca ulang dan memang sama) |
    | `terlalu-panjang` | Saran ini terlalu panjang untuk diganti otomatis. |
    | `kamus-penuh` | Kamus Anda sudah berisi 20.000 kata. Hapus sebagian dahulu. |
@@ -78,7 +79,9 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 
    **Teks tersembunyi**: diperlakukan seperti teks yang dihapus, dan disebut dalam jumlah yang dilewati. `TextRetrievalMode` disetel tegas pada salinan `Range`; tiap potongan diperiksa bahwa teks pada letak itu sama, bila tidak, potongan dipecah atau paragrafnya dilewati dan dihitung.
 
-   Pesan dengan run lama dibuang di kedua sisi. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
+   **Jawaban selalu ada.** Setiap pesan bernomor permintaan dijawab tepat satu kali: `periksa` dengan `mulai`, atau dengan `jawab` dan kode alasan (`tanpa-dokumen`, `sibuk`); pesan lain dengan `jawab`. `ganti` atau `pilih` dengan run lama dijawab `run-lama`; panel tidak menampilkannya, hanya melepas tombolnya. `berubah` selalu dikirim sebelum `jawab`, sehingga panel sudah memegang teks baru ketika tombolnya dilepas. Run yang dibatalkan tetap berlaku untuk `ganti` dan `pilih` sampai `mulai` berikutnya. Bila jawaban tidak datang dalam 10 detik, panel melepas tombolnya, menulis teks `gagal`, dan meminta paragraf itu dibaca ulang.
+
+   Pesan `paragraf`, `selesai`, dan `berubah` dengan run lama dibuang oleh panel. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
 
    | Keadaan | Teks di panel | Tombol |
    |---|---|---|

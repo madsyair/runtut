@@ -39,9 +39,9 @@ export function wordText(xml) {
   const block = (n, o) => { for (const c of n.children) { const k = c.localName;
     if ((k === 'footnote' || k === 'endnote') && /separator/i.test(c.getAttribute('w:type') || '')) continue;
     if (['del', 'moveFrom', 'Fallback', 'sectPr', 'tblPr', 'trPr', 'tcPr'].includes(k)) continue;
-    if (k === 'p') { const inner = []; o.push(line(c, []).join('')); for (const x of c.querySelectorAll('*')) if (x.localName === 'txbxContent' && !up(x, 'Fallback')) block(x, inner); o.push(...inner); }
+    if (k === 'p') { const inner = []; o.push(line(c, []).join('')); for (const x of boxes(c, [])) block(x, inner); o.push(...inner); }
     else if (k === 'tr') o.push(cells(c).map(x => { const b = []; block(x, b); return b.join(' ').trim(); }).join('\t'));
     else block(c, o); } };
-  const up = (x, k) => { while ((x = x.parentElement)) if (x.localName === k) return true; return false; };
+  const boxes = (n, a) => { for (const x of n.children) x.localName === 'txbxContent' ? a.push(x) : x.localName !== 'Fallback' && boxes(x, a); return a; };      // only the outermost boxes: block() reads the inner ones
   block(doc.documentElement, out); return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

@@ -166,23 +166,25 @@ addEventListener('scroll', jump, { passive: true });
 /* ---------- notices above the text ---------- */
 function notices() {
   const N = [], add = (msg, ...b) => N.push(el('p', { className: 'notice' }, el('span', {}, msg), ...b));
-  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample) keepPrev({ text: o.text, ai: o.ai || 0, uses: goodUses(o.uses), asked: o.asked || 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []), other: true }); saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string') { setText(o.text, 0); takeOver(o); saveText(); summary(); } notices(); }));
+  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample) keepPrev({ text: o.text, ai: o.ai || 0, uses: goodUses(o.uses), asked: o.asked || 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []), other: true, ...(prev?.other ? prev.own ? { own: prev.own } : {} : prev ? { own: prev } : {}) }); saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string') { if (doc.text.trim() && doc.text !== o.text) keepPrev({ ...record(), other: true, ...(prev ? { own: prev.other ? { ...prev, own: undefined } : prev } : {}) }); setText(o.text, 0, 0, true); takeOver(o); saveText(); summary(); } notices(); }));
   if (wiped && !wipedSeen) add(t('nWiped'), button(t('ok'), () => { wipedSeen = true; notices(); }));
-  { const w = rework.waiting(); if (w) add(w, button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); })); }
+  { const w = rework.waiting(); if (rework.lost()) add(t('nReLost')); if (w) add(w, button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); })); }
   if (full) add(t('nFull'));
   if (doc.sample) add(t('nSample'), button(t('nSampleGo'), () => { setText('', 0); text.focus(); }));
-  if (prev?.other) add(t('nOther'), button(t('nOtherGo'), () => { const p = prev; prev = null; setText(p.text, 0); takeOver(p); if (!prev) keepPrev(null); saveText(); notices(); summary(); }), button(t('nOtherDel'), () => { keepPrev(null); notices(); }));
-  else if (prev && (!text.value.trim() || prev.fresh)) add(t(set.keep ? 'nCleared' : 'nClearedOpen'), button(t('nClearedGo'), () => { const p = prev; keepPrev(null); setText(p.text, 0); takeOver(p); saveText(); notices(); summary(); }));
+  if (prev?.other) add(t('nOther'), button(t('nOtherGo'), () => { const p = prev; keepPrev(doc.text.trim() && !doc.sample && doc.text !== p.text ? { ...record(), other: true, ...(p.own ? { own: p.own } : {}) } : p.own || null); setText(p.text, 0, 0, true); takeOver(p); saveText(); notices(); summary(); }), button(t('nOtherDel'), () => { keepPrev(prev.own || null); notices(); }));
+  { const own = prev?.other ? prev.own : prev; if (own && (!text.value.trim() || own.fresh)) add(t(set.keep ? 'nCleared' : 'nClearedOpen'), button(t('nClearedGo'), () => { const { own: _, ...rest } = prev; keepPrev(prev.other ? rest : null); setText(own.text, 0, 0, true); takeOver(own); saveText(); notices(); summary(); })); }
   if (!set.keep && !set.keepSeen && !doc.sample && text.value.trim()) add(t('nKeep'), button(t('nKeepGo'), () => { $('keep').checked = true; $('keep').onchange({ target: $('keep') }); }), button(t('ok'), () => { set.keepSeen = true; saveSet(); notices(); }));
-  if (/⟦[A-Z\d]{4}-[CANFQL]\d{1,3}⟧|^\W*(?:BEGIN|END|TEXT) (?=[A-Z\d]*\d)[A-Z\d]{4}\W*$/m.test(text.value)) add(t('nCodes'), button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); }));
+  if (/⟦[A-Z\d]{4}-[CANFQL]\d{1,3}⟧|\[([A-Z\d]{4})-[CANFQL]\d{1,3}\][\s\S]{0,3000}\[\1-[CANFQL]\d{1,3}\]|^\W*(?:BEGIN|END|TEXT) (?=[A-Z\d]*\d)[A-Z\d]{4}\W*$/m.test(text.value)) add(t('nCodes'), button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); }));
   if (docLang === 'id' && set.dialect !== 'id') INDONESIAN ? add(t('nLangId'), button(t('nLangIdGo'), () => dialect('id'))) : add(t('nOnlyEn'));
   if (docLang === 'en' && set.dialect === 'id' && !doc.sample) add(t('nLangEn'), button(t('nLangEnGo'), () => dialect('us')));
   if (set.dialect === 'id' && !set.trialSeen) add(t('nTrial'), button(t('ok'), () => { set.trialSeen = true; saveSet(); notices(); }));
   $('notices').replaceChildren(...N);
 }
+const dropOwn = () => { if (prev && !prev.other) keepPrev(null); else if (prev?.own) { const { own, ...rest } = prev; keepPrev(rest); } };
+const keepOwn = () => keepPrev(prev?.other ? { ...prev, own: { ...record(), fresh: true } } : { ...record(), fresh: true });      // the draft of another tab keeps its own place
 function keepPrev(p) { prev = p; write('runtut1', null); if (set.keep) write(K.prev, p && { ...p, fresh: undefined }); }
 function stash(code, s) { const all = read(K.req), M = all && typeof all === 'object' && !Array.isArray(all) ? all : {}; if (s && set.keep) M[code] = { ...s, t: Date.now() }; else if (code in M) delete M[code]; else return; const L = Object.entries(M).sort((x, y) => (y[1]?.t || 0) - (x[1]?.t || 0)).slice(0, 10); write(K.req, L.length ? Object.fromEntries(L) : null); }
-const waiting = () => Object.values(read(K.req) || {}).filter(x => x && typeof x === 'object').sort((x, y) => (doc.text.includes(y.src) - doc.text.includes(x.src)) || (y.t || 0) - (x.t || 0))[0];
+const waits = () => Object.values(read(K.req) || {}).filter(x => x && typeof x === 'object').sort((x, y) => (doc.text.includes(y.src) - doc.text.includes(x.src)) || (y.t || 0) - (x.t || 0)), waiting = () => waits()[0];
 const record = () => ({ text: doc.text, ai: doc.ai, uses: doc.uses, asked: doc.asked, ignored: doc.ignored });
 // The draft of another tab comes with its own record of AI use.
 function takeOver(o) { doc.ai = Number.isInteger(o.ai) ? o.ai : 0; doc.uses = goodUses(o.uses); doc.asked = Number.isInteger(o.asked) ? o.asked : 0; doc.ignored = strings(Array.isArray(o.ignored) ? o.ignored : []); }
@@ -190,24 +192,24 @@ function takeOver(o) { doc.ai = Number.isInteger(o.ai) ? o.ai : 0; doc.uses = go
 /* ---------- editing with one history for typing and for suggestions ---------- */
 let past = [], future = [], typedAt = 0, room = 0;
 const snap = () => ({ text: doc.text, ai: doc.ai, uses: doc.uses, ignored: doc.ignored, asked: doc.asked, sample: doc.sample, at: text.selectionStart });
-function remember() { followed = false; past.push(snap()); future = []; room = past.reduce((n, h) => n + h.text.length, 0); while (past.length > 200 || (room > 4e7 && past.length > 1)) room -= past.shift().text.length; typedAt = 0; }
+function remember() { rework.edited(); followed = false; past.push(snap()); future = []; room = past.reduce((n, h) => n + h.text.length, 0); while (past.length > 200 || (room > 4e7 && past.length > 1)) room -= past.shift().text.length; typedAt = 0; }
 function show(v, a, b = a) { const y = scrollY; moveFor(text.value, v); text.value = doc.text = v; if (a != null) text.setSelectionRange(a, b); scrollTo(0, y); }
-function setText(v, a, b = a, part = false) { if (!part && !prev?.other && !doc.sample && doc.text.trim().length > 40 && (!v.trim() || v.length && !v.includes(doc.text.slice(0, 30)) && Math.abs(v.length - doc.text.length) > 40)) keepPrev({ ...record(), fresh: true }); remember(); if (!v.trim()) { doc.ai = 0; doc.uses = []; doc.asked = 0; doc.ignored = []; } show(v, a, b); doc.sample = false; touched = !!v.trim(); if (!v.trim()) checked = v; saveText(); merge(); notices(); later(); }
-function travel(from, to) { const h = from.pop(); if (!h) return; to.push(snap()); closePop(); show(h.text, h.at); doc.ai = h.ai; doc.uses = h.uses; doc.ignored = h.ignored; doc.sample = h.sample; typedAt = 0; doc.asked = Math.max(doc.asked, h.asked || 0); saveText(); if (doc.sample && set.keep && !foreign && read(K.text)?.text === wrote) write(K.text, null); merge(); notices(); later(); }
+function setText(v, a, b = a, part = false) { if (!part && !doc.sample && doc.text.trim().length > 40 && (!v.trim() || v.length && !v.includes(doc.text.slice(0, 30)) && Math.abs(v.length - doc.text.length) > 40)) keepOwn(); remember(); if (!v.trim()) { doc.ai = 0; doc.uses = []; doc.asked = 0; doc.ignored = []; } show(v, a, b); doc.sample = false; touched = !!v.trim(); if (!v.trim()) checked = v; saveText(); merge(); notices(); later(); }
+function travel(from, to) { const h = from.pop(); if (!h) return; rework.edited(); to.push(snap()); closePop(); show(h.text, h.at); doc.ai = h.ai; doc.uses = h.uses; doc.ignored = h.ignored; doc.sample = h.sample; typedAt = 0; doc.asked = Math.max(doc.asked, h.asked || 0); saveText(); if (doc.sample && set.keep && !foreign && read(K.text)?.text === wrote) write(K.text, null); merge(); notices(); later(); }
 const undo = () => travel(past, future), redo = () => travel(future, past);
 function apply(list) {
   let v = text.value, at = 0; list = list.filter(([i]) => v.slice(i.start, i.end) === i.text).sort((a, b) => b[0].start - a[0].start); if (!list.length) return check();
   remember(); const done = new Set(list.map(x => x[0]));
   rules = rules.filter(i => !done.has(i)); model = model.filter(i => !done.has(i));
   for (const [i, x] of list) { let e = i.end; if (x === '' && /\s/.test(v[e] || ' ') && (!i.start || /\s/.test(v[i.start - 1])) && !/^\s|\s$/.test(i.text)) e++; v = v.slice(0, i.start) + x + v.slice(e); moveBy(i.start, e, x.length - (e - i.start)); at = i.start + x.length; }
-  const y = scrollY; closePop(); if (prev && !prev.other && !doc.sample) keepPrev(null); text.value = doc.text = v; doc.sample = false; text.setSelectionRange(at, at); scrollTo(0, y); saveText(); merge(); notices(); later();
+  const y = scrollY; closePop(); if (!doc.sample) dropOwn(); text.value = doc.text = v; doc.sample = false; text.setSelectionRange(at, at); scrollTo(0, y); saveText(); merge(); notices(); later();
 }
 function ignore(list) { remember(); doc.ignored = doc.ignored.concat(list.map(i => place(i, text.value))); saveText(); closePop(); merge(); }
 async function addWord(w) { if (!set.dict.includes(w)) set.dict.push(w); saveSet(); closePop(); rules = rules.filter(i => !(i.word && low(i.text) === low(w))); merge(); await words(); }
 async function words() { summary(); if (worker && state !== 'load') { await call('words', { words: set.dict }); check(); } }
 text.addEventListener('input', () => {
   const now = Date.now(); if (now - typedAt > 1000 || !past.length) remember(); typedAt = now; future = [];
-  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (prev && !prev.other && v.trim().length > 40) keepPrev(null);
+  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (v.trim().length > 40) dropOwn();
   closePop(); if (!v.trim()) checked = v; merge(); notices(); saveText(); later();
 });
 text.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); e.inputType === 'historyUndo' ? undo() : redo(); } });
@@ -235,6 +237,7 @@ $('file').onchange = async e => {
 addEventListener('storage', e => {
   if (e.key === K.set && e.newValue === null) { set.keep = false; $('keep').checked = false; set.dict = []; prev = null; foreign = full = false; mark(); words(); wiped = !doc.sample && !!text.value.trim(); wipedSeen = false; notices(); return; }      // deleted in another tab: nothing is written back from here
   if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (!wiped && typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; $('keep').checked = o.keep; notices(); } } }
+  if (e.key === K.req) { rework.sync(read(K.req) || {}); notices(); }
   if (e.key === K.text) { const o = read(K.text); if (!o) return; if (o.text === doc.text) { takeOver(o); summary(); return; } if ((doc.sample || followed) && !rework.open() && !o.sample && typeof o.text === 'string') { doc.text = text.value = o.text; doc.sample = false; takeOver(o); followed = true; checked = null; rules = []; model = []; past = []; future = []; closePop(); merge(); notices(); check(); return; } foreign = true; notices(); }      // this tab still shows the sample: take over the draft
 });
 
@@ -305,7 +308,7 @@ $('aigo').onclick = async () => {
 
 /* ---------- rework: by copy and paste ---------- */
 const tellGroup = d => t('g_' + d.kind) + (d.minus.length || d.plus.length ? ': ' + [d.minus.join(', '), d.plus.join(', ')].map(x => x || '–').join(' → ') : ['paragraphs', 'longer', 'hidden'].includes(d.kind) ? '' : ': ' + t('g_order'));
-const rework = setup({ $, el, button, text, doc, set, passage, setText, saveText, wdiff, summary: () => summary(), notices: () => notices(), tell: s => tell(s), tg: tellGroup, stash, undo: () => undo(), reveal: (a, b) => { text.focus({ preventScroll: true }); text.setSelectionRange(a, b); const y = text.getBoundingClientRect(), n = text.value.slice(0, a).length / Math.max(1, text.value.length); scrollTo(0, scrollY + y.top + y.height * n - innerHeight / 3); }, meta: () => meta, field: () => FIELDS[set.field].en,
+const rework = setup({ $, el, button, text, doc, set, passage, setText, saveText, wdiff, summary: () => summary(), notices: () => notices(), tell: s => tell(s), tg: tellGroup, stash, waits, undo: () => undo(), reveal: (a, b) => { text.focus({ preventScroll: true }); text.setSelectionRange(a, b); const y = text.getBoundingClientRect(), n = text.value.slice(0, a).length / Math.max(1, text.value.length); scrollTo(0, scrollY + y.top + y.height * n - innerHeight / 3); }, meta: () => meta, field: () => FIELDS[set.field].en,
   isEnglish: s => { const w = low(s).match(/[a-z]+/g) || []; return w.filter(x => /^(?:the|of|and|in|to|is|are|was|were|that|with|for|by|this|on|we|from)$/.test(x)).length >= Math.max(1, w.length * .08); } });
 // "used ChatGPT (GPT-5, 2026-12-31) to improve the clarity of 2 passages (Introduction, Methods)"
 function declare() {
@@ -326,7 +329,7 @@ function summary() {
 $('declcopy').onclick = () => copy(declare()); $('unignore').onclick = () => { remember(); doc.ignored = []; hiddenNow = []; saveText(); merge(); };
 $('dictsave').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([set.dict.join('\n') + '\n'], { type: 'text/plain' })), download: 'runtut-kamus.txt' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell(t('dictSaved')); $('dictmsg').textContent = t('dictSaved'); };
 $('dictfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || f.size > 2e6) return f && tell(t('bigFile')); const w = plain(await f.arrayBuffer()).split(/\r?\n/).map(x => x.trim()).filter(x => /^[\p{L}\p{M}'’-]{2,60}$/u.test(x)); set.dict = [...new Set(set.dict.concat(w))].slice(0, 20000); saveSet(); words(); $('dictmsg').textContent = t('dictGot', { n: w.length }); };
-$('keep').onchange = e => { set.keep = e.target.checked; if (set.keep) { wiped = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample && o.text !== doc.text && o.text !== wrote && !doc.sample) foreign = true; } saveSet(); if (set.keep) { saveText(); rework.flush(); } else { write(K.text, null); write(K.prev, null); write(K.req, null); write('runtut1', null); } notices(); };
+$('keep').onchange = e => { set.keep = e.target.checked; if (set.keep) { wiped = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample && o.text !== doc.text && o.text !== wrote && !doc.sample) foreign = true; } saveSet(); if (set.keep) { saveText(); rework.flush(true); } else { write(K.text, null); write(K.prev, null); write(K.req, null); write('runtut1', null); } notices(); };
 let wipeAt = 0; $('wipe').onclick = () => {
   if (Date.now() - wipeAt > 6000) { wipeAt = Date.now(); $('wipe').textContent = t('wipeSure'); setTimeout(() => { $('wipe').textContent = t('wipe'); }, 6000); return; }
   wipeAt = 0; if (set.deep) deepSet(); Object.assign(set, { field: 'general', dialect: 'us', style: false, keep: !FILE, keepSeen: false, trialSeen: false }); $('dialect').value = 'us'; $('field').value = 'general'; $('keep').checked = set.keep; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [], uses: [], asked: 0 }); rework.reset(); set.dict = []; mark(); foreign = full = followed = wiped = false; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
