@@ -6,3 +6,7 @@ eval/*.json
 eval/lines.txt
 eval/id.*.tsv
 eval/id.txt
+word/web/
+word/dist/
+bin/
+obj/

@@ -1,6 +1,6 @@
 // Findings of review round 8, as tests. The language cases come from the reviewers and from a mass run on published abstracts.
 import { make } from '../src/node.mjs'; import * as K from '../src/lock.js'; import fs from 'fs';
-const src = fs.readFileSync(new URL('../libreoffice/mesin.mjs', import.meta.url), 'utf8'), a0 = src.indexOf('const REF = '), a1 = src.indexOf('\n', src.indexOf('export const reference')), reference = new Function(src.slice(a0, a1).replace(/export const reference/, 'const reference') + '\nreturn reference;')();      // the program reads its standard input when it is imported
+const src = fs.readFileSync(new URL('../src/dokumen.js', import.meta.url), 'utf8'), a0 = src.indexOf('const REF = '), a1 = src.indexOf('\n', src.indexOf('export const reference')), reference = new Function(src.slice(a0, a1).replace(/export const reference/, 'const reference') + '\nreturn reference;')();      // the program reads its standard input when it is imported
 const e = await make(); let n = 0, bad = 0; const ok = (x, what) => { n++; if (!x) { bad++; console.log('FAIL', what); } };
 const chk = (t, field = 'general', dialect = 'us') => e.check(t, { field, dialect, latex: false }), show = r => r.issues.map(i => `${i.rule} “${i.text}”→${i.fix[0]}`).join(', '), SOFT = /^(?:long-sentence|same-start|abbr-)/;
 const silent = [

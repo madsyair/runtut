@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 12, 1 Januari 2027, sesudah putaran 11 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 13, 1 Januari 2027, sesudah add-in Word dibuat; perbedaan dengan rancangan yang lolos putaran 11 ada di akhir bagian Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -26,7 +26,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 9. Tidak termasuk: pemeriksaan mendalam dan tulis ulang.
 10. Satu paket per sistem, sekitar 50 MB. Yang diuji hanya Linux x64 dengan LibreOffice 24.2; paket Windows dan macOS belum pernah dijalankan.
 
-## Word untuk Windows (rancangan, belum dibuat)
+## Word untuk Windows (dibuat di versi 0.6.0, belum pernah dijalankan di Word asli)
 
 1. **Pembungkus.** Mengikuti add-in COM Berumus: C#, tab "Runtut" di pita, panel WebView2 di kanan, satu panel per jendela dokumen, terpasang per pengguna tanpa hak admin. Data WebView2 di `%LOCALAPPDATA%\Runtut\webview`, mode InPrivate, pemuat dipanggil dengan jalur mutlak. Jika runtime WebView2 tidak ada, panel mengatakannya dan memberi tautan Microsoft.
 2. **Pembagian kerja.** Mesin berjalan di web worker panel. C# hanya membaca dan mengubah dokumen. Panel memegang daftar saran; C# memegang peta posisi tiap paragraf. Halaman panel adalah berkas tersendiri (`word/panel.html`) yang memakai `src/worker.js` dan gaya yang sama, tanpa penyunting, buka berkas, atau penyimpanan naskah. Lebar 350 piksel, zoom 200%, kontras tinggi.
@@ -130,6 +130,18 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 14. Worker yang diam lebih dari 25 detik dijalankan ulang, dan paragraf penyebabnya dilewati. Paragraf di atas 10.000 karakter dilewati.
 15. **Papan tik dan pembaca layar.** Tombol pita "Periksa" (punya KeyTip) membuka panel dan memindahkan fokus ke sana. Tab berpindah antarsaran; Enter pada saran memilih katanya di Word dan fokus tetap di panel; Enter sekali lagi atau Esc berpindah ke Word. Sesudah `ganti`, fokus ke saran berikutnya. Satu baris `role=status` untuk kemajuan (paling sering tiap 5 detik), penolakan, dan jumlah saran. Bahasa panel mengikuti `setelan.json` (bawaan: bahasa tampilan Word, Indonesia atau Inggris); semua teks pada tabel di atas disimpan dalam dua bahasa di satu berkas.
 16. **Urutan kerja:** (a) `src/dokumen.js`; (b) peta posisi dan penggantian di C# dengan pengganti Word, diuji pada field, tabel, catatan kaki, dan Track Changes; (c) panel dengan jembatan tiruan, diuji di peramban; (d) penggabungan dan pemasang di GitHub Actions Windows; (e) uji akhir di Word asli milik Syahrul, termasuk sitasi Zotero.
+
+### Yang berbeda dari rancangan
+
+- **Pekerja.** Panel memakai `word/pekerja.js`, bukan `src/worker.js`: mesinnya sama, tetapi tanpa model bahasa, sehingga pemasangnya 8 MB.
+- **Field** dibaca sebagai teks hasilnya ("Table 3", "(Smith, 2020)"), bukan sebagai "1", dan tidak pernah diganti. Yang hasilnya kosong atau sangat panjang dilewati.
+- **Paragraf yang dibelah.** Bagian pertamanya tetap dikenali. Sisanya dihitung sebagai paragraf yang berubah, bukan dikirim sebagai paragraf `baru`.
+- **Word yang sedang menampilkan dialog** langsung dilaporkan dengan tombol untuk mencoba lagi, tanpa percobaan ulang 2 detik.
+- **Naskah yang hanya baca** berarti dilindungi atau ditandai final. Berkas yang dibuka sebagai salinan baca tetap dapat diubah, seperti di Word.
+- **Saran gaya** disembunyikan sampai dipilih di Setelan panel, seperti di LibreOffice; pilihan itu berlaku sampai panel ditutup.
+- `keWord` dan `kataBerubah` juga dijawab atau dikirim seperti tabel di atas; pesan `paragraf` memuat nomor urut (`ke`), dan `berubah` dapat memuat alasan `dilewati`.
+
+**Yang diuji:** `word/test/addin` menjalankan `Naskah.cs`, `Setelan.cs`, dan `Jembatan.cs` yang sebenarnya terhadap pengganti Word, dan `word/test/panel.mjs` menghubungkannya dengan panel di peramban. Pengganti itu ditulis dari dokumentasi Microsoft, jadi yang dibuktikan adalah logikanya, bukan perilaku Word. **Belum diuji:** pemasang, pendaftaran COM, panel WebView2, dan Word asli.
 
 ## Batas keamanan yang tidak bisa dijanjikan
 

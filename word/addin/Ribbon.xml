@@ -1,0 +1,12 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="OnRibbon">
+  <ribbon>
+    <tabs>
+      <tab id="RuntutTab" label="Runtut" keytip="RU" insertAfterMso="TabReviewWord">
+        <group id="RuntutGroup" getLabel="GetLabel">
+          <button id="periksa" keytip="P" size="large" getLabel="GetLabel" getSupertip="GetTip" imageMso="SpellingAndGrammar" onAction="OnButton" />
+          <button id="fokus" keytip="S" size="large" getLabel="GetLabel" getSupertip="GetTip" imageMso="ReviewingPane" onAction="OnButton" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

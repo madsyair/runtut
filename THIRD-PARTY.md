@@ -17,3 +17,7 @@ The MIT licence of Runtut covers its own code. These parts keep their own licenc
 
 The phrase bank is written for Runtut. It links to the Academic Phrasebank of the University of Manchester and copies nothing from it.
 Evaluation data (TETRA corpus, CC BY 4.0) is not in this repository; `eval/tetra.py` describes how to read it.
+
+## Only in the add-in for Word
+
+Microsoft WebView2 SDK 1.0.4443.33 (`Microsoft.Web.WebView2.Core.dll`, `Microsoft.Web.WebView2.WinForms.dll`, `WebView2Loader.dll`), licence in `word/addin/WebView2-LICENSE.txt`. The frame of the add-in, the registration and the installer come from Berumus (MIT, the same author).

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Runtut</AssemblyName>
+    <RootNamespace>Runtut</RootNamespace>
+    <ApplicationIcon>..\setup\icon.ico</ApplicationIcon>
+    <Version>0.0.0</Version>
+    <Product>Runtut</Product>
+    <Copyright>(c) 2026 Achmad Syahrul Choir, MIT licence</Copyright>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <LangVersion>8</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><!--CSP-->
+<meta name="viewport" content="width=device-width"><title>Runtut</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><h1>Runtut</h1><button id="go" class="main" type="button"></button><button id="stop" type="button" hidden></button></header>
+<p id="status" role="status"></p>
+<div id="notes"></div>
+<main id="list"></main>
+<details id="spell" hidden><summary></summary><div></div></details>
+<p id="left"></p>
+<details id="set"><summary></summary>
+<label><span data-t="bidang"></span><select id="field"></select></label>
+<label><span data-t="ragam"></span><select id="variety"></select></label>
+<label class="tick"><input type="checkbox" id="style"><span data-t="gaya"></span></label>
+<label><span data-t="bahasa"></span><select id="lang"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+<h2 data-t="aturanMati"></h2><ul id="rules"></ul>
+<h2 data-t="kamusAnda"></h2><input type="search" id="find"><ul id="words"></ul>
+<p data-t="tentang"></p>
+</details>
+<script src="panel.js"></script>
+</body></html>

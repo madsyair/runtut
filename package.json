@@ -1,6 +1,6 @@
 {
  "name": "runtut",
- "version": "0.5.10",
+ "version": "0.6.0",
  "private": true,
  "type": "module",
  "description": "Runtut: Usage, Notation, Tone, Uniformity, Terminology. A writing checker for academic manuscripts that runs on your own device.",
@@ -10,6 +10,7 @@
  "scripts": {
   "build": "node build.mjs --offline",
   "test": "node test/all.mjs",
+  "word": "node word/build.mjs --paket",
   "check": "node check.mjs"
  },
  "dependencies": {

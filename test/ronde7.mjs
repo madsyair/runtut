@@ -1,6 +1,6 @@
 // Findings of review round 7, as tests.
 import { make } from '../src/node.mjs'; import * as K from '../src/lock.js'; import fs from 'fs';
-const line = /const REF = (\/.*\/u), REF2 = (\/.*\/i);/.exec(fs.readFileSync(new URL('../libreoffice/mesin.mjs', import.meta.url), 'utf8')), [REF, REF2] = [line[1], line[2]].map(x => { const k = x.lastIndexOf('/'); return new RegExp(x.slice(1, k), x.slice(k + 1)); }), reference = t => REF.test(t) && REF2.test(t);      // the program reads its standard input when it is imported
+const line = /const REF = (\/.*\/u), REF2 = (\/.*\/i);/.exec(fs.readFileSync(new URL('../src/dokumen.js', import.meta.url), 'utf8')), [REF, REF2] = [line[1], line[2]].map(x => { const k = x.lastIndexOf('/'); return new RegExp(x.slice(1, k), x.slice(k + 1)); }), reference = t => REF.test(t) && REF2.test(t);      // the program reads its standard input when it is imported
 const e = await make(); let n = 0, bad = 0; const ok = (x, what) => { n++; if (!x) { bad++; console.log('FAIL', what); } };
 const chk = (t, field = 'general', dialect = 'us') => e.check(t, { field, dialect, latex: false }), show = r => r.issues.map(i => `${i.rule} “${i.text}”→${i.fix[0]}`).join(', '), SOFT = /^(?:long-sentence|same-start|abbr-)/;
 const clean = `The main limitation of this study is, however, the small sample.
