@@ -4,7 +4,7 @@
 
 *Petunjuk bahasa Indonesia ada [di bawah](#bahasa-indonesia).*
 
-> Status: prototype 0.2, under active testing. Read every suggestion before you accept it.
+> Status: prototype 0.3, under active testing. Read every suggestion before you accept it.
 
 ## What it checks
 
@@ -37,11 +37,11 @@ npm run build
 
 `npm test` runs the language cases, random texts, speed limits and the browser checks (Chromium needed; set `CHROMIUM` to its path if it is not found).
 
-Results on 33 published papers that were not used to write the rules (TETRA corpus, 21,067 words; first version, 30 December 2026):
+Results on 33 published papers that were not used to write the rules (TETRA corpus, 21,067 words; measured 30 and 31 December 2026):
 
 | | flags per 1,000 words | confirmed by an editor | grammar edits found |
 |---|---|---|---|
-| Runtut with deep check | 10.7 | 36.7% | 12.5% |
+| Runtut with deep check | 9.8 | 38.8% | 12.3% |
 | LanguageTool 6.8 | 25.1 | 14.4% | 9.2% |
 | Harper 3.2 | 29.4 | 13.5% | 5.1% |
 
@@ -53,7 +53,7 @@ Results on 33 published papers that were not used to write the rules (TETRA corp
 
 ## Bahasa Indonesia
 
-Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, keseragaman, dan istilah sesuai bidang riset. Pemeriksaan berjalan di perangkat Anda. Dukungan untuk naskah berbahasa Indonesia sedang dikembangkan.
+Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, keseragaman, dan istilah sesuai bidang riset. Pemeriksaan berjalan di perangkat Anda. Pemeriksa naskah berbahasa Indonesia sudah dibuat tetapi dimatikan karena [belum lulus uji](docs/uji-bahasa-indonesia.md).
 
 1. Pasang [Node.js](https://nodejs.org) 20 atau yang lebih baru.
 2. Jalankan perintah pada bagian *Run it*.

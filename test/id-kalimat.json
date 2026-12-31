@@ -1,0 +1,154 @@
+[
+[
+"",
+"Penelitian ini memodelkan kemiskinan tingkat kecamatan dengan data Susenas 2024."
+],
+[
+"",
+"Model yang digunakan adalah regresi spasial karena kemiskinan antarkecamatan cenderung saling bergantung."
+],
+[
+"",
+"Sebanyak 2.500 responden diwawancarai pada periode 2020–2024 dengan biaya Rp5.000.000,00 atau 5% dari anggaran."
+],
+[
+"",
+"Pengumpulan data dilakukan oleh Badan Pusat Statistik (BPS), sedangkan pengolahannya dilakukan dengan perangkat lunak R."
+],
+[
+"",
+"Namun, model ini memiliki keterbatasan. Pertama, sampel pada beberapa kecamatan sangat kecil."
+],
+[
+"",
+"Oleh karena itu, pemutakhiran data perlu dilakukan sebelum hasil dipakai untuk kebijakan."
+],
+[
+"",
+"Nilai p yang diperoleh sebesar 0,032 sehingga hipotesis nol ditolak pada taraf nyata 5%."
+],
+[
+"",
+"Heteroskedastisitas diperiksa dengan uji Breusch-Pagan, sementara multikolinearitas diperiksa dengan VIF."
+],
+[
+"",
+"Pembelajaran mesin (machine learning) menjadi alternatif pada kajian berikutnya."
+],
+[
+"",
+"Jika suhu naik di atas 30 °C, laju fotosintesis turun."
+],
+[
+"",
+"Data mencakup tiga peubah, yaitu pendidikan, umur, dan pendapatan."
+],
+[
+"",
+"Pasien dengan hipertensi mendapat 5 mg amlodipin sekali sehari selama 12 minggu."
+],
+[
+"",
+"Informan menyatakan bahwa ia bekerja di dua tempat dan mengasuh tiga anak."
+],
+[
+"",
+"Di Pulau Jawa, tingkat pengangguran terbuka turun 0,6 poin persen antara 2021 dan 2022."
+],
+[
+"",
+"Beton dengan campuran abu terbang diuji pada umur 7, 14, dan 28 hari."
+],
+[
+"",
+"Estimator tersebut takbias dan memiliki ragam minimum di antara semua estimator linear."
+],
+[
+"",
+"Responden diminta menilai lima pernyataan pada skala Likert."
+],
+[
+"",
+"Meskipun ukuran sampelnya kecil, selang kepercayaannya cukup sempit."
+],
+[
+"",
+"Kabupaten Gunungkidul dan Kota Yogyakarta mewakili wilayah perdesaan dan perkotaan."
+],
+[
+"",
+"Kami menduga parameter dengan metode kemungkinan maksimum, lalu membandingkannya dengan pendekatan Bayes."
+],
+[
+"",
+"Hasil itu tidak hanya memperbaiki akurasi, tetapi juga mempercepat komputasi."
+],
+[
+"",
+"Siswa kelas eksperimen memperoleh nilai rata-rata 78,4 dan simpangan baku 6,1."
+],
+[
+"",
+"Undang-Undang Nomor 16 Tahun 1997 mengatur penyelenggaraan statistik."
+],
+[
+"",
+"Setelah data dibersihkan, tersisa 1.204 rumah tangga yang dapat dianalisis."
+],
+[
+"",
+"Tanaman diberi pupuk urea dengan dosis 200 kg/ha pada petak berukuran 3 m × 4 m."
+],
+[
+"",
+"Menurut Creswell (2014), penelitian kualitatif menempatkan peneliti sebagai instrumen kunci."
+],
+[
+"",
+"Tujuan kedua adalah mengukur sejauh mana kebijakan itu dijalankan di tingkat desa."
+],
+[
+"takbaku,ejaan",
+"Aktifitas ekonomi penduduk menigkat pada tahun itu."
+],
+[
+"di-terpisah",
+"Variabel itu di ukur dengan kuesioner."
+],
+[
+"di-serangkai",
+"Survei dilakukan dikecamatan yang sama."
+],
+[
+"kan-ganda",
+"Peneliti memasukan variabel baru ke dalam model."
+],
+[
+"ganda-karena",
+"Karena datanya kecil, maka estimasinya tidak stabil."
+],
+[
+"awal-konjungsi",
+"Sampelnya kecil. Sehingga hasilnya perlu dibaca dengan hati-hati."
+],
+[
+"terdiri-dari",
+"Kuesioner terdiri dari empat bagian."
+],
+[
+"desimal-stat",
+"Koefisiennya signifikan (p = 0.032)."
+],
+[
+"subjek-depan",
+"Berdasarkan hasil analisis menunjukkan bahwa pendidikan berpengaruh."
+],
+[
+"terikat",
+"Korelasi antar variabel dihitung lebih dahulu."
+],
+[
+"takbaku",
+"Faktor itu mempengaruhi keputusan rumah tangga."
+]
+]

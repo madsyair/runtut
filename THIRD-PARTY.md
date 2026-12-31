@@ -9,7 +9,9 @@ The MIT licence of Runtut covers its own code. These parts keep their own licenc
 | [nspell](https://github.com/wooorm/nspell), is-buffer | 2, 2 | MIT | reads the word list |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | 1.31.1 | MIT | runs the small language model |
 | [T5-efficient-tiny grammar correction](https://huggingface.co/visheratin/t5-efficient-tiny-grammar-correction) by visheratin | | MIT | optional deep check (`model/`) |
+| [Instrument Sans](https://github.com/Instrument/instrument-sans), [STIX Two Text](https://github.com/stipub/stixfonts) (`@fontsource`) | 5 | SIL OFL 1.1 | fonts, built into the page |
+| Indonesian word list `data/id/kamus/kata.txt` | | LGPL-3.0 | Indonesian checker (switched off in the page); source and history in `data/id/kamus/SUMBER.md` |
+| `data/id/inggris.txt`, from dictionary-en | 4 | MIT and BSD | tells foreign words from typing errors in Indonesian text |
 
-Fonts (Instrument Sans, STIX Two Text; SIL OFL) are loaded from Google Fonts by the online page and are not in this repository.
 The phrase bank is written for Runtut. It links to the Academic Phrasebank of the University of Manchester and copies nothing from it.
 Evaluation data (TETRA corpus, CC BY 4.0) is not in this repository; `eval/tetra.py` describes how to read it.

@@ -1,0 +1,5061 @@
+{
+ "versi_skema": 2,
+ "versi_data": "2026.12.31",
+ "L": "A-Za-zÀ-ɏ",
+ "l": "a-zß-öø-ÿ",
+ "baku": {
+  "aktifitas": "aktivitas",
+  "efektifitas": "efektivitas",
+  "produktifitas": "produktivitas",
+  "kreatifitas": "kreativitas",
+  "komoditi": "komoditas",
+  "kwalitas": "kualitas",
+  "kwantitas": "kuantitas",
+  "kwitansi": "kuitansi",
+  "kwesioner": "kuesioner",
+  "kuisioner": "kuesioner",
+  "frekwensi": "frekuensi",
+  "kwadrat": "kuadrat",
+  "analisa": "analisis",
+  "hipotesa": "hipotesis",
+  "diagnosa": "diagnosis",
+  "sintesa": "sintesis",
+  "teoritis": "teoretis",
+  "praktek": "praktik",
+  "tehnik": "teknik",
+  "tekhnik": "teknik",
+  "apotik": "apotek",
+  "atlit": "atlet",
+  "standarisasi": "standardisasi",
+  "sistim": "sistem",
+  "sistimatis": "sistematis",
+  "obyek": "objek",
+  "subyek": "subjek",
+  "obyektif": "objektif",
+  "subyektif": "subjektif",
+  "ekstrim": "ekstrem",
+  "detil": "detail",
+  "trend": "tren",
+  "survey": "survei",
+  "resiko": "risiko",
+  "respon": "respons",
+  "karir": "karier",
+  "esei": "esai",
+  "orisinil": "orisinal",
+  "otentik": "autentik",
+  "propinsi": "provinsi",
+  "pebruari": "Februari",
+  "nopember": "November",
+  "jadual": "jadwal",
+  "jaman": "zaman",
+  "ijin": "izin",
+  "ijasah": "ijazah",
+  "azas": "asas",
+  "nasehat": "nasihat",
+  "faham": "paham",
+  "himbau": "imbau",
+  "menghimbau": "mengimbau",
+  "himbauan": "imbauan",
+  "handal": "andal",
+  "hutang": "utang",
+  "hembus": "embus",
+  "hapal": "hafal",
+  "hadits": "hadis",
+  "adzan": "azan",
+  "sholat": "salat",
+  "ramadhan": "Ramadan",
+  "sekedar": "sekadar",
+  "seksama": "saksama",
+  "silahkan": "silakan",
+  "terlanjur": "telanjur",
+  "terlantar": "telantar",
+  "nampak": "tampak",
+  "lobang": "lubang",
+  "mangkok": "mangkuk",
+  "kedele": "kedelai",
+  "nomer": "nomor",
+  "negri": "negeri",
+  "milyar": "miliar",
+  "trilyun": "triliun",
+  "jendral": "jenderal",
+  "sekertaris": "sekretaris",
+  "konkrit": "konkret",
+  "aktip": "aktif",
+  "positip": "positif",
+  "negatip": "negatif",
+  "ustad": "ustaz",
+  "kuatir": "khawatir",
+  "maghrib": "magrib",
+  "dzikir": "zikir",
+  "wudhu": "wudu",
+  "fardhu": "fardu",
+  "mesjid": "masjid",
+  "antri": "antre",
+  "cidera": "cedera",
+  "cendikiawan": "cendekiawan",
+  "defenisi": "definisi",
+  "diskripsi": "deskripsi",
+  "faksimili": "faksimile",
+  "hektar": "hektare",
+  "hirarki": "hierarki",
+  "intelejen": "intelijen",
+  "kharisma": "karisma",
+  "katagori": "kategori",
+  "konggres": "kongres",
+  "kwota": "kuota",
+  "managemen": "manajemen",
+  "manajement": "manajemen",
+  "metoda": "metode",
+  "musium": "museum",
+  "panitya": "panitia",
+  "pinalti": "penalti",
+  "prosentase": "persentase",
+  "realita": "realitas",
+  "rejeki": "rezeki",
+  "standard": "standar",
+  "varitas": "varietas",
+  "photo": "foto",
+  "aktiv": "aktif",
+  "ekivalen": "ekuivalen",
+  "mempengaruhi": "memengaruhi",
+  "mentaati": "menaati",
+  "mensukseskan": "menyukseskan",
+  "mentargetkan": "menargetkan",
+  "mensosialisasikan": "menyosialisasikan",
+  "mengkonsumsi": "mengonsumsi",
+  "mengkoordinasi": "mengoordinasi",
+  "mengkoordinasikan": "mengoordinasikan",
+  "mengkonfirmasi": "mengonfirmasi",
+  "mengkomunikasikan": "mengomunikasikan",
+  "mempesona": "memesona",
+  "memperdulikan": "memedulikan",
+  "mempedulikan": "memedulikan",
+  "memparkir": "memarkir",
+  "mensurvei": "menyurvei",
+  "menyolok": "mencolok",
+  "mensortir": "menyortir",
+  "mempopulerkan": "memopulerkan",
+  "mempublikasikan": "memublikasikan",
+  "mensubsidi": "menyubsidi",
+  "menterjemahkan": "menerjemahkan",
+  "merubah": "mengubah",
+  "dirubah": "diubah",
+  "merubahnya": "mengubahnya",
+  "mentolerir": "menoleransi",
+  "memperbaharui": "memperbarui",
+  "diperbaharui": "diperbarui",
+  "pembaharuan": "pembaruan",
+  "menyakinkan": "meyakinkan",
+  "dimana": "di mana",
+  "disini": "di sini",
+  "disana": "di sana",
+  "diatas": "di atas",
+  "dibawah": "di bawah",
+  "didalam": "di dalam",
+  "diluar": "di luar",
+  "diantara": "di antara",
+  "diantaranya": "di antaranya",
+  "disamping": "di samping",
+  "didepan": "di depan",
+  "dibelakang": "di belakang",
+  "ditengah": "di tengah",
+  "disekitar": "di sekitar",
+  "diseluruh": "di seluruh",
+  "disetiap": "di setiap",
+  "kesana": "ke sana",
+  "kesini": "ke sini",
+  "kemana": "ke mana",
+  "kedalam": "ke dalam",
+  "keatas": "ke atas",
+  "kebawah": "ke bawah",
+  "kerjasama": "kerja sama",
+  "tandatangan": "tanda tangan",
+  "tanggungjawab": "tanggung jawab",
+  "orangtua": "orang tua",
+  "terimakasih": "terima kasih",
+  "sumberdaya": "sumber daya",
+  "budidaya": "budi daya",
+  "walikota": "wali kota",
+  "ibukota": "ibu kota",
+  "sepakbola": "sepak bola",
+  "seringkali": "sering kali",
+  "kadangkala": "kadang kala",
+  "ujicoba": "uji coba",
+  "tatacara": "tata cara",
+  "tatakelola": "tata kelola",
+  "beritahu": "beri tahu",
+  "apapun": "apa pun",
+  "siapapun": "siapa pun",
+  "kapanpun": "kapan pun",
+  "dimanapun": "di mana pun",
+  "mahakuasa": "Maha Kuasa",
+  "mahaesa": "Maha Esa",
+  "mahasuci": "Maha Suci",
+  "mahapengasih": "Maha Pengasih",
+  "mahapenyayang": "Maha Penyayang",
+  "mahatahu": "Maha Tahu",
+  "mahabijaksana": "Maha Bijaksana",
+  "mahaadil": "Maha Adil",
+  "mahapengampun": "Maha Pengampun",
+  "mahapemurah": "Maha Pemurah",
+  "alquran": "Al-Qur'an",
+  "al-quran": "Al-Qur'an",
+  "masal": "massal",
+  "menganalisa": "menganalisis",
+  "dianalisa": "dianalisis",
+  "penganalisaan": "penganalisisan",
+  "beresiko": "berisiko",
+  "mempraktekkan": "mempraktikkan",
+  "dipraktekkan": "dipraktikkan",
+  "mengijinkan": "mengizinkan",
+  "diijinkan": "diizinkan",
+  "perijinan": "perizinan",
+  "kelembaban": "kelembapan",
+  "mengkoordinir": "mengoordinasi",
+  "dikoordinir": "dikoordinasi",
+  "menetralisir": "menetralkan",
+  "meminimalisir": "meminimalkan",
+  "diminimalisir": "diminimalkan",
+  "yuridiksi": "yurisdiksi",
+  "milyaran": "miliaran",
+  "barangsiapa": "barang siapa",
+  "mempersilahkan": "mempersilakan",
+  "dipersilahkan": "dipersilakan",
+  "mengkonfirmasikan": "mengonfirmasikan",
+  "mensosialisasi": "menyosialisasi",
+  "bekerjasama": "bekerja sama",
+  "bertanggungjawab": "bertanggung jawab",
+  "kesamping": "ke samping",
+  "kedepan": "ke depan",
+  "kedepannya": "ke depannya",
+  "kebelakang": "ke belakang",
+  "sebahagian": "sebagian",
+  "kwalitatif": "kualitatif",
+  "kwantitatif": "kuantitatif",
+  "kwartil": "kuartil",
+  "analisanya": "analisisnya",
+  "prosentasi": "persentase",
+  "nampaknya": "tampaknya",
+  "ketrampilan": "keterampilan",
+  "keterlantaran": "ketelantaran",
+  "pernafasan": "pernapasan",
+  "nafas": "napas",
+  "jenius": "genius",
+  "kordinasi": "koordinasi",
+  "koordinir": "koordinasi",
+  "insyaf": "insaf",
+  "terlebihdahulu": "terlebih dahulu",
+  "menstandarisasi": "menstandardisasi",
+  "distandarisasi": "distandardisasi",
+  "merangking": "memeringkat",
+  "dirangking": "diperingkat",
+  "menejemen": "manajemen",
+  "kuesionair": "kuesioner",
+  "quesioner": "kuesioner",
+  "kuosioner": "kuesioner",
+  "resiko-resiko": "risiko-risiko",
+  "mengantisipir": "mengantisipasi",
+  "diproklamirkan": "diproklamasikan",
+  "dilegalisir": "dilegalisasi",
+  "terorganisir": "terorganisasi",
+  "mengorganisir": "mengorganisasi",
+  "diorganisir": "diorganisasi",
+  "terkordinasi": "terkoordinasi",
+  "dikordinasikan": "dikoordinasikan",
+  "indera": "indra",
+  "isyu": "isu",
+  "akte": "akta",
+  "anggauta": "anggota",
+  "berfikir": "berpikir",
+  "fikiran": "pikiran",
+  "difikirkan": "dipikirkan",
+  "memfikirkan": "memikirkan",
+  "merubahkan": "mengubahkan",
+  "menejer": "manajer",
+  "mengexplorasi": "mengeksplorasi",
+  "explorasi": "eksplorasi",
+  "expor": "ekspor",
+  "eksport": "ekspor",
+  "import": "impor",
+  "kongkrit": "konkret",
+  "kongkret": "konkret",
+  "legalisir": "legalisasi",
+  "lokalisir": "lokalisasi",
+  "sub-bab": "subbab",
+  "sub-sektor": "subsektor",
+  "non-formal": "nonformal",
+  "non-parametrik": "nonparametrik",
+  "antar-daerah": "antardaerah",
+  "pasca-sarjana": "pascasarjana",
+  "multi-variat": "multivariat",
+  "mengkorelasikan": "mengorelasikan",
+  "mengkombinasikan": "mengombinasikan",
+  "mengkategorikan": "mengategorikan",
+  "mengkonversi": "mengonversi",
+  "mengkonstruksi": "mengonstruksi",
+  "mensimulasikan": "menyimulasikan",
+  "mensintesis": "menyintesis",
+  "mensejahterakan": "menyejahterakan",
+  "mensejajarkan": "menyejajarkan",
+  "memperlajari": "mempelajari",
+  "mensuplai": "menyuplai",
+  "mempidana": "memidana",
+  "mempolakan": "memolakan",
+  "lembab": "lembap",
+  "hakekat": "hakikat",
+  "pengrusakan": "perusakan",
+  "nginap": "inap",
+  "jum'at": "Jumat",
+  "adek": "adik",
+  "administratur": "administrator",
+  "adzab": "azab",
+  "agresifitas": "agresivitas",
+  "ahir": "akhir",
+  "ajek": "ajeg",
+  "ajimat": "azimat",
+  "akherat": "akhirat",
+  "akhlaq": "akhlak",
+  "akhli": "ahli",
+  "alpokat": "alpukat",
+  "amandemen": "amendemen",
+  "amplas": "ampelas",
+  "aqidah": "akidah",
+  "arbitrasi": "arbitrase",
+  "artifak": "artefak",
+  "asik": "asyik",
+  "astronot": "astronaut",
+  "atheis": "ateis",
+  "atmosfir": "atmosfer",
+  "automatis": "otomatis",
+  "babah": "baba",
+  "balsem": "balsam",
+  "barangan": "berangan",
+  "barzah": "barzakh",
+  "bathil": "batil",
+  "bendel": "bundel",
+  "bilyar": "biliar",
+  "busar": "busur",
+  "cendikia": "cendekia",
+  "cepit": "jepit",
+  "ceret": "cerek",
+  "cicak": "cecak",
+  "cinderamata": "cendera mata",
+  "debet": "debit",
+  "debitor": "debitur",
+  "dekrit": "dekret",
+  "desinfektan": "disinfektan",
+  "destilasi": "distilasi",
+  "deviden": "dividen",
+  "dioda": "diode",
+  "dipati": "adipati",
+  "disain": "desain",
+  "domein": "domain",
+  "dzat": "zat",
+  "dzuhur": "zuhur",
+  "eksebisi": "ekshibisi",
+  "eksim": "eksem",
+  "eksklusifitas": "eksklusivitas",
+  "esay": "esai",
+  "faidah": "faedah",
+  "fikir": "pikir",
+  "frase": "frasa",
+  "gedang": "gadang",
+  "genteng": "genting",
+  "ghaib": "gaib",
+  "hipotik": "hipotek",
+  "horisontal": "horizontal",
+  "hymne": "himne",
+  "idiologi": "ideologi",
+  "ilmuan": "ilmuwan",
+  "iodium": "yodium",
+  "isteri": "istri",
+  "jailangkung": "jelangkung",
+  "jenasah": "jenazah",
+  "kadaluarsa": "kedaluwarsa",
+  "kadaluwarsa": "kedaluwarsa",
+  "kalendar": "kalender",
+  "kalifah": "khalifah",
+  "kamfer": "kamper",
+  "kampak": "kapak",
+  "kangguru": "kanguru",
+  "kanun": "qanun",
+  "kaso": "kasau",
+  "katholik": "katolik",
+  "katulistiwa": "khatulistiwa",
+  "kavling": "kaveling",
+  "kawatir": "khawatir",
+  "kemanakan": "kemenakan",
+  "kemaren": "kemarin",
+  "kempes": "kempis",
+  "ketapel": "katapel",
+  "khabar": "kabar",
+  "khasanah": "khazanah",
+  "khusuk": "khusyuk",
+  "khutbah": "khotbah",
+  "klen": "klan",
+  "kolomnis": "kolumnis",
+  "komplit": "komplet",
+  "komulatif": "kumulatif",
+  "konduktifitas": "konduktivitas",
+  "konektifitas": "konektivitas",
+  "konperensi": "konferensi",
+  "kotbah": "khotbah",
+  "kram": "keram",
+  "kramat": "keramat",
+  "kran": "keran",
+  "kreditor": "kreditur",
+  "kulintang": "kolintang",
+  "kwartet": "kuartet",
+  "kwintal": "kuintal",
+  "lansekap": "lanskap",
+  "lasykar": "laskar",
+  "lenan": "linen",
+  "lender": "lendir",
+  "leusin": "leusina",
+  "lisin": "lisina",
+  "mabok": "mabuk",
+  "mada": "madar",
+  "mahluk": "makhluk",
+  "mantab": "mantap",
+  "mantera": "mantra",
+  "marathon": "maraton",
+  "marmut": "marmot",
+  "masarakat": "masyarakat",
+  "mashur": "masyhur",
+  "materai": "meterai",
+  "melaka": "malaka",
+  "meleset": "peleset",
+  "mentri": "menteri",
+  "moderen": "modern",
+  "mong": "mung",
+  "mozaik": "mosaik",
+  "muadzin": "muazin",
+  "mulat": "mulato",
+  "mupakat": "mufakat",
+  "mushala": "musala",
+  "nagara": "nekara",
+  "napsu": "nafsu",
+  "negari": "nagari",
+  "nekad": "nekat",
+  "omset": "omzet",
+  "onta": "unta",
+  "pakir": "fakir",
+  "panganan": "penganan",
+  "papat": "pepat",
+  "paro": "paruh",
+  "penganten": "pengantin",
+  "perduli": "peduli",
+  "personil": "personel",
+  "piranti": "peranti",
+  "pondasi": "fondasi",
+  "popular": "populer",
+  "presentase": "persentase",
+  "puteri": "putri",
+  "qalbu": "kalbu",
+  "rame": "ramai",
+  "rapih": "rapi",
+  "rejim": "rezim",
+  "rena": "rona",
+  "rente": "renten",
+  "republiken": "republikan",
+  "rihat": "rehat",
+  "risih": "risi",
+  "ruhani": "rohani",
+  "sago": "sagu",
+  "salada": "selada",
+  "samadi": "semadi",
+  "samudera": "samudra",
+  "sangking": "saking",
+  "selular": "seluler",
+  "semedi": "semadi",
+  "sending": "zending",
+  "sensitifitas": "sensitivitas",
+  "seprei": "seprai",
+  "sereh": "serai",
+  "serin": "serina",
+  "shalat": "salat",
+  "sipilis": "sifilis",
+  "sista": "kista",
+  "sitar": "siter",
+  "sorga": "surga",
+  "sorgawi": "surgawi",
+  "sowang": "soang",
+  "sportifitas": "sportivitas",
+  "standart": "standar",
+  "sudara": "saudara",
+  "sundel": "sundal",
+  "supir": "sopir",
+  "survai": "survei",
+  "sutera": "sutra"
+ },
+ "ragam": {
+  "tapi": "tetapi",
+  "nggak": "tidak",
+  "gak": "tidak",
+  "enggak": "tidak",
+  "ngga": "tidak",
+  "kayak": "seperti",
+  "banget": "sangat",
+  "bilang": "mengatakan",
+  "gimana": "bagaimana",
+  "gitu": "begitu",
+  "gini": "begini",
+  "udah": "sudah",
+  "aja": "saja",
+  "emang": "memang",
+  "doang": "saja",
+  "kalo": "kalau",
+  "ntar": "nanti",
+  "ngomong": "berbicara",
+  "ngasih": "memberi",
+  "nyari": "mencari",
+  "bikin": "membuat",
+  "dapet": "mendapat",
+  "ngerti": "mengerti",
+  "kayaknya": "tampaknya",
+  "makanya": "oleh karena itu",
+  "soalnya": "karena",
+  "trus": "lalu",
+  "pake": "memakai",
+  "nanya": "bertanya",
+  "ngapain": "mengapa",
+  "sih": "",
+  "dong": "",
+  "lho": "",
+  "nih": ""
+ },
+ "terikat": [
+  "antar",
+  "pasca",
+  "pra",
+  "sub",
+  "non",
+  "multi",
+  "ekstra",
+  "semi",
+  "mikro",
+  "makro",
+  "sosio",
+  "infra",
+  "ultra",
+  "swa",
+  "tuna",
+  "inter",
+  "intra",
+  "eka",
+  "dwi",
+  "tri",
+  "catur",
+  "panca",
+  "sapta",
+  "dasa",
+  "adi",
+  "manca",
+  "nara"
+ ],
+ "di_benda": [
+  "abad",
+  "acara",
+  "adegan",
+  "agama",
+  "agen",
+  "agensi",
+  "air",
+  "ajang",
+  "akademi",
+  "akar",
+  "akhir",
+  "akhirat",
+  "akuarium",
+  "akun",
+  "alam",
+  "alamat",
+  "alas",
+  "alat",
+  "album",
+  "albumnya",
+  "alfabet",
+  "aliran",
+  "alma",
+  "almamaternya",
+  "altar",
+  "alun",
+  "alur",
+  "ambang",
+  "amerika",
+  "anak",
+  "anggota",
+  "angka",
+  "angkasa",
+  "angkatan",
+  "anime",
+  "anjungan",
+  "antara",
+  "antaramu",
+  "antaranya",
+  "antariksa",
+  "antv",
+  "apartemen",
+  "apartemennya",
+  "api",
+  "aplikasi",
+  "apotek",
+  "apron",
+  "arah",
+  "area",
+  "areal",
+  "arena",
+  "armada",
+  "arondisemen",
+  "arsip",
+  "artikel",
+  "arus",
+  "asia",
+  "asosiasi",
+  "asrama",
+  "asteroid",
+  "atap",
+  "atapnya",
+  "atas",
+  "atasnya",
+  "atau",
+  "atmosfer",
+  "atol",
+  "atrium",
+  "auditorium",
+  "aula",
+  "awal",
+  "awan",
+  "ayat",
+  "bab",
+  "babak",
+  "badan",
+  "badannya",
+  "bagan",
+  "bagasi",
+  "bagian",
+  "bahagian",
+  "bahan",
+  "bahasa",
+  "bahu",
+  "bahunya",
+  "bait",
+  "baju",
+  "bak",
+  "balai",
+  "balairung",
+  "balap",
+  "balapan",
+  "bali",
+  "balik",
+  "baliknya",
+  "balkon",
+  "band",
+  "bandar",
+  "bandara",
+  "bangku",
+  "bangsal",
+  "bangun",
+  "bangunan",
+  "bank",
+  "bantaran",
+  "banyak",
+  "bar",
+  "barak",
+  "barangay",
+  "barat",
+  "baratdaya",
+  "baratlaut",
+  "baris",
+  "barisan",
+  "basement",
+  "basilika",
+  "basis",
+  "batalyon",
+  "batang",
+  "batas",
+  "batu",
+  "batuan",
+  "bawah",
+  "bawahnya",
+  "bebatuan",
+  "beberapa",
+  "bekas",
+  "belahan",
+  "belakang",
+  "belakangnya",
+  "belantara",
+  "belantika",
+  "belokan",
+  "benak",
+  "benaknya",
+  "benda",
+  "bendera",
+  "bendungan",
+  "bengkel",
+  "bentangan",
+  "benteng",
+  "benua",
+  "berada",
+  "beragam",
+  "beranda",
+  "berbagai",
+  "berita",
+  "biara",
+  "bibir",
+  "bidang",
+  "bidangnya",
+  "bilangan",
+  "bilik",
+  "bintang",
+  "biosfer",
+  "bioskop",
+  "biro",
+  "birokrasi",
+  "bisnis",
+  "blantika",
+  "blog",
+  "blognya",
+  "blok",
+  "bola",
+  "borough",
+  "box",
+  "browser",
+  "budaya",
+  "bukit",
+  "buku",
+  "bukunya",
+  "bulan",
+  "bulu",
+  "bumi",
+  "bumper",
+  "bundaran",
+  "bunker",
+  "buritan",
+  "bursa",
+  "bus",
+  "busur",
+  "butik",
+  "cabang",
+  "cafe",
+  "cagar",
+  "cakram",
+  "cakrawala",
+  "candi",
+  "catatan",
+  "cekungan",
+  "celah",
+  "cerita",
+  "cermin",
+  "channel",
+  "chart",
+  "chicane",
+  "cincin",
+  "county",
+  "cuaca",
+  "dada",
+  "dadanya",
+  "daerah",
+  "daerahnya",
+  "daftar",
+  "dahan",
+  "dahi",
+  "dahinya",
+  "dalam",
+  "dalamnya",
+  "dan",
+  "danau",
+  "dapur",
+  "darah",
+  "darat",
+  "daratan",
+  "dasar",
+  "dasarnya",
+  "dasawarsa",
+  "dataran",
+  "daun",
+  "dealer",
+  "debut",
+  "dek",
+  "dekade",
+  "dekat",
+  "dekatnya",
+  "delapan",
+  "delta",
+  "dengan",
+  "depan",
+  "depanku",
+  "depanmu",
+  "depannya",
+  "departemen",
+  "depo",
+  "deretan",
+  "dermaga",
+  "desa",
+  "desanya",
+  "detik",
+  "dewan",
+  "diagram",
+  "diaspora",
+  "dimensi",
+  "dinas",
+  "dinasti",
+  "dinding",
+  "dindingnya",
+  "direktori",
+  "diri",
+  "distrik",
+  "divisi",
+  "dokumen",
+  "domain",
+  "drama",
+  "drum",
+  "dua",
+  "dukuh",
+  "dunia",
+  "dusun",
+  "edisi",
+  "ekor",
+  "ekosistem",
+  "eks",
+  "ekuator",
+  "elevasi",
+  "emirat",
+  "empat",
+  "emplasemen",
+  "enam",
+  "endapan",
+  "episode",
+  "era",
+  "eranya",
+  "eropa",
+  "etalase",
+  "event",
+  "facebook",
+  "fakultas",
+  "fasad",
+  "fase",
+  "fasilitas",
+  "federasi",
+  "festival",
+  "film",
+  "filmindonesia",
+  "filmnya",
+  "final",
+  "firma",
+  "fisika",
+  "flat",
+  "formasi",
+  "forum",
+  "frekuensi",
+  "front",
+  "fungsi",
+  "galaksi",
+  "galangan",
+  "galeri",
+  "game",
+  "gampong",
+  "ganda",
+  "gang",
+  "gapura",
+  "garasi",
+  "gardu",
+  "garis",
+  "garnisun",
+  "gedung",
+  "geladak",
+  "gelanggang",
+  "gelombang",
+  "genangan",
+  "generasi",
+  "generasinya",
+  "genre",
+  "genus",
+  "gerai",
+  "gerbang",
+  "gerbong",
+  "gereja",
+  "gerejanya",
+  "ghetto",
+  "gigi",
+  "gimnasium",
+  "ginjal",
+  "gletser",
+  "goa",
+  "golongan",
+  "google",
+  "grafik",
+  "grid",
+  "grup",
+  "grupnya",
+  "gua",
+  "gubuk",
+  "gudang",
+  "gugus",
+  "gugusan",
+  "gundukan",
+  "gunung",
+  "gurun",
+  "gym",
+  "habitat",
+  "habitatnya",
+  "hadapan",
+  "hadapannya",
+  "halaman",
+  "halamannya",
+  "halmahera",
+  "halte",
+  "haluan",
+  "hamparan",
+  "hampir",
+  "hanggar",
+  "harem",
+  "harga",
+  "hari",
+  "harian",
+  "hasil",
+  "hati",
+  "hatinya",
+  "helikopter",
+  "helm",
+  "hewan",
+  "hidung",
+  "hidungnya",
+  "hilir",
+  "hotel",
+  "http",
+  "hukum",
+  "hulu",
+  "huruf",
+  "hutan",
+  "ibu",
+  "ibukota",
+  "iklan",
+  "iklim",
+  "ilmu",
+  "indonesia",
+  "indonesianfilmcenter",
+  "industri",
+  "ingatan",
+  "injury",
+  "instansi",
+  "institusi",
+  "institut",
+  "interior",
+  "internal",
+  "internet",
+  "inti",
+  "intinya",
+  "istana",
+  "istananya",
+  "iterasi",
+  "jabatan",
+  "jagad",
+  "jagat",
+  "jajaran",
+  "jakarta",
+  "jalan",
+  "jalanan",
+  "jalur",
+  "jalurnya",
+  "jam",
+  "jamannya",
+  "jantung",
+  "jarak",
+  "jari",
+  "jaringan",
+  "jasa",
+  "jawa",
+  "jazirah",
+  "jejaring",
+  "jemaat",
+  "jembatan",
+  "jendela",
+  "jenis",
+  "jenjang",
+  "jepang",
+  "jepara",
+  "judul",
+  "jurang",
+  "jurnal",
+  "jurusan",
+  "kab",
+  "kabel",
+  "kabin",
+  "kabinet",
+  "kabinetnya",
+  "kabupaten",
+  "kaca",
+  "kadipaten",
+  "kafe",
+  "kahyangan",
+  "kain",
+  "kaki",
+  "kakinya",
+  "kala",
+  "kalangan",
+  "kalender",
+  "kamar",
+  "kamarnya",
+  "kamera",
+  "kamp",
+  "kampanye",
+  "kampung",
+  "kampungnya",
+  "kampus",
+  "kampusnya",
+  "kamus",
+  "kanal",
+  "kanan",
+  "kancah",
+  "kandang",
+  "kandangnya",
+  "kantin",
+  "kanton",
+  "kantong",
+  "kantor",
+  "kantornya",
+  "kantung",
+  "kapal",
+  "kapel",
+  "karier",
+  "karpet",
+  "karting",
+  "kartu",
+  "kartun",
+  "karya",
+  "kasino",
+  "kasta",
+  "kastel",
+  "kastil",
+  "kastilnya",
+  "kasus",
+  "katalog",
+  "katedral",
+  "kategori",
+  "katode",
+  "kawah",
+  "kawasan",
+  "kawasannya",
+  "kayu",
+  "keadaan",
+  "kebanyakan",
+  "kebudayaan",
+  "kebun",
+  "kebunnya",
+  "kecamatan",
+  "kecepatan",
+  "kedai",
+  "kedalaman",
+  "kediaman",
+  "kediamannya",
+  "kedua",
+  "keduanya",
+  "kedutaan",
+  "keempat",
+  "keesokan",
+  "kegelapan",
+  "kegiatan",
+  "kehidupan",
+  "kehidupannya",
+  "kejauhan",
+  "kejuaraan",
+  "kekaisaran",
+  "kekhalifahan",
+  "kelab",
+  "kelas",
+  "kelasnya",
+  "kelenjar",
+  "kelenteng",
+  "kelima",
+  "kelompok",
+  "kelopak",
+  "keluarga",
+  "keluarganya",
+  "kelurahan",
+  "kemah",
+  "kemenangan",
+  "kementerian",
+  "kemiliteran",
+  "kemudi",
+  "kemudian",
+  "kendaraan",
+  "kepala",
+  "kepalanya",
+  "kepengurusan",
+  "kepolisian",
+  "kepulauan",
+  "kerajaan",
+  "kerajaannya",
+  "kerak",
+  "keraton",
+  "kereta",
+  "kertas",
+  "kerumunan",
+  "kesatuan",
+  "keseluruhan",
+  "kesultanan",
+  "ketentaraan",
+  "ketiak",
+  "ketiga",
+  "ketinggian",
+  "keuskupan",
+  "keyboard",
+  "khalayak",
+  "khatulistiwa",
+  "kilang",
+  "kilometer",
+  "kios",
+  "kiri",
+  "kisah",
+  "kisaran",
+  "kitab",
+  "klab",
+  "klasemen",
+  "klinik",
+  "klub",
+  "klubnya",
+  "koin",
+  "kokpit",
+  "kolam",
+  "kolese",
+  "kolom",
+  "kolong",
+  "koloni",
+  "komedi",
+  "komik",
+  "komisi",
+  "komite",
+  "kompartemen",
+  "kompetisi",
+  "komplek",
+  "kompleks",
+  "komputer",
+  "komune",
+  "komunitas",
+  "kondisi",
+  "konferensi",
+  "kongres",
+  "konser",
+  "konsol",
+  "konsulat",
+  "konter",
+  "kontes",
+  "konvensi",
+  "koordinat",
+  "koran",
+  "korea",
+  "koridor",
+  "korps",
+  "kota",
+  "kotak",
+  "kotamadya",
+  "kotanya",
+  "kraton",
+  "kuadran",
+  "kuala",
+  "kualifikasi",
+  "kuartal",
+  "kuarter",
+  "kubah",
+  "kubu",
+  "kuburan",
+  "kuil",
+  "kulit",
+  "kulitnya",
+  "kumpulan",
+  "kursi",
+  "kursinya",
+  "kursus",
+  "kutub",
+  "lab",
+  "label",
+  "laboratorium",
+  "laboratoriumnya",
+  "ladang",
+  "laga",
+  "lagu",
+  "laguna",
+  "lagunya",
+  "lahan",
+  "lain",
+  "lajur",
+  "laman",
+  "lambang",
+  "lambung",
+  "lampu",
+  "landas",
+  "landasan",
+  "langit",
+  "lantai",
+  "lap",
+  "lapang",
+  "lapangan",
+  "lapisan",
+  "laporan",
+  "latar",
+  "laut",
+  "lautan",
+  "layanan",
+  "layar",
+  "lebih",
+  "leg",
+  "legislatif",
+  "leher",
+  "lehernya",
+  "lemari",
+  "lembaga",
+  "lembah",
+  "lempeng",
+  "lengan",
+  "lengannya",
+  "lereng",
+  "level",
+  "liang",
+  "lidah",
+  "lift",
+  "liga",
+  "lima",
+  "lingkar",
+  "lingkaran",
+  "lingkungan",
+  "lingkungannya",
+  "lingkup",
+  "lini",
+  "lintang",
+  "lintas",
+  "lintasan",
+  "literatur",
+  "live",
+  "lobi",
+  "lobus",
+  "logo",
+  "lokasi",
+  "loket",
+  "lokomotif",
+  "lomba",
+  "lorong",
+  "loteng",
+  "luar",
+  "luarnya",
+  "lubang",
+  "lubuk",
+  "lukisan",
+  "lumbung",
+  "lumpur",
+  "lutut",
+  "lututnya",
+  "madrasah",
+  "mahkamah",
+  "mahkota",
+  "majalah",
+  "majelis",
+  "makam",
+  "makamnya",
+  "makanan",
+  "mal",
+  "malam",
+  "mall",
+  "mana",
+  "manajemen",
+  "manakah",
+  "manca",
+  "mancanegara",
+  "manga",
+  "mangkuk",
+  "mantan",
+  "mantel",
+  "markas",
+  "markasnya",
+  "masa",
+  "masanya",
+  "masing",
+  "masjid",
+  "maskapai",
+  "masyarakat",
+  "mata",
+  "matanya",
+  "mausoleum",
+  "mayoritas",
+  "medan",
+  "media",
+  "medium",
+  "meja",
+  "mejanya",
+  "membran",
+  "memori",
+  "menara",
+  "menit",
+  "menu",
+  "merek",
+  "meridian",
+  "mesin",
+  "milenium",
+  "militer",
+  "mimbar",
+  "minggu",
+  "mingguan",
+  "mini",
+  "miniseri",
+  "misi",
+  "mitokondria",
+  "mitologi",
+  "mobil",
+  "mobilnya",
+  "mode",
+  "moncong",
+  "monumen",
+  "motor",
+  "muara",
+  "muka",
+  "mukanya",
+  "mulut",
+  "mulutnya",
+  "munisipalitas",
+  "museum",
+  "musik",
+  "musikal",
+  "musim",
+  "nagari",
+  "nama",
+  "namanya",
+  "naskah",
+  "negara",
+  "negaranya",
+  "negera",
+  "negeri",
+  "negerinya",
+  "negri",
+  "neraca",
+  "neraka",
+  "nobelprize",
+  "nomor",
+  "novel",
+  "nusantara",
+  "oasis",
+  "objek",
+  "observatorium",
+  "olahraga",
+  "oleh",
+  "olimpiade",
+  "opera",
+  "orbit",
+  "orbitnya",
+  "organ",
+  "organisasi",
+  "orkestra",
+  "otak",
+  "otot",
+  "pabrik",
+  "pabriknya",
+  "pada",
+  "padang",
+  "paddock",
+  "padepokan",
+  "paduan",
+  "padukuhan",
+  "pagar",
+  "pagi",
+  "paha",
+  "pahanya",
+  "pakaian",
+  "pakaiannya",
+  "paket",
+  "paling",
+  "pameran",
+  "panci",
+  "panel",
+  "panggung",
+  "pangkal",
+  "pangkalan",
+  "pangkalnya",
+  "pangkuan",
+  "pangkuannya",
+  "pantai",
+  "panti",
+  "papan",
+  "parit",
+  "parlemen",
+  "paroki",
+  "partai",
+  "paru",
+  "paruh",
+  "pasal",
+  "pasar",
+  "pasaran",
+  "pasir",
+  "pasukan",
+  "pasukannya",
+  "paviliun",
+  "pdat",
+  "pedalaman",
+  "pedesaan",
+  "pedukuhan",
+  "pegunungan",
+  "pekan",
+  "pekarangan",
+  "pekerjaan",
+  "pekuburan",
+  "pelabuhan",
+  "peladen",
+  "pelat",
+  "pelataran",
+  "pelbagai",
+  "pelosok",
+  "pelukan",
+  "pemakaman",
+  "pemandian",
+  "pematang",
+  "pembangkit",
+  "pembuangan",
+  "pembukaan",
+  "pembuluh",
+  "pemerintah",
+  "pemerintahan",
+  "pemilihan",
+  "pemilu",
+  "pemukiman",
+  "pemutaran",
+  "penampilan",
+  "penangkaran",
+  "pendidikan",
+  "pendopo",
+  "penerbangan",
+  "pengadilan",
+  "pengasingan",
+  "penghargaan",
+  "penghujung",
+  "penginapan",
+  "pengungsian",
+  "penjualan",
+  "penjuru",
+  "pentas",
+  "penutup",
+  "penyimpanan",
+  "penyisihan",
+  "pepohonan",
+  "peradaban",
+  "perahu",
+  "perairan",
+  "peramban",
+  "peran",
+  "perang",
+  "perangkat",
+  "perantauan",
+  "perapian",
+  "perayaan",
+  "perbankan",
+  "perbatasan",
+  "perbukitan",
+  "percetakan",
+  "perdagangan",
+  "perdesaan",
+  "perebutan",
+  "perempat",
+  "perempatan",
+  "perempatfinal",
+  "perfilman",
+  "pergelangan",
+  "perguruan",
+  "peringatan",
+  "peringkat",
+  "periode",
+  "peristiwa",
+  "perjalanan",
+  "perkampungan",
+  "perkantoran",
+  "perkebunan",
+  "perkemahan",
+  "perkotaan",
+  "perkuliahan",
+  "perkumpulan",
+  "perlintasan",
+  "perlombaan",
+  "permainan",
+  "permukaan",
+  "permukaannya",
+  "permukiman",
+  "permulaan",
+  "pernikahan",
+  "peron",
+  "perpanjangan",
+  "perpustakaan",
+  "pers",
+  "persawahan",
+  "persepak",
+  "persidangan",
+  "persimpangan",
+  "pertambangan",
+  "pertandingan",
+  "pertanian",
+  "pertapaan",
+  "pertarungan",
+  "pertelevisian",
+  "pertempuran",
+  "pertemuan",
+  "pertengahan",
+  "pertigaan",
+  "pertunjukan",
+  "perumahan",
+  "perusahaan",
+  "perusahaannya",
+  "perut",
+  "perutnya",
+  "pesan",
+  "pesantren",
+  "pesawat",
+  "pesisir",
+  "pesta",
+  "peta",
+  "petak",
+  "peternakan",
+  "peti",
+  "piala",
+  "piano",
+  "pihak",
+  "pihaknya",
+  "pikiran",
+  "pikirannya",
+  "pilar",
+  "pinggang",
+  "pinggangnya",
+  "pinggir",
+  "pinggiran",
+  "pinggirnya",
+  "pinggul",
+  "pintu",
+  "pipi",
+  "pipinya",
+  "piramida",
+  "piring",
+  "piringan",
+  "pit",
+  "pita",
+  "planet",
+  "platform",
+  "play",
+  "podium",
+  "pohon",
+  "pojok",
+  "politik",
+  "pom",
+  "pondok",
+  "ponsel",
+  "populasi",
+  "poros",
+  "portal",
+  "pos",
+  "posisi",
+  "posisinya",
+  "poster",
+  "pot",
+  "pra",
+  "prangko",
+  "prasasti",
+  "prefektur",
+  "produk",
+  "profil",
+  "program",
+  "properti",
+  "propinsi",
+  "provinsi",
+  "provinsinya",
+  "proyek",
+  "pub",
+  "publik",
+  "pucuk",
+  "pulau",
+  "puluhan",
+  "puncak",
+  "puncaknya",
+  "pundak",
+  "pundaknya",
+  "punggung",
+  "punggungnya",
+  "pura",
+  "puri",
+  "pusat",
+  "pusatnya",
+  "puskesmas",
+  "putaran",
+  "radar",
+  "radio",
+  "rahang",
+  "rahim",
+  "rak",
+  "rambut",
+  "rambutnya",
+  "ranah",
+  "rangkaian",
+  "ranjang",
+  "ranking",
+  "rantau",
+  "ranting",
+  "rapat",
+  "rasi",
+  "ratusan",
+  "rawa",
+  "reaktor",
+  "real",
+  "region",
+  "regional",
+  "rekaman",
+  "rekening",
+  "rel",
+  "reli",
+  "relief",
+  "rentang",
+  "republik",
+  "reruntuhan",
+  "resepsi",
+  "resimen",
+  "resor",
+  "restoran",
+  "retina",
+  "ribuan",
+  "rilis",
+  "ring",
+  "roda",
+  "roket",
+  "ronde",
+  "rongga",
+  "ruang",
+  "ruangan",
+  "ruas",
+  "rubrik",
+  "rue",
+  "rumah",
+  "rumahnya",
+  "rumpun",
+  "rumput",
+  "rute",
+  "saat",
+  "sabana",
+  "sabuk",
+  "saham",
+  "saku",
+  "salah",
+  "salju",
+  "salon",
+  "saluran",
+  "samping",
+  "sampingnya",
+  "sampul",
+  "sampulnya",
+  "samudera",
+  "samudra",
+  "sana",
+  "sanalah",
+  "sanggar",
+  "sarang",
+  "satelit",
+  "satu",
+  "satuan",
+  "sawah",
+  "sayap",
+  "sayapnya",
+  "scene",
+  "seantero",
+  "season",
+  "sebagai",
+  "sebagian",
+  "sebalah",
+  "sebelah",
+  "sebelahnya",
+  "sebelas",
+  "seberang",
+  "seberangnya",
+  "sebidang",
+  "sebuah",
+  "sedikitnya",
+  "sedimen",
+  "segala",
+  "segenap",
+  "segmen",
+  "sejarah",
+  "sejumlah",
+  "sekeliling",
+  "sekelilingnya",
+  "sekitar",
+  "sekitaran",
+  "sekitarnya",
+  "sekolah",
+  "sekolahan",
+  "sekolahnya",
+  "sektor",
+  "sekuel",
+  "sekujur",
+  "sel",
+  "sela",
+  "selat",
+  "selatan",
+  "selatannya",
+  "selnya",
+  "selokan",
+  "seluruh",
+  "semak",
+  "sembarang",
+  "sembilan",
+  "semenanjung",
+  "semesta",
+  "semester",
+  "semi",
+  "semifinal",
+  "seminari",
+  "semua",
+  "senat",
+  "sendang",
+  "seni",
+  "senja",
+  "senjata",
+  "sentra",
+  "sepak",
+  "sepanjang",
+  "separuh",
+  "sepeda",
+  "sepuluh",
+  "seputar",
+  "seputaran",
+  "seragam",
+  "serambi",
+  "seri",
+  "serial",
+  "serikat",
+  "server",
+  "sesi",
+  "setengah",
+  "setiap",
+  "setidaknya",
+  "showcase",
+  "siang",
+  "siaran",
+  "simpang",
+  "sinagoge",
+  "sinetron",
+  "singel",
+  "singgasana",
+  "single",
+  "sini",
+  "sirkuit",
+  "sirkus",
+  "sisa",
+  "sisi",
+  "sisinya",
+  "sistem",
+  "sitkom",
+  "sitoplasma",
+  "sitosol",
+  "situ",
+  "situasi",
+  "situs",
+  "situsnya",
+  "skala",
+  "skuad",
+  "skuat",
+  "slot",
+  "smartphone",
+  "sofa",
+  "sore",
+  "sorga",
+  "sosial",
+  "soundtrack",
+  "spektrum",
+  "stadion",
+  "stan",
+  "starting",
+  "stasiun",
+  "stepa",
+  "stratosfer",
+  "struktur",
+  "studi",
+  "studio",
+  "suatu",
+  "sub",
+  "substrat",
+  "sudut",
+  "suhu",
+  "suku",
+  "sumber",
+  "sumbu",
+  "sumsum",
+  "sumur",
+  "sungai",
+  "supermarket",
+  "surat",
+  "surau",
+  "surga",
+  "tabel",
+  "tablet",
+  "tabloid",
+  "tahanan",
+  "tahap",
+  "tahapan",
+  "tahta",
+  "tahun",
+  "tajuk",
+  "takhta",
+  "tali",
+  "taman",
+  "tamanismailmarzuki",
+  "tambak",
+  "tampilan",
+  "tanah",
+  "tanahnya",
+  "tanaman",
+  "tangan",
+  "tanganmu",
+  "tangannya",
+  "tangga",
+  "tanggal",
+  "tanggul",
+  "tangki",
+  "tanjung",
+  "tapal",
+  "tatar",
+  "tataran",
+  "team",
+  "teater",
+  "tebing",
+  "teknologi",
+  "teks",
+  "telaga",
+  "telapak",
+  "televisi",
+  "telinga",
+  "telinganya",
+  "teluk",
+  "tembok",
+  "tempat",
+  "tempatnya",
+  "tenda",
+  "tengah",
+  "tengahnya",
+  "tenggara",
+  "tenggorokan",
+  "tenggorokannya",
+  "tengkorak",
+  "tengkuk",
+  "tentangan",
+  "tentara",
+  "teori",
+  "tepi",
+  "tepian",
+  "tepinya",
+  "teras",
+  "teritori",
+  "teritorial",
+  "terminal",
+  "terowongan",
+  "terumbu",
+  "the",
+  "tiang",
+  "tiap",
+  "tiga",
+  "tikungan",
+  "tim",
+  "timeslot",
+  "timnas",
+  "timnya",
+  "timur",
+  "timurlaut",
+  "tingkat",
+  "tingkatan",
+  "tipe",
+  "titik",
+  "toilet",
+  "toko",
+  "tokohindonesia",
+  "tokonya",
+  "tokusatsu",
+  "top",
+  "topi",
+  "track",
+  "trailer",
+  "trek",
+  "tribun",
+  "troposfer",
+  "trotoar",
+  "truk",
+  "tubuh",
+  "tubuhnya",
+  "tugu",
+  "tujuan",
+  "tujuh",
+  "tulang",
+  "tulisan",
+  "tumpukan",
+  "tunggal",
+  "tungku",
+  "tur",
+  "turnamen",
+  "twitter",
+  "uang",
+  "udara",
+  "ufuk",
+  "ujian",
+  "ujung",
+  "ujungnya",
+  "umur",
+  "una",
+  "unit",
+  "universitas",
+  "untuk",
+  "upacara",
+  "urutan",
+  "usaha",
+  "usia",
+  "usianya",
+  "usus",
+  "utara",
+  "utaranya",
+  "vagina",
+  "venue",
+  "versi",
+  "video",
+  "vihara",
+  "vila",
+  "villa",
+  "volume",
+  "wadah",
+  "waduk",
+  "wahana",
+  "wajah",
+  "wajahnya",
+  "wajan",
+  "waktu",
+  "warung",
+  "web",
+  "website",
+  "wilayah",
+  "wilayahnya",
+  "wisma",
+  "www",
+  "yang",
+  "yayasan",
+  "youtube",
+  "yurisdiksi",
+  "zaman",
+  "zamannya",
+  "zona"
+ ],
+ "tempat": [
+  "abad",
+  "acara",
+  "air",
+  "akademi",
+  "akhir",
+  "akhirat",
+  "akun",
+  "alam",
+  "album",
+  "aliran",
+  "almamaternya",
+  "altar",
+  "alun",
+  "anak",
+  "angkasa",
+  "angkatan",
+  "anime",
+  "antara",
+  "antaranya",
+  "apartemen",
+  "apartemennya",
+  "aplikasi",
+  "area",
+  "areal",
+  "arena",
+  "artikel",
+  "asrama",
+  "atap",
+  "atas",
+  "atau",
+  "atmosfer",
+  "aula",
+  "awal",
+  "awan",
+  "ayat",
+  "babak",
+  "badan",
+  "bagian",
+  "balai",
+  "balapan",
+  "band",
+  "bandar",
+  "bandara",
+  "bangku",
+  "bangunan",
+  "bank",
+  "banyak",
+  "bar",
+  "barat",
+  "baris",
+  "barisan",
+  "batang",
+  "batu",
+  "bawah",
+  "beberapa",
+  "bekas",
+  "belahan",
+  "belakang",
+  "bengkel",
+  "benteng",
+  "benua",
+  "berbagai",
+  "biara",
+  "bibir",
+  "bilangan",
+  "bioskop",
+  "bisnis",
+  "blantika",
+  "blog",
+  "box",
+  "bukit",
+  "buku",
+  "bulan",
+  "bumi",
+  "bursa",
+  "cabang",
+  "candi",
+  "cekungan",
+  "celah",
+  "cerita",
+  "chart",
+  "dada",
+  "dadanya",
+  "daerah",
+  "daerahnya",
+  "dalam",
+  "dalamnya",
+  "danau",
+  "dapur",
+  "darat",
+  "daratan",
+  "dasar",
+  "dataran",
+  "dekade",
+  "dekat",
+  "delapan",
+  "delta",
+  "depan",
+  "departemen",
+  "dermaga",
+  "desa",
+  "desanya",
+  "dewan",
+  "dinding",
+  "distrik",
+  "divisi",
+  "drama",
+  "dua",
+  "dunia",
+  "dusun",
+  "edisi",
+  "empat",
+  "enam",
+  "episode",
+  "era",
+  "fakultas",
+  "fase",
+  "fasilitas",
+  "festival",
+  "film",
+  "filmindonesia",
+  "final",
+  "forum",
+  "frekuensi",
+  "front",
+  "galaksi",
+  "galangan",
+  "game",
+  "garasi",
+  "garis",
+  "gedung",
+  "gerbang",
+  "gereja",
+  "grid",
+  "grup",
+  "gua",
+  "gudang",
+  "gunung",
+  "gurun",
+  "habitat",
+  "halaman",
+  "halte",
+  "hampir",
+  "harian",
+  "hidung",
+  "hilir",
+  "hotel",
+  "http",
+  "hulu",
+  "hutan",
+  "ibu",
+  "ibukota",
+  "iklan",
+  "iklim",
+  "indonesia",
+  "industri",
+  "internal",
+  "internet",
+  "inti",
+  "istana",
+  "istananya",
+  "jalan",
+  "jalanan",
+  "jalur",
+  "jam",
+  "jantung",
+  "jaringan",
+  "jawa",
+  "jembatan",
+  "jendela",
+  "jurnal",
+  "jurusan",
+  "kabin",
+  "kabinet",
+  "kabupaten",
+  "kafe",
+  "kaki",
+  "kakinya",
+  "kalender",
+  "kamar",
+  "kamp",
+  "kampung",
+  "kampus",
+  "kanal",
+  "kanan",
+  "kancah",
+  "kandang",
+  "kantor",
+  "kantornya",
+  "kapal",
+  "kapel",
+  "kastil",
+  "kategori",
+  "kawasan",
+  "kayu",
+  "kebun",
+  "kecamatan",
+  "kedai",
+  "kedalaman",
+  "kediaman",
+  "kediamannya",
+  "kedua",
+  "keempat",
+  "kehidupan",
+  "kejuaraan",
+  "kekaisaran",
+  "kelas",
+  "keluarga",
+  "keluarganya",
+  "kelurahan",
+  "kepala",
+  "kepulauan",
+  "kerajaan",
+  "kerajaannya",
+  "kerak",
+  "keraton",
+  "kereta",
+  "kertas",
+  "ketiak",
+  "ketiga",
+  "ketinggian",
+  "keuskupan",
+  "kiri",
+  "kitab",
+  "klasemen",
+  "klinik",
+  "klub",
+  "kokpit",
+  "kolam",
+  "kolom",
+  "koloni",
+  "komik",
+  "kompetisi",
+  "komplek",
+  "kompleks",
+  "komputer",
+  "komunitas",
+  "konferensi",
+  "konser",
+  "kontes",
+  "koran",
+  "koridor",
+  "kota",
+  "kotak",
+  "kualifikasi",
+  "kuburan",
+  "kuil",
+  "kulit",
+  "kursi",
+  "kutub",
+  "laboratorium",
+  "ladang",
+  "laga",
+  "lagu",
+  "lahan",
+  "laman",
+  "landasan",
+  "langit",
+  "lantai",
+  "lapangan",
+  "lapisan",
+  "laut",
+  "lautan",
+  "layanan",
+  "layar",
+  "leg",
+  "leher",
+  "lembaga",
+  "lembah",
+  "lengan",
+  "lereng",
+  "level",
+  "liga",
+  "lima",
+  "lingkungan",
+  "lini",
+  "lintas",
+  "lintasan",
+  "lokasi",
+  "lorong",
+  "luar",
+  "luarnya",
+  "lubang",
+  "majalah",
+  "majelis",
+  "makam",
+  "malam",
+  "mana",
+  "mancanegara",
+  "manga",
+  "markas",
+  "masjid",
+  "masyarakat",
+  "medan",
+  "media",
+  "meja",
+  "menara",
+  "menit",
+  "mesin",
+  "militer",
+  "minggu",
+  "mobil",
+  "mobilnya",
+  "mulut",
+  "museum",
+  "musik",
+  "musim",
+  "nagari",
+  "negara",
+  "negaranya",
+  "negeri",
+  "negerinya",
+  "neraka",
+  "nomor",
+  "novel",
+  "nusantara",
+  "orbit",
+  "otak",
+  "pabrik",
+  "padang",
+  "pagi",
+  "pameran",
+  "panggung",
+  "pangkal",
+  "pangkalan",
+  "pantai",
+  "panti",
+  "papan",
+  "parlemen",
+  "paroki",
+  "partai",
+  "paru",
+  "paruh",
+  "pasal",
+  "pasar",
+  "pedalaman",
+  "pedesaan",
+  "pegunungan",
+  "pekarangan",
+  "pekuburan",
+  "pelabuhan",
+  "pelbagai",
+  "pelosok",
+  "pemakaman",
+  "pemerintah",
+  "pemerintahan",
+  "pemilihan",
+  "pemukiman",
+  "penangkaran",
+  "pengadilan",
+  "pengasingan",
+  "penghujung",
+  "penjuru",
+  "pentas",
+  "perairan",
+  "perangkat",
+  "perbatasan",
+  "perbukitan",
+  "perdesaan",
+  "perempat",
+  "perempatan",
+  "perguruan",
+  "peringkat",
+  "periode",
+  "perkampungan",
+  "perkebunan",
+  "perkemahan",
+  "perkotaan",
+  "perlintasan",
+  "permainan",
+  "permukaan",
+  "permukiman",
+  "perpustakaan",
+  "persimpangan",
+  "pertambangan",
+  "pertandingan",
+  "pertanian",
+  "pertemuan",
+  "perusahaan",
+  "perut",
+  "pesantren",
+  "pesawat",
+  "pesisir",
+  "pesta",
+  "peta",
+  "peternakan",
+  "pihak",
+  "pintu",
+  "planet",
+  "platform",
+  "pohon",
+  "pondok",
+  "ponsel",
+  "pos",
+  "posisi",
+  "prefektur",
+  "provinsi",
+  "proyek",
+  "pulau",
+  "puncak",
+  "punggung",
+  "pusat",
+  "putaran",
+  "radio",
+  "ranah",
+  "rasi",
+  "rawa",
+  "region",
+  "reruntuhan",
+  "restoran",
+  "ronde",
+  "ruang",
+  "ruangan",
+  "rumah",
+  "rumahnya",
+  "rute",
+  "saluran",
+  "samping",
+  "sampul",
+  "samudra",
+  "sana",
+  "satu",
+  "sawah",
+  "sayap",
+  "seantero",
+  "sebagian",
+  "sebelah",
+  "seberang",
+  "sebuah",
+  "segmen",
+  "sejarah",
+  "sejumlah",
+  "sekeliling",
+  "sekelilingnya",
+  "sekitar",
+  "sekolah",
+  "sekolahnya",
+  "sektor",
+  "selat",
+  "selatan",
+  "seluruh",
+  "sembilan",
+  "semenanjung",
+  "semi",
+  "semifinal",
+  "seminari",
+  "semua",
+  "sepak",
+  "sepanjang",
+  "sepuluh",
+  "seri",
+  "serial",
+  "server",
+  "sesi",
+  "setiap",
+  "siang",
+  "sinetron",
+  "sini",
+  "sirkuit",
+  "sisa",
+  "sisi",
+  "sistem",
+  "situ",
+  "situs",
+  "sore",
+  "sorga",
+  "stadion",
+  "stasiun",
+  "studio",
+  "sudut",
+  "suku",
+  "sumber",
+  "sungai",
+  "surat",
+  "surga",
+  "tabel",
+  "tahap",
+  "taman",
+  "tanah",
+  "tangga",
+  "teater",
+  "tebing",
+  "televisi",
+  "teluk",
+  "tembok",
+  "tempatnya",
+  "tengah",
+  "tenggara",
+  "tentangan",
+  "tepi",
+  "tepian",
+  "teras",
+  "teritori",
+  "terminal",
+  "terowongan",
+  "the",
+  "tiang",
+  "tiap",
+  "tiga",
+  "tikungan",
+  "tim",
+  "timnas",
+  "timur",
+  "tingkat",
+  "toko",
+  "tokohindonesia",
+  "trek",
+  "tribun",
+  "tubuh",
+  "tujuh",
+  "tur",
+  "turnamen",
+  "udara",
+  "ujung",
+  "unit",
+  "universitas",
+  "urutan",
+  "usia",
+  "usus",
+  "utara",
+  "versi",
+  "video",
+  "wajah",
+  "wajahnya",
+  "warung",
+  "website",
+  "wilayah",
+  "wilayahnya",
+  "www",
+  "zaman",
+  "zamannya",
+  "zona"
+ ],
+ "istilah": [
+  "multinomial",
+  "univariat",
+  "bivariat",
+  "multivariat",
+  "bibliometrik",
+  "usabilitas",
+  "heteroskedastisitas",
+  "homoskedastisitas",
+  "multikolinearitas",
+  "autokorelasi",
+  "homoskedastis",
+  "kointegrasi",
+  "klaster",
+  "klasterisasi",
+  "pengklasteran",
+  "regresor",
+  "prediktor",
+  "kovariat",
+  "estimator",
+  "galat",
+  "pencilan",
+  "peubah",
+  "dummy",
+  "posterior",
+  "prior",
+  "bayesian",
+  "resampel",
+  "imputasi",
+  "stasioner",
+  "stasioneritas",
+  "spasial",
+  "temporal",
+  "geospasial",
+  "nonrespons",
+  "deskriptif",
+  "inferensial",
+  "kuantil",
+  "desil",
+  "kuartil",
+  "logit",
+  "probit",
+  "odds",
+  "panel",
+  "nonparametrik",
+  "parametrik",
+  "pendugaan",
+  "penduga",
+  "overdispersi",
+  "eksogen",
+  "endogen",
+  "determinan",
+  "pandemi",
+  "vaksinasi",
+  "stunting",
+  "swamedikasi",
+  "disabilitas",
+  "urbanisasi",
+  "pariwisata",
+  "daring",
+  "luring",
+  "laman",
+  "antarmuka",
+  "sosiodemografi",
+  "hlm",
+  "dkk",
+  "dll",
+  "heteroskedastis",
+  "luaran",
+  "nonlinear",
+  "nonstasioner",
+  "nonsampling",
+  "simulasi",
+  "iterasi",
+  "iteratif",
+  "konvergensi",
+  "konvergen",
+  "estimasi",
+  "mengestimasi",
+  "mengestimasikan",
+  "diestimasi",
+  "diestimasikan",
+  "estimasinya",
+  "takbias",
+  "ketakbiasan",
+  "ragam",
+  "varians",
+  "kovarians",
+  "kovariansi",
+  "peragam",
+  "persentil",
+  "kurtosis",
+  "skewness",
+  "multistage",
+  "klastering",
+  "subpopulasi",
+  "subsampel",
+  "resampling",
+  "bootstrap",
+  "jackknife",
+  "bayes",
+  "markov",
+  "rerata",
+  "prapemrosesan",
+  "hiperparameter",
+  "dekomposisi",
+  "ketidakseimbangan",
+  "ketidakpastian",
+  "keberagaman",
+  "ketercakupan",
+  "ketidaklengkapan",
+  "antarwilayah",
+  "antarvariabel",
+  "antarkelompok",
+  "antarindividu",
+  "antarkabupaten",
+  "antarprovinsi",
+  "susenas",
+  "sakernas",
+  "podes",
+  "lansia",
+  "balita",
+  "morbiditas",
+  "komorbiditas",
+  "komorbid",
+  "prevalensi",
+  "insidensi",
+  "etiologi",
+  "fertilitas",
+  "mortalitas",
+  "migran",
+  "komuter",
+  "demografis",
+  "elastisitas",
+  "likuiditas",
+  "solvabilitas",
+  "profitabilitas",
+  "moneter",
+  "fiskal",
+  "eksternalitas",
+  "etnografi",
+  "etnografis",
+  "fenomenologi",
+  "fenomenologis",
+  "triangulasi",
+  "reliabilitas",
+  "validitas",
+  "pedagogis",
+  "pedagogik",
+  "literasi",
+  "numerasi",
+  "afektif",
+  "kognitif",
+  "psikomotorik",
+  "reologi",
+  "termodinamika",
+  "hidrolika",
+  "kuat",
+  "tegangan",
+  "spesimen",
+  "komposit",
+  "biomassa",
+  "fotosintesis",
+  "mikroba",
+  "agronomi",
+  "varietas",
+  "kultivar",
+  "pengkaji",
+  "pengkajian",
+  "simpatis",
+  "parasimpatis",
+  "biblis",
+  "fasa",
+  "feasibel"
+ ],
+ "aturan": [
+  {
+   "id": "koma-bahwa",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": ",( bahwa\\b)",
+   "g": 0,
+   "fix": [
+    "$1"
+   ],
+   "tanpa_koma_sebelum": 80,
+   "idn": "Tanpa koma sebelum \"bahwa\".",
+   "en": "No comma before “bahwa”.",
+   "salah": [
+    "Peneliti menyimpulkan, bahwa data itu baik."
+   ],
+   "benar": [
+    "Peneliti menyimpulkan, berdasarkan data, bahwa hasilnya baik."
+   ]
+  },
+  {
+   "id": "koma-tetapi",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "([A-Za-zÀ-ɏ\\d)%]) (tetapi|sedangkan|melainkan)\\b",
+   "g": 0,
+   "fix": [
+    "$1, $2"
+   ],
+   "idn": "Koma sebelum tetapi/sedangkan/melainkan.",
+   "en": "Put a comma before “tetapi”, “sedangkan” and “melainkan”.",
+   "salah": [
+    "Biayanya murah tetapi hasilnya baik."
+   ],
+   "benar": [
+    "Biayanya murah, tetapi hasilnya baik."
+   ]
+  },
+  {
+   "id": "koma-daftar",
+   "kel": "Tanda baca",
+   "sev": 1,
+   "re": "\\b[A-Za-zÀ-ɏ-]+, [A-Za-zÀ-ɏ-]+(?: [A-Za-zÀ-ɏ-]+){0,2}( (?:dan|atau|serta)) [A-Za-zÀ-ɏ]",
+   "g": 1,
+   "fix": [
+    ",$1"
+   ],
+   "kecuali_isi": "\\b(?:yaitu|yakni|termasuk|seperti)\\b",
+   "idn": "Perincian tiga unsur atau lebih memakai koma sebelum dan/atau.",
+   "en": "A list of three or more takes a comma before the last “dan” or “atau”.",
+   "salah": [
+    "Bahannya kertas, pensil dan buku."
+   ],
+   "benar": [
+    "Bahannya kertas, pensil, dan buku."
+   ]
+  },
+  {
+   "id": "spasi-sesudah",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "([A-Za-zÀ-ɏ\\d)])([,;])([A-Za-zÀ-ɏ])",
+   "g": 0,
+   "fix": [
+    "$1$2 $3"
+   ],
+   "idn": "Beri spasi sesudah tanda baca.",
+   "en": "Put a space after the punctuation mark.",
+   "salah": [
+    "Data,metode, dan hasil."
+   ],
+   "benar": [
+    "Data, metode, dan hasil."
+   ]
+  },
+  {
+   "id": "titikdua",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "\\b(adalah|yaitu|yakni|meliputi|ialah):(?= [A-Za-z0-9])",
+   "g": 0,
+   "fix": [
+    "$1"
+   ],
+   "idn": "Tanpa titik dua sesudah kata ini.",
+   "en": "No colon after this word.",
+   "salah": [
+    "Datanya adalah: umur dan jenis kelamin."
+   ],
+   "benar": [
+    "Datanya adalah umur dan jenis kelamin."
+   ]
+  },
+  {
+   "id": "koma-anak",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)(Karena|Jika|Apabila|Meskipun|Walaupun|Ketika|Setelah|Agar) (?!itu\\b|demikian\\b|ini\\b)[^,.;!?\\n]{25,200}[.!?]",
+   "g": 1,
+   "cs": true,
+   "idn": "Anak kalimat di depan perlu koma sebelum induk kalimat.",
+   "en": "A clause at the start needs a comma before the main clause.",
+   "salah": [
+    "Karena jumlah sampel yang diambil terlalu kecil hasil penelitian ini lemah."
+   ],
+   "benar": [
+    "Karena jumlah sampel terlalu kecil, hasil penelitian ini lemah."
+   ]
+  },
+  {
+   "id": "awal-konjungsi",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)((?:Sehingga|Sedangkan|Dimana|Di mana|Yang mana|Tetapi|Tapi|Atau|Melainkan|Serta),?) [a-zß-öø-ÿ]",
+   "g": 1,
+   "cs": true,
+   "peta": {
+    "sehingga": [
+     "Akibatnya,",
+     "Dengan demikian,"
+    ],
+    "sedangkan": [
+     "Sementara itu,",
+     "Adapun"
+    ],
+    "tetapi": [
+     "Namun,"
+    ],
+    "tapi": [
+     "Namun,"
+    ],
+    "melainkan": [],
+    "serta": []
+   },
+   "bukan_tanya": true,
+   "idn": "Kata hubung ini tidak mengawali kalimat.",
+   "en": "This conjunction does not start a sentence.",
+   "salah": [
+    "Datanya kecil. Sehingga hasilnya lemah."
+   ],
+   "benar": [
+    "Di mana responden tinggal?"
+   ]
+  },
+  {
+   "id": "ganda-meskipun",
+   "kel": "Kata hubung",
+   "sev": 3,
+   "re": "\\b(?:Meskipun|Walaupun|Meski|Walau|Kendati)\\b[^.;!?,\\n]{4,140}, ((?:tetapi|namun|akan tetapi) )",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    ""
+   ],
+   "idn": "Pilih \"meskipun\" atau \"tetapi\".",
+   "en": "Use “meskipun” or “tetapi”, not both.",
+   "salah": [
+    "Meskipun datanya kecil, tetapi hasilnya baik."
+   ],
+   "benar": [
+    "Meskipun datanya kecil, hasilnya baik."
+   ]
+  },
+  {
+   "id": "ganda-karena",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b(?:Karena|Berdasarkan|Dengan|Setelah|Untuk|Agar)\\b[^.;!?,\\n]{4,140}, (maka )",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    ""
+   ],
+   "idn": "\"Maka\" tidak diperlukan sesudah anak kalimat ini.",
+   "en": "“Maka” is not needed after this clause.",
+   "salah": [
+    "Karena datanya kecil, maka hasilnya lemah."
+   ],
+   "benar": [
+    "Karena datanya kecil, hasilnya lemah."
+   ]
+  },
+  {
+   "id": "namun-tengah",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": ", (namun) ",
+   "g": 1,
+   "fix": [
+    "tetapi"
+   ],
+   "bukan_awal": "^\\s*(?:Meskipun|Walaupun|Meski|Walau|Kendati)\\b",
+   "idn": "\"Namun\" dipakai antarkalimat; di dalam kalimat gunakan \"tetapi\".",
+   "en": "“Namun” links sentences; inside a sentence use “tetapi”.",
+   "salah": [
+    "Datanya kecil, namun hasilnya baik."
+   ],
+   "benar": [
+    "Datanya kecil, tetapi hasilnya baik."
+   ]
+  },
+  {
+   "id": "akan-tetapi",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": ", (akan tetapi|oleh karena itu|dengan demikian) ",
+   "g": 1,
+   "idn": "Penghubung antarkalimat: mulai kalimat baru.",
+   "en": "This phrase links two sentences: start a new sentence.",
+   "salah": [
+    "Datanya kecil, oleh karena itu hasilnya lemah."
+   ],
+   "benar": [
+    "Datanya kecil. Oleh karena itu, hasilnya lemah."
+   ]
+  },
+  {
+   "id": "tidak-hanya",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\btidak hanya\\b[^.;\\n]{2,90}?, ((?:namun|melainkan) juga)\\b",
+   "g": 1,
+   "fix": [
+    "tetapi juga"
+   ],
+   "idn": "Pasangannya: tidak hanya ... tetapi juga.",
+   "en": "The pair is “tidak hanya … tetapi juga”.",
+   "salah": [
+    "Programnya tidak hanya murah, namun juga cepat."
+   ],
+   "benar": [
+    "Programnya tidak hanya murah, tetapi juga cepat."
+   ]
+  },
+  {
+   "id": "bukan-hanya",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\bbukan hanya\\b[^.;\\n]{2,90}?, (tetapi juga)\\b",
+   "g": 1,
+   "fix": [
+    "melainkan juga"
+   ],
+   "idn": "Pasangannya: bukan hanya ... melainkan juga.",
+   "en": "The pair is “bukan hanya … melainkan juga”.",
+   "salah": [
+    "Programnya bukan hanya murah, tetapi juga cepat."
+   ],
+   "benar": [
+    "Programnya bukan hanya murah, melainkan juga cepat."
+   ]
+  },
+  {
+   "id": "baik-ataupun",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b[Bb]aik\\b[^.;,\\n]{2,60} (ataupun|atau)\\b",
+   "g": 1,
+   "fix": [
+    "maupun"
+   ],
+   "idn": "Pasangannya: baik ... maupun.",
+   "en": "The pair is “baik … maupun”.",
+   "salah": [
+    "Penduduk baik kota ataupun desa terdata."
+   ],
+   "benar": [
+    "Penduduk, baik kota maupun desa, terdata."
+   ]
+  },
+  {
+   "id": "antara-dengan",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\bantara [A-Za-zÀ-ɏ-]+(?: [A-Za-zÀ-ɏ-]+)? (dengan)\\b",
+   "g": 1,
+   "fix": [
+    "dan"
+   ],
+   "idn": "Pasangannya: antara ... dan.",
+   "en": "The pair is “antara … dan”.",
+   "salah": [
+    "Ada hubungan antara umur dengan pendapatan."
+   ],
+   "benar": [
+    "Ada hubungan antara umur dan pendapatan."
+   ]
+  },
+  {
+   "id": "subjek-depan",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)((?:Dalam|Pada|Berdasarkan|Dari|Bagi|Untuk|Dengan) [^,.;!?\\n]{3,90}?) (?:menunjukkan|membahas|menjelaskan|menyatakan|mengatakan|menyimpulkan|menganalisis|memperlihatkan|mengungkapkan|diperoleh bahwa|merupakan|dihadiri oleh|diikuti oleh)\\b",
+   "g": 1,
+   "cs": true,
+   "kecuali_isi": "\\b(?:penulis|peneliti|kami|kita)\\b|[A-Za-z]+ [a-z]+ (?:penelitian|studi|kajian|makalah) ini\\b|\\b(?:tersebut|itu|ini) [A-Z]",
+   "idn": "Subjek kalimat didahului kata depan sehingga subjeknya hilang.",
+   "en": "A preposition in front hides the subject of this sentence.",
+   "salah": [
+    "Dalam tabel ini menunjukkan jumlah penduduk.",
+    "Dalam penelitian ini membahas kemiskinan di desa.",
+    "Dalam perayaan itu dihadiri oleh semua guru."
+   ],
+   "benar": [
+    "Tabel ini menunjukkan jumlah penduduk.",
+    "Pada bagian berikutnya penelitian ini membahas simulasi.",
+    "Dalam kesempatan tersebut Rina menjelaskan hasilnya."
+   ]
+  },
+  {
+   "id": "dari-menyimpulkan",
+   "kel": "Kalimat",
+   "sev": 1,
+   "re": "(?:^|[.!?:;] +|\\n)(?:Dari|Berdasarkan) [^,.;!?\\n]{3,60},? (dapat (?:menyimpulkan|disimpulkan|dilihat))\\b",
+   "g": 1,
+   "cs": true,
+   "idn": "Periksa subjek kalimat ini.",
+   "en": "Check the subject of this sentence.",
+   "salah": [
+    "Dari hasil uji ini dapat disimpulkan data normal."
+   ],
+   "benar": [
+    "Hasil uji ini menunjukkan data normal."
+   ]
+  },
+  {
+   "id": "menurut-mengatakan",
+   "kel": "Kalimat",
+   "sev": 3,
+   "re": "\\b[Mm]enurut [^,.;\\n]{2,50}(?:\\(\\d{4}\\))? ?(mengatakan|menyatakan|menjelaskan|mengemukakan|berpendapat)\\b",
+   "g": 1,
+   "idn": "Pilih \"Menurut X, ...\" atau \"X mengatakan ...\".",
+   "en": "Write “Menurut X, …” or “X mengatakan …”.",
+   "salah": [
+    "Menurut Budi mengatakan bahwa data itu baik."
+   ],
+   "benar": [
+    "Menurut Budi, data itu baik."
+   ]
+  },
+  {
+   "id": "bagi-harap",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)(Bagi|Kepada) [^,.;\\n]{5,90} (?:harap|diharapkan|dimohon)\\b",
+   "g": 1,
+   "cs": true,
+   "idn": "Hapus kata depan supaya kalimat bersubjek.",
+   "en": "Drop the preposition so that the sentence has a subject.",
+   "salah": [
+    "Bagi peserta yang terlambat harap melapor."
+   ],
+   "benar": [
+    "Peserta yang terlambat harap melapor."
+   ]
+  },
+  {
+   "id": "hanya-saja",
+   "kel": "Kalimat",
+   "sev": 1,
+   "re": "\\bhanya (?:[A-Za-zÀ-ɏ]+ ){1,8}(saja)\\b",
+   "g": 1,
+   "idn": "\"Hanya\" dan \"saja\" bermakna sama.",
+   "en": "“Hanya” and “saja” mean the same.",
+   "salah": [
+    "Survei ini hanya mencakup kota saja."
+   ],
+   "benar": [
+    "Survei ini hanya mencakup kota."
+   ]
+  },
+  {
+   "id": "para-ulang",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(?:para|banyak|beberapa|semua|seluruh|sejumlah|berbagai) ([A-Za-zÀ-ɏ]{4,}-[A-Za-zÀ-ɏ]{4,})\\b",
+   "g": 0,
+   "kecuali": [
+    "undang-undang",
+    "rata-rata",
+    "laki-laki",
+    "kisi-kisi",
+    "sehari-hari",
+    "masing-masing",
+    "satu-satunya",
+    "kupu-kupu",
+    "buah-buahan",
+    "sayur-sayuran",
+    "undang-undangnya",
+    "obat-obatan",
+    "tumbuh-tumbuhan",
+    "rempah-rempah"
+   ],
+   "idn": "Penanda jamak ganda.",
+   "en": "The plural is marked twice.",
+   "salah": [
+    "Banyak rumah-rumah rusak."
+   ],
+   "benar": [
+    "Seluruh undang-undang direvisi."
+   ]
+  },
+  {
+   "id": "terdiri-dari",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\bterdiri (dari)\\b",
+   "g": 1,
+   "fix": [
+    "atas"
+   ],
+   "idn": "Bentuk bakunya \"terdiri atas\".",
+   "en": "The standard form is “terdiri atas”.",
+   "salah": [
+    "Buku ini terdiri dari lima bab."
+   ],
+   "benar": [
+    "Buku ini terdiri atas lima bab."
+   ]
+  },
+  {
+   "id": "tergantung",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(tergantung) (?:pada|dari|kepada)\\b",
+   "g": 1,
+   "fix": [
+    "bergantung"
+   ],
+   "idn": "\"Bergantung pada\".",
+   "en": "Use “bergantung pada”.",
+   "salah": [
+    "Hasilnya tergantung pada data."
+   ],
+   "benar": [
+    "Hasilnya bergantung pada data."
+   ]
+  },
+  {
+   "id": "yang-mana",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(yang mana)\\b",
+   "g": 1,
+   "idn": "Kalke \"which\"; ubah strukturnya.",
+   "en": "“Yang mana” copies English “which”; recast the sentence.",
+   "salah": [
+    "Data ini yang mana penting."
+   ],
+   "benar": [
+    "Data ini penting."
+   ]
+  },
+  {
+   "id": "dimana-relatif",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "[A-Za-zÀ-ɏ\\d],? (di mana|dimana) (?!saja\\b|pun\\b)[A-Za-zÀ-ɏ]",
+   "g": 1,
+   "idn": "Kalke \"where\"; \"di mana\" hanya untuk pertanyaan.",
+   "en": "“Di mana” copies English “where”; use “tempat”, “dengan” or “yang”.",
+   "salah": [
+    "Kota di mana responden tinggal itu padat."
+   ],
+   "benar": [
+    "Kota tempat responden tinggal itu padat.",
+    "Data ini dapat dibuka di mana saja."
+   ]
+  },
+  {
+   "id": "nominalisasi",
+   "kel": "Gaya",
+   "sev": 1,
+   "re": "\\b[Mm]elakukan (analisis|pengujian|estimasi|evaluasi|pengamatan|perhitungan|pengukuran|penilaian|pemeriksaan|perbandingan|survei|observasi|wawancara)(?: terhadap| atas)?\\b",
+   "g": 0,
+   "idn": "Verba langsung lebih ringkas.",
+   "en": "A plain verb is shorter.",
+   "salah": [
+    "Peneliti melakukan analisis terhadap data."
+   ],
+   "benar": [
+    "Peneliti menganalisis data."
+   ]
+  },
+  {
+   "id": "rp",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\bRp(?:\\. ?| )(\\d)",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "Rp$1"
+   ],
+   "idn": "Rp tanpa titik dan tanpa spasi.",
+   "en": "Write “Rp” without a full stop or a space.",
+   "salah": [
+    "Harganya Rp. 5.000 per buah."
+   ],
+   "benar": [
+    "Harganya Rp5.000 per buah."
+   ]
+  },
+  {
+   "id": "persen-spasi",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "(\\d) %",
+   "g": 0,
+   "fix": [
+    "$1%"
+   ],
+   "idn": "Tanpa spasi sebelum %.",
+   "en": "No space before %.",
+   "salah": [
+    "Naik 5 % setahun."
+   ],
+   "benar": [
+    "Naik 5% setahun."
+   ]
+  },
+  {
+   "id": "pukul",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\bjam (\\d{1,2}[.:]\\d{2})",
+   "g": 0,
+   "fix": [
+    "pukul $1"
+   ],
+   "idn": "\"Jam\" untuk durasi, \"pukul\" untuk waktu.",
+   "en": "“Jam” is a duration; use “pukul” for a time.",
+   "salah": [
+    "Mulai jam 08.00 pagi."
+   ],
+   "benar": [
+    "Mulai pukul 08.00 pagi."
+   ]
+  },
+  {
+   "id": "singkatan",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\b(dkk|dll|dsb|dst)(?:[ ,;)]|$)",
+   "g": 1,
+   "fix": [
+    "$1."
+   ],
+   "idn": "Singkatan ini bertitik.",
+   "en": "This abbreviation takes a full stop.",
+   "salah": [
+    "Buku, pensil, dll ada."
+   ],
+   "benar": [
+    "Buku, pensil, dll. ada."
+   ]
+  },
+  {
+   "id": "sd",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b(s/d)\\b",
+   "g": 1,
+   "fix": [
+    "s.d."
+   ],
+   "idn": "Bentuk singkatannya \"s.d.\".",
+   "en": "The abbreviation is “s.d.”.",
+   "salah": [
+    "Buka Senin s/d Jumat."
+   ],
+   "benar": [
+    "Buka Senin s.d. Jumat."
+   ]
+  },
+  {
+   "id": "angka-awal",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)(\\d+) [a-zß-öø-ÿ](?=[^\\n]*[.!?])",
+   "g": 1,
+   "cs": true,
+   "idn": "Kalimat tidak diawali angka.",
+   "en": "A sentence does not start with a figure.",
+   "salah": [
+    "Datanya baik. 12 kota dipilih."
+   ],
+   "benar": [
+    "Datanya baik. Dua belas kota dipilih.",
+    "5 ampere"
+   ]
+  },
+  {
+   "id": "rentang",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b((?:19|20)\\d\\d) ?- ?((?:19|20)\\d\\d)\\b",
+   "g": 0,
+   "fix": [
+    "$1–$2"
+   ],
+   "idn": "Rentang memakai tanda pisah.",
+   "en": "Use a dash for a range.",
+   "salah": [
+    "Pada tahun 2019-2022 naik."
+   ],
+   "benar": [
+    "Pada tahun 2019–2022 naik."
+   ]
+  },
+  {
+   "id": "koma-sehingga",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": ",( (?:sehingga|agar|supaya|karena)\\b)",
+   "g": 0,
+   "fix": [
+    "$1"
+   ],
+   "tanpa_koma_sebelum": 90,
+   "idn": "Tanpa koma bila anak kalimat mengikuti induk kalimat (EYD V III.B.4).",
+   "en": "No comma when the subordinate clause comes second.",
+   "salah": [
+    "Sampelnya kecil, sehingga hasilnya lemah."
+   ],
+   "benar": [
+    "Sampelnya kecil sehingga hasilnya lemah.",
+    "Derajat bebasnya 5, bukan 6, karena rata-ratanya diketahui.",
+    "Oleh sebab itu, agar datanya lengkap, survei diulang.",
+    "Menurut dia, karena aturannya belum jelas, putusannya ditunda."
+   ],
+   "bukan_awal": "(?:\\b(?:misalnya|contohnya|umpamanya|itu|demikian|ini|juga|yaitu|yakni)|[;:])$|\\b(?:[Mm]enurut [A-Za-z]+|[A-Za-z]+nya|mengatakan|menyatakan|menyebutkan|menambahkan|menjelaskan)$"
+  },
+  {
+   "id": "koma-ketika",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": ",( (?:jika|apabila|meskipun|walaupun|ketika)\\b)(?=[^,.;!?\\n]*[.!?\\n])",
+   "g": 0,
+   "fix": [
+    "$1"
+   ],
+   "tanpa_koma_sebelum": 90,
+   "idn": "Tanpa koma bila anak kalimat mengikuti induk kalimat (EYD V III.B.4).",
+   "en": "No comma when the subordinate clause comes second.",
+   "salah": [
+    "Alat itu berhenti, ketika suhunya naik."
+   ],
+   "benar": [
+    "Alat itu berhenti ketika suhunya naik.",
+    "Jarak ini, ketika dibandingkan dengan titik awal, cukup jauh.",
+    "Hambatannya nyata, misalnya, jika suhunya naik.",
+    "Menurutnya, walaupun demikian, biayanya tinggi."
+   ],
+   "bukan_awal": "(?:\\b(?:misalnya|contohnya|umpamanya|itu|demikian|ini|juga|yaitu|yakni)|[;:])$|\\b(?:[Mm]enurut [A-Za-z]+|[A-Za-z]+nya|mengatakan|menyatakan|menyebutkan|menambahkan|menjelaskan)$"
+  },
+  {
+   "id": "koma-yaitu",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": "([A-Za-zÀ-ɏ\\d)%]) (yaitu|yakni)\\b",
+   "g": 0,
+   "fix": [
+    "$1, $2"
+   ],
+   "idn": "Bagian penjelas yang diawali yaitu/yakni diapit koma (praktik penyuntingan, III.B.13).",
+   "en": "Put a comma before “yaitu” or “yakni”.",
+   "salah": [
+    "Datanya diambil di dua kota yaitu Bogor dan Depok."
+   ],
+   "benar": [
+    "Datanya diambil di dua kota, yaitu Bogor dan Depok."
+   ]
+  },
+  {
+   "id": "yaitu-predikat",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)(?:[^,.;:!?\\n]{3,120}?) (yaitu|yakni) ",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    "adalah"
+   ],
+   "wajib_isi": "^[^,]*?\\b(?:yang (?:di[a-z]+|ter[a-z]+)|[Tt]ujuan|[Mm]etode|[Hh]asil|[Vv]ariabel (?:terikat|bebas|respons?)|[Pp]opulasi)\\b[^,]*$",
+   "idn": "Subjek langsung diikuti \"yaitu\". Bila yang dimaksud predikat, pakai \"adalah\".",
+   "en": "As the predicate, use “adalah”.",
+   "salah": [
+    "Metode yang digunakan yaitu regresi."
+   ],
+   "benar": [
+    "Metode yang digunakan adalah regresi."
+   ]
+  },
+  {
+   "id": "yaitu-koma",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": "\\b((?:yaitu|yakni),)",
+   "g": 1,
+   "peta": {
+    "yaitu,": [
+     "yaitu"
+    ],
+    "yakni,": [
+     "yakni"
+    ]
+   },
+   "idn": "Tanpa koma sesudah yaitu/yakni.",
+   "en": "No comma after “yaitu” or “yakni”.",
+   "salah": [
+    "Ada dua kota, yaitu, Bogor dan Depok."
+   ],
+   "benar": [
+    "Ada dua kota, yaitu Bogor dan Depok."
+   ]
+  },
+  {
+   "id": "koma-antarkalimat",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "(?:^|[.!?:;] +|\\n)((?:Oleh karena itu|Oleh sebab itu|Selain itu|Di samping itu|Dengan demikian|Akan tetapi|Meskipun demikian|Sehubungan dengan itu|Namun)) ([A-Za-zÀ-ɏ]+)",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    "$1,"
+   ],
+   "kecuali2": [
+    "demikian",
+    "begitu"
+   ],
+   "idn": "Koma sesudah ungkapan penghubung antarkalimat (EYD V III.B.5).",
+   "en": "Put a comma after a linking phrase.",
+   "salah": [
+    "Datanya kecil. Oleh karena itu hasilnya lemah."
+   ],
+   "benar": [
+    "Datanya kecil. Oleh karena itu, hasilnya lemah."
+   ]
+  },
+  {
+   "id": "koma-antarkalimat2",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)((?:Selanjutnya|Di sisi lain|Sementara itu|Jadi|Akibatnya|Sebaliknya)) [A-Za-zÀ-ɏ]",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    "$1,"
+   ],
+   "idn": "Koma sesudah ungkapan penghubung antarkalimat.",
+   "en": "Put a comma after a linking phrase.",
+   "salah": [
+    "Selanjutnya data diolah."
+   ],
+   "benar": [
+    "Selanjutnya, data diolah."
+   ]
+  },
+  {
+   "id": "mubazir",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(adalah merupakan|agar supaya|demi untuk|sangat [A-Za-zÀ-ɏ]+ sekali|disebabkan karena|seperti misalnya|dan lain sebagainya|sejak dari|guna untuk|mengenai tentang)\\b",
+   "g": 0,
+   "peta": {
+    "adalah merupakan": [
+     "merupakan",
+     "adalah"
+    ],
+    "agar supaya": [
+     "agar"
+    ],
+    "demi untuk": [
+     "untuk"
+    ],
+    "disebabkan karena": [
+     "disebabkan oleh"
+    ],
+    "seperti misalnya": [
+     "misalnya"
+    ],
+    "dan lain sebagainya": [
+     "dan sebagainya"
+    ],
+    "sejak dari": [
+     "sejak"
+    ],
+    "guna untuk": [
+     "untuk"
+    ],
+    "mengenai tentang": [
+     "mengenai"
+    ]
+   },
+   "idn": "Dua kata bermakna sama; pilih satu.",
+   "en": "Two words with the same meaning; keep one.",
+   "salah": [
+    "Hal ini adalah merupakan masalah."
+   ],
+   "benar": [
+    "Hal ini merupakan masalah."
+   ]
+  },
+  {
+   "id": "adalah-sebesar",
+   "kel": "Gaya",
+   "sev": 1,
+   "re": "\\b(adalah sebesar|adalah sebanyak)\\b",
+   "g": 0,
+   "peta": {
+    "adalah sebesar": [
+     "sebesar",
+     "adalah"
+    ],
+    "adalah sebanyak": [
+     "sebanyak",
+     "adalah"
+    ]
+   },
+   "idn": "Cukup salah satunya.",
+   "en": "One of these words is enough.",
+   "salah": [
+    "Nilainya adalah sebesar lima."
+   ],
+   "benar": [
+    "Nilainya lima."
+   ]
+  },
+  {
+   "id": "desimal",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\b(\\d{1,3})\\.(\\d{1,2})( ?%| persen)",
+   "g": 0,
+   "fix": [
+    "$1,$2$3"
+   ],
+   "idn": "Desimal bahasa Indonesia memakai koma (EYD V III.B.12).",
+   "en": "Indonesian uses a decimal comma.",
+   "salah": [
+    "Pertumbuhannya 5.25 persen."
+   ],
+   "benar": [
+    "Pertumbuhannya 5,25 persen."
+   ]
+  },
+  {
+   "id": "desimal-stat",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "(?:[=<>≈]|\\bsebesar|\\bsenilai|\\bdari) ?-?(0\\.\\d{1,4}|\\d+\\.\\d{1,2}|\\d+\\.\\d{4})(?:[ ,;)]|$)",
+   "g": 1,
+   "idn": "Desimal bahasa Indonesia memakai koma.",
+   "en": "Indonesian uses a decimal comma.",
+   "salah": [
+    "Nilai p = 0.049 kecil.",
+    "Rasionya sebesar 1.25 saja."
+   ],
+   "benar": [
+    "Nilai p = 0,049 kecil.",
+    "Penduduknya sebesar 18.886 jiwa."
+   ]
+  },
+  {
+   "id": "dibandingkan",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b(dibandingkan) ([A-Za-zÀ-ɏ]+)",
+   "g": 1,
+   "peta": {
+    "dibandingkan": [
+     "dibandingkan dengan"
+    ]
+   },
+   "kecuali2": [
+    "dengan",
+    "dan",
+    "untuk",
+    "secara",
+    "antara",
+    "antar",
+    "pada",
+    "lebih",
+    "melalui",
+    "menggunakan"
+   ],
+   "idn": "Lengkapnya: \"dibandingkan dengan\".",
+   "en": "The full form is “dibandingkan dengan”.",
+   "salah": [
+    "Nilainya tinggi dibandingkan desa itu."
+   ],
+   "benar": [
+    "Nilainya tinggi dibandingkan dengan desa itu."
+   ]
+  },
+  {
+   "id": "dikarenakan",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(dikarenakan(?: oleh)?)\\b",
+   "g": 1,
+   "peta": {
+    "dikarenakan oleh": [
+     "disebabkan oleh"
+    ],
+    "dikarenakan": [
+     "karena",
+     "disebabkan oleh"
+    ]
+   },
+   "idn": "Gunakan \"karena\", atau \"disebabkan oleh\" bila menjadi predikat.",
+   "en": "Use “karena”, or “disebabkan oleh” as a predicate.",
+   "salah": [
+    "Hal ini dikarenakan jumlah sampel kecil."
+   ],
+   "benar": [
+    "Hal ini disebabkan oleh jumlah sampel kecil."
+   ]
+  },
+  {
+   "id": "spasi-tanda",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "([A-Za-zÀ-ɏ\\d)]) +([,.;?!])(?: |$)",
+   "g": 0,
+   "fix": [
+    "$1$2"
+   ],
+   "idn": "Tanpa spasi sebelum tanda baca.",
+   "en": "No space before the punctuation mark.",
+   "salah": [
+    "Data , metode, dan hasil."
+   ],
+   "benar": [
+    "Data, metode, dan hasil."
+   ]
+  },
+  {
+   "id": "ulang-spasi",
+   "kel": "Imbuhan dan kata depan",
+   "sev": 3,
+   "re": "\\b([a-zß-öø-ÿ]{3,}) ?[–—-] ?(\\1)\\b",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1-$1"
+   ],
+   "wajib_beda": "-",
+   "idn": "Kata ulang ditulis dengan tanda hubung tanpa spasi (EYD V II.D).",
+   "en": "Write a reduplicated word with a hyphen and no spaces.",
+   "salah": [
+    "Nilai masing - masing kota."
+   ],
+   "benar": [
+    "Nilai masing-masing kota."
+   ]
+  },
+  {
+   "id": "awalan-spasi",
+   "kel": "Imbuhan dan kata depan",
+   "sev": 3,
+   "re": "\\b((?:pra|pasca|non|antar|sub|multi|semi)) [–—-] ?([a-zß-öø-ÿ]{3,})",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1$2"
+   ],
+   "idn": "Bentuk terikat ditulis serangkai.",
+   "en": "Write this bound form together with the next word.",
+   "salah": [
+    "Generasi pra - milenial besar."
+   ],
+   "benar": [
+    "Generasi pramilenial besar."
+   ]
+  },
+  {
+   "id": "imbuhan-kapital",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "(?<![A-Za-zÀ-ɏ0-9-])(di|ber|ter|mem|men|meng|pe|per|se|non|anti|pro|pra|pasca)([A-Z]{2,}[0-9]*)(?![A-Za-zÀ-ɏ0-9-])",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1-$2"
+   ],
+   "idn": "Imbuhan dan singkatan berhuruf kapital dihubungkan dengan tanda hubung (EYD V III.E).",
+   "en": "Join a prefix to an abbreviation with a hyphen.",
+   "salah": [
+    "Ia sudah diPHK kemarin."
+   ],
+   "benar": [
+    "Ia sudah di-PHK kemarin.",
+    "Kadar NaCl dan pH diukur."
+   ]
+  },
+  {
+   "id": "terikat-kapital",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "(?<![A-Za-zÀ-ɏ0-9-])(non|pan|pra|pro|anti|pasca|se)([A-Z][a-z]{2,})(?![A-Za-zÀ-ɏ0-9-])",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1-$2"
+   ],
+   "idn": "Beri tanda hubung sebelum huruf kapital (EYD V II.B).",
+   "en": "Put a hyphen before a capital letter.",
+   "salah": [
+    "Data seIndonesia dipakai."
+   ],
+   "benar": [
+    "Data se-Indonesia dipakai."
+   ]
+  },
+  {
+   "id": "klitik-kapital",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "(?<![A-Za-zÀ-ɏ0-9-])([A-Z]{2,}[0-9]*)(nya|ku|mu|kah|lah)(?![A-Za-zÀ-ɏ0-9-])",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1-$2"
+   ],
+   "idn": "Akhiran pada singkatan ditulis dengan tanda hubung.",
+   "en": "Join the ending to an abbreviation with a hyphen.",
+   "salah": [
+    "Laporan BPSnya terbit."
+   ],
+   "benar": [
+    "Laporan BPS-nya terbit."
+   ]
+  },
+  {
+   "id": "tahun-an",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\b(\\d{4})an\\b",
+   "g": 0,
+   "fix": [
+    "$1-an"
+   ],
+   "idn": "Angka dan “-an” dihubungkan dengan tanda hubung.",
+   "en": "Join a figure and “-an” with a hyphen.",
+   "salah": [
+    "Krisis terjadi pada 1990an."
+   ],
+   "benar": [
+    "Krisis terjadi pada 1990-an."
+   ]
+  },
+  {
+   "id": "abad",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\babad (\\d{1,2})\\b",
+   "g": 0,
+   "fix": [
+    "abad ke-$1"
+   ],
+   "idn": "Tulis “abad ke-21” atau “abad XXI”.",
+   "en": "Write “abad ke-21” or “abad XXI”.",
+   "salah": [
+    "Pada abad 21 data berlimpah."
+   ],
+   "benar": [
+    "Pada abad ke-21 data berlimpah."
+   ]
+  },
+  {
+   "id": "ke-angka",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b((?:hari|minggu|bulan|tahun|kali|urutan|peringkat|tahap|bagian|bab|iterasi|langkah|triwulan|semester|periode)) ke (\\d{1,3})\\b",
+   "g": 0,
+   "fix": [
+    "$1 ke-$2"
+   ],
+   "idn": "Bilangan tingkat memakai tanda hubung: ke-3.",
+   "en": "An ordinal figure takes a hyphen: ke-3.",
+   "salah": [
+    "Pada iterasi ke 3 nilainya stabil."
+   ],
+   "benar": [
+    "Pada iterasi ke-3 nilainya stabil."
+   ]
+  },
+  {
+   "id": "ribuan-koma",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b(\\d{1,3}),(\\d{3})(?= (?:jiwa|orang|responden|rumah|penduduk|sampel|unit|kasus|rupiah|kilometer|hektare|ton|data|mahasiswa|siswa|pasien|keluarga)\\b)",
+   "g": 0,
+   "fix": [
+    "$1.$2"
+   ],
+   "idn": "Pemisah ribuan bahasa Indonesia adalah titik.",
+   "en": "Indonesian separates thousands with a full stop.",
+   "salah": [
+    "Sampelnya 12,500 rumah tangga."
+   ],
+   "benar": [
+    "Sampelnya 12.500 rumah tangga."
+   ]
+  },
+  {
+   "id": "halaman",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b(hal|hlm) ?\\.? ?(\\d+) ?- ?(\\d+)\\b",
+   "g": 0,
+   "fix": [
+    "hlm. $2–$3"
+   ],
+   "idn": "Rentang halaman ditulis “hlm. 12–20”.",
+   "en": "Write a page range as “hlm. 12–20”.",
+   "salah": [
+    "Lihat hal. 12-20."
+   ],
+   "benar": [
+    "Lihat hlm. 12–20."
+   ]
+  },
+  {
+   "id": "satuan-kapital",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\b(\\d+(?:[.,]\\d+)?) ?(Kg|KG|Km|KM|Cm|CM|Mm|Ml|Gr|gr)\\b\\.?",
+   "g": 2,
+   "cs": true,
+   "peta": {
+    "kg": [
+     "kg"
+    ],
+    "km": [
+     "km"
+    ],
+    "cm": [
+     "cm"
+    ],
+    "mm": [
+     "mm"
+    ],
+    "ml": [
+     "ml"
+    ],
+    "gr": [
+     "g"
+    ]
+   },
+   "idn": "Lambang satuan: kg, km, cm, mm, ml, g; tanpa titik.",
+   "en": "Unit symbols are kg, km, cm, mm, ml, g, without a full stop.",
+   "salah": [
+    "Beratnya 10 Kg."
+   ],
+   "benar": [
+    "Beratnya 10 kg."
+   ],
+   "tetap": true
+  },
+  {
+   "id": "gelar-koma",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "\\b([A-Z][a-z]{2,}) ((?:S|M)\\.(?:Tr\\.)?[A-Z][A-Za-z]{0,4}\\.|Ph\\.D\\.)",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1, $2"
+   ],
+   "idn": "Beri koma di antara nama dan gelar.",
+   "en": "Put a comma between a name and a degree.",
+   "salah": [
+    "Buku karya Ahmad S.E. terbit."
+   ],
+   "benar": [
+    "Buku karya Ahmad, S.E. terbit."
+   ]
+  },
+  {
+   "id": "titik-ganda",
+   "kel": "Angka dan singkatan",
+   "sev": 3,
+   "re": "\\b(dll|dsb|dst|dkk)\\.\\.(?!\\.)",
+   "g": 0,
+   "fix": [
+    "$1."
+   ],
+   "idn": "Satu titik cukup di akhir kalimat.",
+   "en": "One full stop is enough at the end.",
+   "salah": [
+    "Ada buku, pensil, dll.."
+   ],
+   "benar": [
+    "Ada buku, pensil, dll."
+   ]
+  },
+  {
+   "id": "latin",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "(?<![A-Za-z.])(e\\.g\\.|i\\.e\\.|etc\\.),?",
+   "g": 1,
+   "peta": {
+    "e.g.": [
+     "misalnya"
+    ],
+    "i.e.": [
+     "yaitu"
+    ],
+    "etc.": [
+     "dll."
+    ]
+   },
+   "idn": "Dalam naskah Indonesia gunakan “misalnya”, “yaitu”, atau “dll.”.",
+   "en": "In Indonesian use “misalnya”, “yaitu” or “dll.”.",
+   "salah": [
+    "Peubah bebas, i.e. umur, dicatat."
+   ],
+   "benar": [
+    "Peubah bebas, yaitu umur, dicatat."
+   ]
+  },
+  {
+   "id": "seperti-dll",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(?:seperti|misalnya|antara lain|contohnya) [^.;:!?\\n]{3,120}?(,? (?:dan lain-lain|dan sebagainya|dll\\.|dsb\\.))",
+   "g": 1,
+   "idn": "Sesudah “seperti”, “misalnya”, atau “antara lain”, “dan lain-lain” tidak diperlukan.",
+   "en": "After “seperti” or “misalnya”, “dan lain-lain” is not needed.",
+   "salah": [
+    "Data seperti umur, pendapatan, dan lain-lain dicatat."
+   ],
+   "benar": [
+    "Data seperti umur dan pendapatan dicatat."
+   ]
+  },
+  {
+   "id": "nomor-nip",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(nomor) (?:NIP|NIK|NIM|NPWP|NIDN|NISN|PIN)\\b",
+   "g": 1,
+   "cs": true,
+   "idn": "Unsur “nomor” sudah ada di dalam singkatan.",
+   "en": "The abbreviation already contains “nomor”.",
+   "salah": [
+    "Catat nomor NIK responden."
+   ],
+   "benar": [
+    "Catat NIK responden."
+   ]
+  },
+  {
+   "id": "maka-semakin",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b[Ss]emakin [^,.;!?\\n]{2,80}(, maka) semakin\\b",
+   "g": 1,
+   "fix": [
+    ","
+   ],
+   "idn": "Pasangannya “semakin …, semakin …”.",
+   "en": "The pair is “semakin …, semakin …”.",
+   "salah": [
+    "Semakin besar sampel, maka semakin kecil galat."
+   ],
+   "benar": [
+    "Semakin besar sampel, semakin kecil galat."
+   ]
+  },
+  {
+   "id": "oleh-karena-maka",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b(?:Oleh karena itu|Oleh sebab itu|Dengan demikian), (maka )",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    ""
+   ],
+   "idn": "“Maka” tidak diperlukan.",
+   "en": "“Maka” is not needed.",
+   "salah": [
+    "Oleh karena itu, maka model dipilih."
+   ],
+   "benar": [
+    "Oleh karena itu, model dipilih."
+   ]
+  },
+  {
+   "id": "sehingga-koma",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "\\b(sehingga|bahwa|karena|agar),(?= [a-z]+ [a-z]+[^,]*$|(?= [a-z]+ [a-z]+[^,]*[.!?]))",
+   "g": 0,
+   "fix": [
+    "$1"
+   ],
+   "idn": "Tidak ada koma sesudah kata hubung ini.",
+   "en": "No comma after this conjunction.",
+   "salah": [
+    "Datanya bersih sehingga, analisis mudah."
+   ],
+   "benar": [
+    "Datanya bersih sehingga analisis mudah.",
+    "Ia menyatakan bahwa, menurut data, hasilnya baik."
+   ]
+  },
+  {
+   "id": "baik-dan",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "(?:^|, )[Bb]aik (?:di |pada |dari |secara |untuk )?[^.;,\\n]{2,40} (dan)(?: di| pada| dari| secara| untuk)? [^.;,\\n]{2,40}, ",
+   "g": 1,
+   "fix": [
+    "maupun"
+   ],
+   "idn": "Pasangannya: baik … maupun.",
+   "en": "The pair is “baik … maupun”.",
+   "salah": [
+    "Penduduk, baik kota dan desa, terdata."
+   ],
+   "benar": [
+    "Penduduk, baik kota maupun desa, terdata."
+   ]
+  },
+  {
+   "id": "tidak-melainkan",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "\\b(tidak) (?!hanya)[^.,;:\\n]{1,50}, melainkan (?!juga)",
+   "g": 1,
+   "idn": "Pasangannya: bukan … melainkan, atau tidak … tetapi.",
+   "en": "The pair is “bukan … melainkan” or “tidak … tetapi”.",
+   "salah": [
+    "Datanya tidak acak, melainkan sengaja dipilih."
+   ],
+   "benar": [
+    "Datanya bukan acak, melainkan sengaja dipilih."
+   ]
+  },
+  {
+   "id": "namun-demikian",
+   "kel": "Kata hubung",
+   "sev": 2,
+   "re": "(?:^|[.!?:;] +|\\n)(Namun demikian),?",
+   "g": 1,
+   "cs": true,
+   "peta": {
+    "namun demikian": [
+     "Meskipun demikian"
+    ]
+   },
+   "idn": "Gunakan “Namun,” atau “Meskipun demikian,”.",
+   "en": "Use “Namun,” or “Meskipun demikian,”.",
+   "salah": [
+    "Datanya kecil. Namun demikian, hasilnya baik."
+   ],
+   "benar": [
+    "Datanya kecil. Meskipun demikian, hasilnya baik."
+   ]
+  },
+  {
+   "id": "sementara-awal",
+   "kel": "Kata hubung",
+   "sev": 1,
+   "re": "(?:^|[.!?:;] +|\\n)(Sementara) (?!itu\\b|ini\\b|waktu\\b)[a-z]",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    "Sementara itu,"
+   ],
+   "idn": "“Sementara” menyatakan waktu. Untuk pertentangan gunakan “Sementara itu,” atau “sedangkan”.",
+   "en": "“Sementara” is about time. For a contrast use “Sementara itu,” or “sedangkan”.",
+   "salah": [
+    "Harga naik. Sementara upah tetap."
+   ],
+   "benar": [
+    "Harga naik. Sementara itu, upah tetap."
+   ]
+  },
+  {
+   "id": "kata-ganda",
+   "kel": "Ejaan",
+   "sev": 3,
+   "re": "\\b([a-zß-öø-ÿ]{2,}) (\\1)\\b",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1"
+   ],
+   "idn": "Kata ini tertulis dua kali.",
+   "en": "This word is written twice.",
+   "salah": [
+    "Data yang yang dipakai lengkap."
+   ],
+   "benar": [
+    "Data yang dipakai lengkap.",
+    "Datang satu per satu."
+   ]
+  },
+  {
+   "id": "bahasa-kapital",
+   "kel": "Ejaan",
+   "sev": 3,
+   "re": "\\b([Bb]ahasa|[Ss]uku|[Bb]angsa) (indonesia|inggris|jawa|sunda|arab|belanda|jepang|mandarin|melayu|bali|batak|bugis|madura|prancis|jerman|korea|spanyol)\\b",
+   "g": 2,
+   "cs": true,
+   "fix": [
+    "$^2"
+   ],
+   "idn": "Nama bahasa, suku, dan bangsa berhuruf kapital awal.",
+   "en": "Names of languages and peoples take a capital.",
+   "salah": [
+    "Naskah berbahasa Indonesia dan bahasa inggris."
+   ],
+   "benar": [
+    "Naskah berbahasa Indonesia dan bahasa Inggris."
+   ]
+  },
+  {
+   "id": "bulan-kapital",
+   "kel": "Ejaan",
+   "sev": 3,
+   "re": "\\b(?:bulan|[Pp]ada|\\d{1,2}|hari|sejak|hingga|sampai) (januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|senin|selasa|rabu|kamis|jumat|sabtu)\\b",
+   "g": 1,
+   "cs": true,
+   "fix": [
+    "$^1"
+   ],
+   "idn": "Nama bulan dan hari berhuruf kapital awal.",
+   "en": "Months and days take a capital.",
+   "salah": [
+    "Survei berlangsung pada agustus 2024."
+   ],
+   "benar": [
+    "Survei berlangsung pada Agustus 2024."
+   ]
+  },
+  {
+   "id": "akronim-kapital",
+   "kel": "Angka dan singkatan",
+   "sev": 2,
+   "re": "(?<![A-Za-zÀ-ɏ0-9-])(BAPPENAS|SUSENAS|SAKERNAS|PODES|BAPPEDA|KEMENKES|KEMENKEU|KEMENDAGRI|KEMENSOS|PUSKESMAS|IPTEK|PEMILU)(?![A-Za-zÀ-ɏ0-9-])",
+   "g": 1,
+   "cs": true,
+   "peta": {
+    "bappenas": [
+     "Bappenas"
+    ],
+    "susenas": [
+     "Susenas"
+    ],
+    "sakernas": [
+     "Sakernas"
+    ],
+    "podes": [
+     "Podes"
+    ],
+    "bappeda": [
+     "Bappeda"
+    ],
+    "kemenkes": [
+     "Kemenkes"
+    ],
+    "kemenkeu": [
+     "Kemenkeu"
+    ],
+    "kemendagri": [
+     "Kemendagri"
+    ],
+    "kemensos": [
+     "Kemensos"
+    ],
+    "puskesmas": [
+     "puskesmas"
+    ],
+    "iptek": [
+     "iptek"
+    ],
+    "pemilu": [
+     "pemilu"
+    ]
+   },
+   "idn": "Akronim nama diri hanya berkapital awal; akronim lain huruf kecil.",
+   "en": "An acronym of a name has one capital; other acronyms are in lower case.",
+   "salah": [
+    "Data SUSENAS dipakai."
+   ],
+   "benar": [
+    "Data Susenas dipakai."
+   ],
+   "tetap": true,
+   "jadi": "Data Susenas dipakai."
+  },
+  {
+   "id": "hibrida-pasif",
+   "kel": "Ejaan",
+   "sev": 2,
+   "re": "\\b(diupload|mengupload|didownload|mendownload|diinstall|menginstall|diprint|di upload|di download|di install|di print|diupdate|di update|diinput|di input|discan|di scan|dishare|di share|disubmit|di submit)\\b",
+   "g": 0,
+   "peta": {
+    "diupload": [
+     "diunggah"
+    ],
+    "mengupload": [
+     "mengunggah"
+    ],
+    "didownload": [
+     "diunduh"
+    ],
+    "mendownload": [
+     "mengunduh"
+    ],
+    "diinstall": [
+     "dipasang"
+    ],
+    "menginstall": [
+     "memasang"
+    ],
+    "diprint": [
+     "dicetak"
+    ],
+    "di upload": [
+     "diunggah"
+    ],
+    "di download": [
+     "diunduh"
+    ],
+    "di install": [
+     "dipasang"
+    ],
+    "di print": [
+     "dicetak"
+    ],
+    "diupdate": [
+     "diperbarui"
+    ],
+    "di update": [
+     "diperbarui"
+    ],
+    "diinput": [
+     "dimasukkan"
+    ],
+    "di input": [
+     "dimasukkan"
+    ],
+    "discan": [
+     "dipindai"
+    ],
+    "di scan": [
+     "dipindai"
+    ],
+    "dishare": [
+     "dibagikan"
+    ],
+    "di share": [
+     "dibagikan"
+    ],
+    "disubmit": [
+     "dikirim"
+    ],
+    "di submit": [
+     "dikirim"
+    ]
+   },
+   "idn": "Bentuk campuran ini tidak baku.",
+   "en": "This mixed form is not standard.",
+   "salah": [
+    "Data diupload ke laman."
+   ],
+   "benar": [
+    "Data diunggah ke laman."
+   ]
+  },
+  {
+   "id": "sesuatu",
+   "kel": "Kalimat",
+   "sev": 3,
+   "re": "\\b(sesuatu) (?:hal|masalah|metode|cara|model|pendekatan|faktor|kondisi|variabel|wilayah)\\b",
+   "g": 1,
+   "fix": [
+    "suatu"
+   ],
+   "idn": "“Sesuatu” berdiri sendiri; sebelum kata benda gunakan “suatu”.",
+   "en": "“Sesuatu” stands alone; before a noun use “suatu”.",
+   "salah": [
+    "Ini sesuatu hal yang baru."
+   ],
+   "benar": [
+    "Ini suatu hal yang baru."
+   ]
+  },
+  {
+   "id": "di-tahun",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b([Dd]i) (?:tahun (?:19|20)\\d\\d|bulan (?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)|masa (?:pandemi|depan|lalu)|saat|era|abad)\\b",
+   "g": 1,
+   "cs": true,
+   "peta": {
+    "di": [
+     "pada"
+    ]
+   },
+   "idn": "Untuk waktu gunakan “pada”.",
+   "en": "For a time use “pada”.",
+   "salah": [
+    "Survei dilakukan di tahun 2020."
+   ],
+   "benar": [
+    "Survei dilakukan pada tahun 2020."
+   ]
+  },
+  {
+   "id": "masing-masing",
+   "kel": "Kalimat",
+   "sev": 1,
+   "re": "\\b(masing-masing) (?:daerah|provinsi|kabupaten|kota|kecamatan|wilayah|variabel|peubah|responden|kelompok|kelas|model|metode|negara|siswa|mahasiswa|individu)\\b",
+   "g": 1,
+   "fix": [
+    "setiap"
+   ],
+   "idn": "“Masing-masing” tidak diikuti kata benda. Gunakan “setiap” atau “tiap-tiap”.",
+   "en": "“Masing-masing” is not followed by a noun. Use “setiap”.",
+   "salah": [
+    "Nilai masing-masing provinsi dihitung."
+   ],
+   "benar": [
+    "Nilai setiap provinsi dihitung."
+   ]
+  },
+  {
+   "id": "daripada-milik",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(?:hasil|tujuan|nilai|jumlah|pengaruh|dampak|fungsi|peran|manfaat|kualitas|bagian|ketua|anggota) (daripada) ",
+   "g": 1,
+   "idn": "“Daripada” hanya untuk perbandingan.",
+   "en": "“Daripada” is only for a comparison.",
+   "salah": [
+    "Tujuan daripada penelitian ini jelas."
+   ],
+   "benar": [
+    "Tujuan penelitian ini jelas."
+   ]
+  },
+  {
+   "id": "hasil-menyimpulkan",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b[Hh]asil (?:penelitian|analisis|studi|pengujian|uji)(?: ini)? (menyimpulkan)\\b",
+   "g": 1,
+   "fix": [
+    "menunjukkan"
+   ],
+   "idn": "Hasil tidak menyimpulkan; peneliti yang menyimpulkan.",
+   "en": "Results do not conclude; researchers do.",
+   "salah": [
+    "Hasil penelitian menyimpulkan bahwa harga naik."
+   ],
+   "benar": [
+    "Hasil penelitian menunjukkan bahwa harga naik."
+   ]
+  },
+  {
+   "id": "tujuan-untuk",
+   "kel": "Gaya",
+   "sev": 1,
+   "re": "\\bbertujuan (untuk) (?:me|di)[a-z]+",
+   "g": 1,
+   "idn": "“Untuk” dapat dihapus: bertujuan mengukur.",
+   "en": "“Untuk” can go: bertujuan mengukur.",
+   "salah": [
+    "Penelitian ini bertujuan untuk mengukur kemiskinan."
+   ],
+   "benar": [
+    "Penelitian ini bertujuan mengukur kemiskinan."
+   ]
+  },
+  {
+   "id": "pleonasme",
+   "kel": "Kalimat",
+   "sev": 2,
+   "re": "\\b(naik ke atas|turun ke bawah|maju ke depan|mundur ke belakang|para hadirin|lalu kemudian|kemudian setelah itu|sudah pernah|masih belum|bahkan juga|mulai sejak|amat sangat|menyebabkan adanya|contohnya seperti|para siswa-siswa|mampu dapat|dapat mampu)\\b",
+   "g": 0,
+   "peta": {
+    "naik ke atas": [
+     "naik"
+    ],
+    "turun ke bawah": [
+     "turun"
+    ],
+    "maju ke depan": [
+     "maju"
+    ],
+    "mundur ke belakang": [
+     "mundur"
+    ],
+    "para hadirin": [
+     "hadirin"
+    ],
+    "lalu kemudian": [
+     "kemudian"
+    ],
+    "kemudian setelah itu": [
+     "kemudian"
+    ],
+    "sudah pernah": [
+     "pernah"
+    ],
+    "masih belum": [
+     "belum"
+    ],
+    "bahkan juga": [
+     "bahkan"
+    ],
+    "mulai sejak": [
+     "sejak"
+    ],
+    "amat sangat": [
+     "sangat"
+    ],
+    "menyebabkan adanya": [
+     "menyebabkan"
+    ],
+    "contohnya seperti": [
+     "contohnya"
+    ],
+    "para siswa-siswa": [
+     "para siswa"
+    ],
+    "mampu dapat": [
+     "mampu"
+    ],
+    "dapat mampu": [
+     "mampu"
+    ]
+   },
+   "idn": "Ada kata yang mubazir; pilih satu.",
+   "en": "One of these words is redundant.",
+   "salah": [
+    "Harga naik ke atas."
+   ],
+   "benar": [
+    "Harga naik.",
+    "Kita mengenal berbagai macam gula."
+   ]
+  },
+  {
+   "id": "jam-terkait",
+   "kel": "Gaya",
+   "sev": 1,
+   "re": "\\b(dalam rangka|sehubungan dengan hal tersebut)\\b",
+   "g": 0,
+   "peta": {
+    "dalam rangka": [
+     "untuk"
+    ],
+    "sehubungan dengan hal tersebut": [
+     "oleh karena itu"
+    ]
+   },
+   "idn": "Sering cukup “untuk” atau “oleh karena itu”.",
+   "en": "Often “untuk” or “oleh karena itu” is enough.",
+   "salah": [
+    "Dalam rangka mengukur mutu, uji dilakukan."
+   ],
+   "benar": [
+    "Untuk mengukur mutu, uji dilakukan."
+   ]
+  },
+  {
+   "id": "kalimat-tanya",
+   "kel": "Tanda baca",
+   "sev": 2,
+   "re": "[?!]{2,}",
+   "g": 0,
+   "idn": "Satu tanda cukup dalam ragam ilmiah.",
+   "en": "One mark is enough in academic writing.",
+   "salah": [
+    "Mengapa demikian??"
+   ],
+   "benar": [
+    "Mengapa demikian?"
+   ]
+  },
+  {
+   "id": "kurung-spasi",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "(\\() +(?=[^ ])",
+   "g": 0,
+   "fix": [
+    "("
+   ],
+   "idn": "Tanpa spasi sesudah kurung buka.",
+   "en": "No space after an opening bracket.",
+   "salah": [
+    "Nilai ( rata-rata) tinggi."
+   ],
+   "benar": [
+    "Nilai (rata-rata) tinggi."
+   ]
+  },
+  {
+   "id": "kurung-spasi2",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "([A-Za-z0-9.%]) +(\\))",
+   "g": 0,
+   "fix": [
+    "$1$2"
+   ],
+   "idn": "Tanpa spasi sebelum kurung tutup.",
+   "en": "No space before a closing bracket.",
+   "salah": [
+    "Nilai (rata-rata ) tinggi."
+   ],
+   "benar": [
+    "Nilai (rata-rata) tinggi."
+   ]
+  },
+  {
+   "id": "sebelum-kurung",
+   "kel": "Tanda baca",
+   "sev": 3,
+   "re": "([a-zß-öø-ÿ]{3,})(\\()(?=[A-Za-z]{2,}[^()]*\\))(?![a-z]\\))",
+   "g": 0,
+   "cs": true,
+   "fix": [
+    "$1 ("
+   ],
+   "kecuali_isi": "\\((?:nya|an|kan|i|s)$",
+   "idn": "Beri spasi sebelum kurung buka.",
+   "en": "Put a space before an opening bracket.",
+   "salah": [
+    "Badan Pusat Statistik(BPS) merilis data."
+   ],
+   "benar": [
+    "Badan Pusat Statistik (BPS) merilis data.",
+    "Fungsi f(x) naik."
+   ]
+  },
+  {
+   "id": "p-nol",
+   "kel": "Istilah",
+   "sev": 2,
+   "re": "\\b(?:nilai[- ]p|p-value|p|P|sig\\.?|[Nn]ilai signifikansi) ?(?:=|sebesar) ?(0[.,]000)\\b",
+   "g": 1,
+   "cs": true,
+   "idn": "Nilai p tidak pernah nol. Tulis “< 0,001”.",
+   "en": "A p-value is never zero. Write “< 0,001”.",
+   "salah": [
+    "Nilai p = 0,000 pada uji itu."
+   ],
+   "benar": [
+    "Nilai p < 0,001 pada uji itu."
+   ]
+  },
+  {
+   "id": "hipotesis-terima",
+   "kel": "Istilah",
+   "sev": 2,
+   "re": "\\b(?:H0|H₀|[Hh]ipotesis nol) (diterima)\\b",
+   "g": 1,
+   "fix": [
+    "gagal ditolak",
+    "tidak ditolak"
+   ],
+   "idn": "Hipotesis nol tidak diterima, melainkan gagal ditolak.",
+   "en": "A null hypothesis is not accepted; it fails to be rejected.",
+   "salah": [
+    "Karena itu, hipotesis nol diterima."
+   ],
+   "benar": [
+    "Karena itu, hipotesis nol gagal ditolak."
+   ]
+  },
+  {
+   "id": "membuktikan",
+   "kel": "Istilah",
+   "sev": 2,
+   "re": "\\b(?:[Hh]asil|[Uu]ji|[Mm]odel|[Rr]egresi|[Pp]enelitian|[Aa]nalisis|[Dd]ata)(?: [a-z]+){0,3} (membuktikan) (?:bahwa|adanya)\\b",
+   "g": 1,
+   "fix": [
+    "menunjukkan",
+    "mendukung dugaan"
+   ],
+   "kecuali_isi": "(?:[Tt]eorema|[Ll]ema)",
+   "idn": "Data dari sampel mendukung atau menunjukkan, bukan membuktikan.",
+   "en": "Sample data support or show; they do not prove.",
+   "salah": [
+    "Hasil penelitian ini membuktikan bahwa pendidikan penting."
+   ],
+   "benar": [
+    "Hasil penelitian ini menunjukkan bahwa pendidikan penting."
+   ]
+  },
+  {
+   "id": "taraf",
+   "kel": "Istilah",
+   "sev": 1,
+   "re": "\\b((?:tingkat|level) signifikansi) (?=(?:sebesar )?\\d)",
+   "g": 1,
+   "fix": [
+    "taraf signifikansi",
+    "taraf nyata"
+   ],
+   "bidang": [
+    "statistics",
+    "official",
+    "economics",
+    "agriculture",
+    "demographics"
+   ],
+   "idn": "Istilah yang lazim: taraf signifikansi atau taraf nyata.",
+   "en": "The usual term is “taraf signifikansi” or “taraf nyata”.",
+   "salah": [
+    "Digunakan tingkat signifikansi 5%."
+   ],
+   "benar": [
+    "Digunakan taraf signifikansi 5%."
+   ]
+  },
+  {
+   "id": "peluang-ci",
+   "kel": "Istilah",
+   "sev": 2,
+   "re": "\\b(?:[Tt]erdapat |[Aa]da )?(?:peluang|kemungkinan|probabilitas)(?:nya)? (?:sebesar )?95 ?(?:%|persen) bahwa (?:nilai |rata-rata |parameter )?[^.;]{0,60}(?:selang|interval)",
+   "g": 0,
+   "bidang": [
+    "statistics",
+    "official",
+    "data",
+    "medicine",
+    "psychology",
+    "demographics"
+   ],
+   "idn": "Selang kepercayaan 95% berarti prosedurnya mencakup parameter pada 95% sampel berulang, bukan peluang untuk satu selang.",
+   "en": "A 95% confidence interval describes the procedure over repeated samples, not the chance for one interval.",
+   "salah": [
+    "Ada peluang 95% bahwa rata-rata berada dalam selang itu."
+   ],
+   "benar": [
+    "Selang kepercayaan 95% untuk rata-rata adalah 4 sampai 6."
+   ]
+  },
+  {
+   "id": "jumlah-sampel",
+   "kel": "Istilah",
+   "sev": 1,
+   "re": "\\b([Jj]umlah sampel)\\b(?= (?:sebanyak|sebesar|adalah|yang|minimal|minimum|dalam|pada))",
+   "g": 1,
+   "cs": true,
+   "peta": {
+    "jumlah sampel": [
+     "ukuran sampel"
+    ]
+   },
+   "bidang": [
+    "statistics",
+    "official",
+    "data"
+   ],
+   "idn": "Banyaknya unit adalah “ukuran sampel”; “jumlah sampel” berarti berapa kali sampel diambil.",
+   "en": "The number of units is “ukuran sampel”; “jumlah sampel” is how many samples were drawn.",
+   "salah": [
+    "Jumlah sampel sebanyak 100 rumah tangga."
+   ],
+   "benar": [
+    "Ukuran sampel 100 rumah tangga."
+   ]
+  },
+  {
+   "id": "penderita",
+   "kel": "Istilah",
+   "sev": 1,
+   "re": "\\b(penderita) (?:diabetes|kanker|HIV|AIDS|TB|tuberkulosis|hipertensi|asma|stroke|epilepsi|skizofrenia)\\b",
+   "g": 1,
+   "fix": [
+    "pasien dengan",
+    "orang dengan"
+   ],
+   "bidang": [
+    "medicine",
+    "psychology"
+   ],
+   "idn": "Bahasa yang mendahulukan orangnya: pasien dengan …, orang dengan ….",
+   "en": "Person-first wording: “pasien dengan …”, “orang dengan …”.",
+   "salah": [
+    "Sebanyak 50 penderita diabetes diwawancarai."
+   ],
+   "benar": [
+    "Sebanyak 50 pasien dengan diabetes diwawancarai."
+   ]
+  },
+  {
+   "id": "angka-pengangguran",
+   "kel": "Istilah",
+   "sev": 1,
+   "re": "\\b([Aa]ngka pengangguran)\\b",
+   "g": 1,
+   "peta": {
+    "angka pengangguran": [
+     "tingkat pengangguran terbuka"
+    ]
+   },
+   "bidang": [
+    "official",
+    "economics",
+    "demographics"
+   ],
+   "idn": "Istilah BPS: tingkat pengangguran terbuka (TPT).",
+   "en": "The BPS term is “tingkat pengangguran terbuka” (TPT).",
+   "salah": [
+    "Angka pengangguran turun pada 2023."
+   ],
+   "benar": [
+    "Tingkat pengangguran terbuka turun pada 2023."
+   ]
+  },
+  {
+   "id": "tingkat-kemiskinan-naik",
+   "kel": "Istilah",
+   "sev": 1,
+   "re": "\\b(?:naik|turun|meningkat|menurun|berkurang|bertambah) (?:sebesar )?\\d+(?:,\\d+)?(%| persen) dari \\d+(?:,\\d+)?(?:%| persen)",
+   "g": 1,
+   "fix": [
+    " poin persen"
+   ],
+   "idn": "Selisih dua persentase dinyatakan dalam poin persen.",
+   "en": "The difference between two percentages is in percentage points.",
+   "salah": [
+    "Kemiskinan turun 1,2% dari 10,4% menjadi 9,2%."
+   ],
+   "benar": [
+    "Kemiskinan turun 1,2 poin persen dari 10,4% menjadi 9,2%."
+   ]
+  },
+  {
+   "id": "klise-zaman",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "(?:^|[.!?:;] +|\\n)((?:Di|Pada|Dalam) (?:era|zaman) (?:digital|modern|globalisasi|disrupsi|industri 4\\.0|teknologi)(?: ini| saat ini| sekarang)?|Dewasa ini|Seiring (?:dengan )?(?:perkembangan|kemajuan) (?:zaman|teknologi))",
+   "g": 1,
+   "cs": true,
+   "idn": "Pembuka ini berlaku untuk topik apa saja. Mulailah dari fakta atau masalah yang Anda teliti.",
+   "en": "This opening fits any topic. Start with the fact or problem you study.",
+   "salah": [
+    "Pada era digital ini, data sangat banyak."
+   ],
+   "benar": [
+    "Pada 2024 jumlah pengguna internet mencapai 221 juta."
+   ]
+  },
+  {
+   "id": "klise-pengantar",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "\\b(tidak dapat dimungkiri bahwa|tidak dapat dipungkiri bahwa|perlu diketahui bahwa|perlu dicatat bahwa|penting untuk dicatat bahwa|seperti (?:yang )?kita ketahui(?: bersama)?|sebagaimana (?:yang )?kita ketahui(?: bersama)?),?",
+   "g": 1,
+   "idn": "Pengantar ini tidak menambah isi. Langsung tulis pernyataannya.",
+   "en": "This lead-in adds nothing. State the point.",
+   "salah": [
+    "Perlu dicatat bahwa datanya kecil."
+   ],
+   "benar": [
+    "Ukuran datanya kecil."
+   ]
+  },
+  {
+   "id": "klise-ahli",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "\\b((?:para|banyak|sebagian|beberapa) (?:ahli|pakar|peneliti) (?:berpendapat|mengatakan|menyatakan|meyakini|sepakat))\\b",
+   "g": 1,
+   "idn": "Sebutkan siapa yang berpendapat dan beri sitasinya.",
+   "en": "Say who holds this view and cite them.",
+   "salah": [
+    "Banyak ahli berpendapat bahwa hal itu benar."
+   ],
+   "benar": [
+    "Rahman (2020) berpendapat bahwa hal itu benar."
+   ]
+  },
+  {
+   "id": "klise-peran",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "\\b((?:memainkan|memegang|memiliki) peran(?:an)? (?:yang )?(?:sangat )?(?:penting|krusial|vital|utama|strategis))\\b",
+   "g": 1,
+   "idn": "Sebutkan apa perannya, bukan hanya bahwa perannya penting.",
+   "en": "Say what the role is, not only that it matters.",
+   "salah": [
+    "Pendidikan memegang peran penting dalam pembangunan."
+   ],
+   "benar": [
+    "Pendidikan menaikkan upah pekerja."
+   ]
+  },
+  {
+   "id": "klise-penutup",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "\\b(semoga bermanfaat|masih jauh dari (?:kata )?sempurna)\\b",
+   "g": 1,
+   "idn": "Tutup dengan simpulan atau implikasi, bukan basa-basi.",
+   "en": "Close with a conclusion or an implication.",
+   "salah": [
+    "Laporan ini masih jauh dari sempurna."
+   ],
+   "benar": [
+    "Laporan ini belum mencakup data 2024."
+   ]
+  },
+  {
+   "id": "klise-kabur",
+   "kel": "Frasa klise",
+   "sev": 1,
+   "re": "\\b((?:pihak|hal|instansi)(?:-(?:pihak|hal|instansi))? (?:yang )?terkait)\\b",
+   "g": 1,
+   "idn": "Sebutkan pihak atau halnya.",
+   "en": "Name the parties or the things you mean.",
+   "salah": [
+    "Data diperoleh dari pihak terkait."
+   ],
+   "benar": [
+    "Data diperoleh dari Dinas Sosial."
+   ]
+  }
+ ],
+ "pasangan_istilah": [
+  [
+   "dataset",
+   "gugus data"
+  ],
+  [
+   "pembelajaran mesin",
+   "machine learning"
+  ],
+  [
+   "mahadata",
+   "big data"
+  ],
+  [
+   "pencilan",
+   "outlier"
+  ],
+  [
+   "peubah",
+   "variabel"
+  ],
+  [
+   "galat",
+   "error"
+  ],
+  [
+   "daring",
+   "online"
+  ],
+  [
+   "luring",
+   "offline"
+  ],
+  [
+   "pemangku kepentingan",
+   "stakeholder"
+  ],
+  [
+   "umpan balik",
+   "feedback"
+  ],
+  [
+   "basis data",
+   "database"
+  ],
+  [
+   "ragam",
+   "varians"
+  ],
+  [
+   "pendugaan",
+   "estimasi"
+  ],
+  [
+   "penduga",
+   "estimator"
+  ],
+  [
+   "responden",
+   "partisipan"
+  ],
+  [
+   "selang kepercayaan",
+   "interval kepercayaan"
+  ],
+  [
+   "taraf nyata",
+   "taraf signifikansi"
+  ],
+  [
+   "sampel",
+   "contoh acak"
+  ],
+  [
+   "perdesaan",
+   "pedesaan"
+  ]
+ ],
+ "singkatan_umum": [
+  "RI",
+  "PT",
+  "CV",
+  "TV",
+  "PDF",
+  "URL",
+  "ASEAN",
+  "DKI",
+  "WIB",
+  "WITA",
+  "WIT",
+  "OK",
+  "ID",
+  "HP",
+  "AC",
+  "UN",
+  "PBB",
+  "NKRI",
+  "UUD",
+  "DPR",
+  "MPR",
+  "TNI",
+  "POLRI",
+  "USB",
+  "CPU",
+  "GPU",
+  "RAM",
+  "PC",
+  "HTML",
+  "PDB",
+  "KTP",
+  "SIM",
+  "SD",
+  "SMP",
+  "SMA",
+  "SMK",
+  "MA",
+  "MI",
+  "MTs",
+  "AI",
+  "BPS",
+  "UMKM",
+  "COVID",
+  "DNA",
+  "RNA",
+  "HIV",
+  "AIDS",
+  "WHO",
+  "ISBN",
+  "ISSN",
+  "DOI",
+  "SPSS",
+  "ANOVA",
+  "BUMN",
+  "APBN",
+  "APBD",
+  "LSM",
+  "RT",
+  "RW",
+  "NTT",
+  "NTB",
+  "DIY"
+ ],
+ "pesan": [
+  {
+   "id": "takbaku",
+   "idn": "Kata ini tidak baku.",
+   "en": "This is not the standard form.",
+   "salah": [
+    "Mereka menganalisa data."
+   ],
+   "benar": [
+    "Mereka menganalisis data."
+   ]
+  },
+  {
+   "id": "cakapan",
+   "idn": "Kata ragam cakapan; naskah ilmiah memakai kata baku.",
+   "en": "A spoken form; academic writing uses the standard word.",
+   "salah": [
+    "Datanya kecil tapi baik."
+   ],
+   "benar": [
+    "Datanya kecil, tetapi baik."
+   ]
+  },
+  {
+   "id": "di-terpisah",
+   "idn": "Awalan di- ditulis serangkai dengan kata kerjanya.",
+   "en": "Write the prefix di- together with the verb.",
+   "salah": [
+    "Data di analisis kemarin."
+   ],
+   "benar": [
+    "Data dianalisis kemarin.",
+    "Data di kelas itu lengkap."
+   ]
+  },
+  {
+   "id": "di-serangkai",
+   "idn": "Kata depan di dan ke ditulis terpisah.",
+   "en": "Write the prepositions di and ke as separate words.",
+   "salah": [
+    "Mereka tinggal dirumah."
+   ],
+   "benar": [
+    "Mereka tinggal di rumah."
+   ]
+  },
+  {
+   "id": "terikat",
+   "idn": "Bentuk terikat ditulis serangkai dengan kata berikutnya.",
+   "en": "Write this bound form together with the next word.",
+   "salah": [
+    "Hubungan antar negara baik."
+   ],
+   "benar": [
+    "Hubungan antarnegara baik."
+   ]
+  },
+  {
+   "id": "kan-ganda",
+   "idn": "Kata dasar berakhiran k tetap memakai k sebelum -kan.",
+   "en": "A base ending in k keeps it before -kan.",
+   "salah": [
+    "Tabel itu menunjukan hasil."
+   ],
+   "benar": [
+    "Tabel itu menunjukkan hasil.",
+    "Ia memasukkan data dan menyatakan hasilnya."
+   ]
+  },
+  {
+   "id": "peluluhan",
+   "idn": "Huruf k, t, s, p di awal kata dasar luluh sesudah me- atau pe-.",
+   "en": "Initial k, t, s, p drops after me- or pe-.",
+   "salah": [
+    "Mereka mempotong kertas."
+   ],
+   "benar": [
+    "Mereka memotong kertas."
+   ]
+  },
+  {
+   "id": "pun",
+   "idn": "Partikel pun ditulis terpisah.",
+   "en": "Write the particle pun as a separate word.",
+   "salah": [
+    "Dia pun datang, sayapun ikut."
+   ],
+   "benar": [
+    "Dia pun datang, saya pun ikut, meskipun hujan."
+   ]
+  },
+  {
+   "id": "hibrida",
+   "idn": "Imbuhan Indonesia pada kata Inggris. Cari padanannya, atau beri tanda hubung.",
+   "en": "An Indonesian affix on an English word. Use an Indonesian word, or a hyphen.",
+   "salah": [
+    "Pesan itu diforwardkan kemarin."
+   ],
+   "benar": [
+    "Datanya disaring."
+   ]
+  },
+  {
+   "id": "ejaan",
+   "idn": "Kemungkinan salah ketik.",
+   "en": "Possibly a typing error.",
+   "salah": [
+    "Hasil penelitain itu baik."
+   ],
+   "benar": [
+    "Hasil penelitian itu baik."
+   ]
+  }
+ ],
+ "sah": [
+  "adapun",
+  "andaipun",
+  "ataupun",
+  "bagaimanapun",
+  "biarpun",
+  "jikapun",
+  "kalaupun",
+  "kendatipun",
+  "maupun",
+  "meskipun",
+  "sekalipun",
+  "sementangpun",
+  "sungguhpun",
+  "walaupun",
+  "acapkali",
+  "pebalap",
+  "linmas"
+ ]
+}

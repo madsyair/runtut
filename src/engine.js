@@ -2,6 +2,7 @@ import { mask, unmap, paragraphs, isLatex } from './mask.js';
 import { RULES } from './rules.js';
 import { FIELDS } from './fields.js';
 import { documentChecks } from './document.js';
+import { language } from './id/mesin.js';
 
 // Harper rules left out: noisy on published papers (measured on the TETRA development half).
 const OFF = ['MoreBetter', 'QuoteSpacing', 'WrongNegative', 'NounVerbConfusion', 'DisjointPrefixes', 'ExpandTimeShorthands','ExpandWith','ExpandMinimum','ExpandMemoryShorthands','LongSentences', 'SplitWords', 'OrthographicConsistency', 'UseEllipsisCharacter', 'CapitalizePersonalPronouns', 'InflectedVerbAfterTo', 'Hedging', 'QuiteQuiet', 'ToTwoToo', 'CondenseAllThe', 'QuantifierNumeralConflict', 'MergeWords', 'IDo', 'UnclosedQuotes', 'CommaFixes', 'MassNouns', 'SentenceCapitalization', 'Spaces', 'DiscourseMarkers', 'BoringWords', 'EllipsisLength', 'NoFrenchSpaces', 'MissingTo', 'AdjectiveDoubleDegree'];
@@ -20,15 +21,21 @@ const OPPOSITE = [['hypo', 'hyper'], ['intra', 'inter'], ['ante', 'anti'], ['end
 function spellFixes(w, fx) { if (/^childrens$/i.test(w)) return [w.slice(0, -1)]; const name = /^[A-Z]/.test(w);
   return fx.filter(x => !/^[A-Z]/.test(x) || name).filter(x => dist(w, x) <= (w.length < 6 || name ? 1 : 2) && !OPPOSITE.some(([p, q]) => (w.toLowerCase().startsWith(p) && x.toLowerCase().startsWith(q)) || (w.toLowerCase().startsWith(q) && x.toLowerCase().startsWith(p)))); }
 
+const CAT_ID = { 'Tanda baca': 'notation', 'Angka dan singkatan': 'notation', Ragam: 'tone', Gaya: 'tone', 'Frasa klise': 'tone', Istilah: 'terms' };
+function longSentences(text, push) {
+  for (const m of text.matchAll(/[^.!?]+(?:[.!?](?=\S)[^.!?]*)*[.!?]*/g)) { const n = (m[0].match(/[\p{L}\p{N}’'-]+/gu) || []).length;
+    if (n > 40) { const lead = m[0].length - m[0].trimStart().length, w = /^\S+(?: \S+)?/.exec(m[0].trimStart()); if (w) push(m.index + lead, m.index + lead + w[0].length, { rule: 'long-sentence', cat: 'tone', sev: 1, info: true, fix: [], en: `This sentence has ${n} words. Consider splitting it.`, idn: `Kalimat ini ${n} kata. Pertimbangkan untuk memecahnya.`, src: 'runtut' }); } } }
+
 export class Engine {
   // linter: a set-up harper.js linter; known(word) -> bool: a second dictionary
-  constructor(linter, known = () => false) { this.linter = linter; this.known = known; this.words = new Set(); this.cache = new Map(); this.old = new Map(); }
+  // id: the Indonesian checker (src/id/mesin.js)
+  constructor(linter, known = () => false, id = null) { this.linter = linter; this.known = known; this.id = id; this.words = new Set(); this.cache = new Map(); this.old = new Map(); }
   tools = { mask, paragraphs };
   async init() {
     const c = await this.linter.getLintConfig(); for (const k of OFF) if (k in c) c[k] = false;
     await this.linter.setLintConfig(c);
   }
-  setWords(ws) { this.words = new Set([...ws].map(w => w.toLowerCase())); this.clear(); }
+  setWords(ws) { this.words = new Set([...ws].map(w => w.toLowerCase())); this.id?.setWords(ws); this.clear(); }
   clear() { this.cache.clear(); this.old.clear(); }
 
   async paragraph(src, latex, field = FIELDS.general) {
@@ -53,14 +60,19 @@ export class Engine {
       if (rule === 'AnA' && /[(\[]$/.test(text.slice(0, a))) continue;
       let fix = l.suggestions().slice(0, 3).map(s => s.kind() === 1 ? '' : s.kind() === 2 ? cur + s.get_replacement_text() : s.get_replacement_text()).filter(x => x !== cur);
       if (rule === 'CompoundNouns' && /^(?:birth|death) rates?$/i.test(cur)) continue; if (rule === 'SpellCheck') fix = spellFixes(cur, fix);
-      push(a, b, { rule, cat: KIND[kind] || 'usage', sev: kind === 'Spelling' || kind === 'Agreement' || kind === 'Grammar' ? 3 : 2, fix, en: l.message(), idn: KIND_ID[kind] || 'Periksa bagian ini.', src: 'harper', kind });
+      push(a, b, { rule, cat: KIND[kind] || 'usage', word: rule === 'SpellCheck', sev: kind === 'Spelling' || kind === 'Agreement' || kind === 'Grammar' ? 3 : 2, fix, en: l.message(), idn: KIND_ID[kind] || 'Periksa bagian ini.', src: 'harper', kind });
     }
-    const wc = [];                                       // long sentences
-    for (const m of text.matchAll(/[^.!?]+(?:[.!?](?=\S)[^.!?]*)*[.!?]*/g)) { const n = (m[0].match(/[\p{L}\p{N}’'-]+/gu) || []).length; wc.push(n);
-      if (n > 40) { const lead = m[0].length - m[0].trimStart().length; const w = /^\S+(?: \S+)?/.exec(m[0].trimStart()); if (w) push(m.index + lead, m.index + lead + w[0].length, { rule: 'long-sentence', cat: 'tone', sev: 1, info: true, fix: [], en: `This sentence has ${n} words. Consider splitting it.`, idn: `Kalimat ini ${n} kata. Pertimbangkan untuk memecahnya.`, src: 'runtut' }); } }
+    longSentences(text, push);
     const res = { issues: dedupe(out.filter(i => !i.noop)), clean: text, map };
-    if (foreign.length && !within(quoted, ...foreign[0])) { const [a, b] = foreign[0], lead = text.slice(a, b).length - text.slice(a, b).trimStart().length, w = /^\S+(?: \S+)?/.exec(text.slice(a + lead, b)), s = unmap(map, a + lead, a + lead + w[0].length); if (s) res.issues = dedupe(res.issues.concat({ start: s[0], end: s[1], text: src.slice(...s), rule: 'indonesian', cat: 'usage', sev: 2, fix: [], src: 'runtut', en: 'This part looks Indonesian. Runtut checks English only, so translate it first.', idn: 'Bagian ini tampaknya berbahasa Indonesia. Runtut hanya memeriksa bahasa Inggris, jadi terjemahkan dulu.' })); }
+    if (foreign.length && !within(quoted, ...foreign[0])) { const [a, b] = foreign[0], lead = text.slice(a, b).length - text.slice(a, b).trimStart().length, w = /^\S+(?: \S+)?/.exec(text.slice(a + lead, b)), s = unmap(map, a + lead, a + lead + w[0].length); if (s) res.issues = dedupe(res.issues.concat({ start: s[0], end: s[1], text: src.slice(...s), rule: 'indonesian', cat: 'usage', sev: 2, fix: [], src: 'runtut', en: 'This part looks Indonesian. Set the manuscript language to Indonesian to check it.', idn: 'Bagian ini tampaknya berbahasa Indonesia. Ubah Bahasa naskah ke Indonesia untuk memeriksanya.' })); }
     this.cache.set(key, res); return res;
+  }
+  indonesian(src, latex, fieldName, style) {
+    const key = 'I' + (latex ? 'L' : 'T') + fieldName + style + '|' + src; const hit = this.cache.get(key) || this.old.get(key); if (hit) { this.cache.set(key, hit); return hit; }
+    const { text, map } = mask(src, latex), out = []; const push = (a, b, o) => { const s = unmap(map, a, b); if (s) out.push({ start: s[0], end: s[1], text: src.slice(...s), src: 'runtut', lang: 'id', ...o }); };
+    for (const x of this.id.check(text, { bidang: fieldName })) if (x.sev > 1 || style) push(x.a, x.b, { rule: x.rule, cat: CAT_ID[x.kel] || 'usage', sev: x.sev, fix: x.fix, word: x.kel === 'Ejaan', ...this.id.info[x.rule] });
+    longSentences(text, push);
+    const res = { issues: dedupe(out), clean: text, map }; this.cache.set(key, res); return res;
   }
   skipSpelling(w, text, a, field) {
     if (field.wordSet.has(w.toLowerCase())) return true;
@@ -77,26 +89,28 @@ export class Engine {
   }
   async check(text, opts = {}, alive = () => true) {
     const field = (Object.hasOwn(FIELDS, opts.field) ? FIELDS[opts.field] : FIELDS.general); const latex = opts.latex ?? isLatex(text); const [refAt, refEnd] = findReferences(text); let t0 = Date.now(), told = false;
-    const paras = paragraphs(text, latex); const all = []; const cleaned = [];
+    const paras = paragraphs(text, latex); const all = []; const cleaned = []; const indo = opts.dialect === 'id' && this.id, langs = { id: 0, en: 0 };
     for (const p of paras) {
       if (refAt >= 0 && p.start >= refAt && p.start < refEnd) continue;
-      if (Date.now() - t0 > 50) { await new Promise(r => setTimeout(r)); if (!alive()) return null; t0 = Date.now(); }      // let a newer text take over
-      const r = await this.paragraph(p.text, latex, field); cleaned.push({ ...p, clean: r.clean, map: r.map });
-      for (const i of r.issues) { if (i.rule === 'indonesian') { if (told) continue; told = true; } all.push({ ...i, start: i.start + p.start, end: i.end + p.start }); }
+      if (Date.now() - t0 > 50) { await new Promise(r => setTimeout(r)); if (!alive(p.start / text.length)) return null; t0 = Date.now(); }      // let a newer text take over
+      const lang = language(p.text), own = indo && lang !== 'en'; if (lang) langs[lang] += p.text.length;      // an English abstract in an Indonesian manuscript is checked as English
+      const r = own ? this.indonesian(p.text, latex, Object.hasOwn(FIELDS, opts.field) ? opts.field : 'general', !!opts.style) : await this.paragraph(p.text, latex, field); cleaned.push({ ...p, clean: r.clean, map: r.map, lang: own ? 'id' : 'en' });
+      for (const i of r.issues) { if (i.rule === 'indonesian') { if (told || indo) continue; told = true; } all.push({ ...i, start: i.start + p.start, end: i.end + p.start }); }
     }
     this.old = this.cache; this.cache = new Map();
     // An unknown word used again and again is a term, not a typo.
-    const freq = {}; for (const i of all) if (i.rule === 'SpellCheck') freq[i.text.toLowerCase()] = (freq[i.text.toLowerCase()] || 0) + 1;
-    let issues = all.filter(i => i.rule !== 'SpellCheck' || freq[i.text.toLowerCase()] < 3);
-    const doc = documentChecks(text, cleaned, { refAt, refEnd, dialect: opts.dialect || 'us', latex, field });
+    const freq = {}; for (const i of all) if (TYPO.has(i.rule)) freq[i.text.toLowerCase()] = (freq[i.text.toLowerCase()] || 0) + 1;
+    let issues = all.filter(i => !TYPO.has(i.rule) || freq[i.text.toLowerCase()] < 3);
+    const doc = documentChecks(text, cleaned, { refAt, refEnd, dialect: opts.dialect || 'us', latex, field, words: this.id?.rules });
     issues = dedupe(issues.concat(doc.issues));
     issues.forEach(i => i.key = i.rule + '|' + i.text + '|' + text.slice(Math.max(0, i.start - 12), i.end + 12));
-    return { issues, stats: doc.stats, latex, refAt, refEnd };
+    return { issues, stats: doc.stats, latex, refAt, refEnd, lang: langs.id > langs.en ? 'id' : langs.en ? 'en' : null };
   }
 }
+const TYPO = new Set(['SpellCheck', 'ejaan']);
 export function findReferences(t) {                       // [start, end) of the reference list, or [-1, end]
-  const m = [...t.matchAll(/^(?:#+\s*)?(?:\d+\.?\s+)?(?:references|bibliography|daftar pustaka|works cited)\s*:?\s*$/gim)].pop(); if (!m) return [-1, t.length];
-  const from = m.index + m[0].length, e = /^(?:#+\s*)?(?:(?:appendix|appendices|lampiran|supplementary|acknowledge?ments?|funding|author contributions?|conflicts? of interest|data availability|declarations?)\b.{0,80}|(?:tables?|figures?)(?: \d+.{0,120})?)$/im.exec(t.slice(from)); return [m.index, e ? from + e.index : t.length]; }
+  const m = [...t.matchAll(/^(?:#+\s*)?(?:\d+\.?\s+)?(?:references|bibliography|daftar pustaka|daftar referensi|daftar rujukan|referensi|works cited)\s*:?\s*$/gim)].pop(); if (!m) return [-1, t.length];
+  const from = m.index + m[0].length, e = /^(?:#+\s*)?(?:(?:appendix|appendices|lampiran|supplementary|acknowledge?ments?|funding|author contributions?|conflicts? of interest|data availability|declarations?|footnotes|catatan kaki|ucapan terima kasih)\b.{0,80}|(?:tables?|figures?)(?: \d+.{0,120})?)$/im.exec(t.slice(from)); return [m.index, e ? from + e.index : t.length]; }
 function dedupe(a) {                                       // own rules win over Harper on the same words
   const rank = i => (i.src === 'runtut' ? 0 : 1) + (i.fix.length ? 0 : .5) + (i.info ? 3 : 0);
   const out = []; for (const i of [...a].sort((x, y) => rank(x) - rank(y) || y.sev - x.sev))
