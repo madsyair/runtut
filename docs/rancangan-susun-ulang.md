@@ -1,4 +1,4 @@
-# Rancangan "Susun ulang" di Runtut (draf 13, 1 Januari 2027, dibuat di versi 0.5.9, sesudah putaran 13 agen pemeriksa)
+# Rancangan "Susun ulang" di Runtut (draf 13, 1 Januari 2027, dibuat di versi 0.5.10, sesudah putaran 14 agen pemeriksa)
 
 Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring.
 
@@ -139,6 +139,6 @@ Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 kara
 - Uji peramban: tidak ada permintaan jaringan; satu Urungkan mengembalikan teks; pilihan ketiga dan keempat di langkah 2 tidak pernah menghasilkan permintaan; mengubah paragraf lain saat menunggu; memuat ulang halaman saat menunggu.
 - Label "percobaan" tetap terpasang sampai ada penilaian dua orang penilai dan satu pemutus.
 
-## 8. Hasil ukur (versi 0.5.9, `node eval/lock.mjs test`)
+## 8. Hasil ukur (versi 0.5.10, `node eval/lock.mjs test`)
 
 Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.516 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 32 disorot, dan 7 hanya menampilkan daftar kata yang berubah; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.

@@ -27,7 +27,7 @@ const set = { field: 'general', dialect: 'us', lang: /^id/i.test(navigator.langu
 const doc = { text: SAMPLE, sample: true, ai: 0, ignored: [], uses: [], asked: 0, file: false };      // file: the text of an opened file, not changed since; uses: results of an AI service that were accepted; asked: requests copied
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 let foreign = false, full = false, opened = null, showAll = false, followed = false, wiped = false, wipedSeen = false, wrote = null;      // followed: this tab only shows what another tab writes; wiped: everything was deleted in another tab; wrote: the text this tab stored last
-const own = new Set(), newId = () => Math.random().toString(36).slice(2, 10); let fresh = null, erased = false, storing = false;      // own: cleared texts of this tab; fresh: the one to offer
+const own = new Set(), newId = () => Math.random().toString(36).slice(2, 10); let pasted = null, fresh = null, erased = false, storing = false;      // own: cleared texts of this tab; fresh: the one to offer
 const draftOf = o => ({ text: o.text, ai: Number.isInteger(o.ai) ? o.ai : 0, uses: goodUses(o.uses), asked: Number.isInteger(o.asked) ? o.asked : 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []) });
 const drafts = shelf(K.prev, () => set.keep, d => d && typeof d.text === 'string' && !!d.text.trim()), reqs = shelf(K.req, () => set.keep, x => x && typeof x.src === 'string');
 function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
@@ -228,7 +228,7 @@ async function words() { summary(); if (worker && state !== 'load') { await call
 text.addEventListener('input', e => {
   const now = Date.now(); if (now - typedAt > 1000 || !past.length) remember(); typedAt = now; future = [];
   const v = text.value, over = /^insertFrom(?:Paste|Drop)/.test(e.inputType) && v.trim() && !doc.sample && doc.text.trim().length > 40 && !v.includes(doc.text.trim().slice(0, 30)) && !v.includes(doc.text.trim().slice(-30)) ? record() : null; if (!v.trim() && !doc.sample && doc.text.trim().length > 40) keepOwn(); moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (v.trim().length > 40) dropOwn();
-  if (over && over.text !== opened) addDraft({ ...over, aside: true });      // pasted over the whole text
+  if (over) { if (over.text !== opened && over.text !== pasted) addDraft({ ...over, aside: true }); pasted = v; }      // pasted over the whole text; a paste that was not edited is not kept
   closePop(); if (!v.trim()) checked = v; merge(); notices(); saveText(); later();
 });
 text.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); e.inputType === 'historyUndo' ? undo() : redo(); } });
