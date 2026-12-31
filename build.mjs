@@ -19,7 +19,7 @@ if (process.argv.includes('--offline')) {                   // every file is a s
   const o = 'dist/offline/Runtut'; fs.mkdirSync(o, { recursive: true }); for (const f of ['app.css', 'app.js', 'licences.txt']) fs.copyFileSync(out + '/' + f, o + '/' + f);
   fs.writeFileSync(o + '/worker.js', 'window.RUNTUT_WORKER=' + JSON.stringify(L(out + '/worker.txt')).replace(/</g, '\\u003c') + ';');
   for (const [k, v] of Object.entries(files)) fs.writeFileSync(`${o}/data-${k.replace(/\W/g, '-')}.js`, `window.RUNTUT_FILES[${JSON.stringify(k)}]="${fs.readFileSync(v).toString('base64')}";`);
-  const csp = "default-src 'none'; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' file: 'unsafe-inline'; connect-src data: blob:; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'";
+  const csp = "default-src 'none'; script-src 'self' file: 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'self' file: 'unsafe-inline'; connect-src data: blob:; img-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'";
   fs.writeFileSync(o + '/Runtut.html', html.replace('<!--CSP-->', `\n<meta http-equiv="Content-Security-Policy" content="${csp}">`).replace('<script src="app.js">', '<script>window.RUNTUT_OFFLINE = true;</script>\n<script src="app.js">'));
 }
 console.log(fs.readdirSync(out).map(f => f + ' ' + fs.statSync(out + '/' + f).size).join('\n'));

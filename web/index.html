@@ -38,12 +38,13 @@
       <button role="tab" id="t-phr" aria-controls="p-phr" aria-selected="false" data-t="phrases"></button>
       <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-t="rewrite"></button>
       <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-t="summary"></button>
+      <button role="tab" id="t-set" aria-controls="p-set" aria-selected="false" data-t="settings"></button>
     </div>
     <div id="p-sug" role="tabpanel" aria-labelledby="t-sug">
       <div id="cats" role="group"></div>
       <label id="styleBox" class="check" hidden><input id="style" type="checkbox"><span data-t="style"></span></label>
       <div id="list"></div>
-      <section id="deep" class="deep"><h3 data-t="deepTitle"></h3><p id="deepmsg"></p><button id="deepgo" class="btn"></button></section>
+      <p id="deepline" class="note"><span id="deepnote"></span> <button id="toset" class="btn small" data-t="settings"></button></p>
     </div>
     <div id="p-phr" role="tabpanel" aria-labelledby="t-phr" hidden>
       <label class="wide"><span data-t="findPhrase"></span><input id="q" type="search" autocomplete="off"></label>
@@ -60,10 +61,16 @@
     <div id="p-sum" role="tabpanel" aria-labelledby="t-sum" hidden>
       <dl id="stats"></dl>
       <h3 data-t="declTitle"></h3><p id="declWhy"></p><p id="decl"></p><button id="declcopy" class="btn" data-t="copyDecl" hidden></button>
+    </div>
+    <div id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
+      <section id="deep" class="deep"><h3 data-t="modelTitle"></h3>
+        <label class="check"><input type="radio" name="model" id="m-none"><span data-t="modelNone"></span></label>
+        <label class="check"><input type="radio" name="model" id="m-deep"><span data-t="deepTitle"></span></label>
+        <p id="deepmsg"></p><button id="deepgo" class="btn"></button></section>
       <h3 data-t="dict"></h3><div id="dictlist" class="row"></div>
       <div class="row"><button id="dictsave" class="btn" data-t="dictSave"></button><label class="btn" for="dictfile"><span data-t="dictLoad"></span><input id="dictfile" type="file" accept=".txt,.dic,text/plain"></label></div>
       <h3 data-t="ignored"></h3><button id="unignore" class="btn" data-t="restore"></button>
-      <h3 data-t="privacy"></h3><p data-t="privacyText"></p><label class="check"><input id="keep" type="checkbox"><span data-t="keep"></span></label><button id="wipe" class="btn" data-t="wipe"></button>
+      <h3 data-t="privacy"></h3><p data-t="privacyText"></p><label class="check"><input id="keep" type="checkbox"><span data-t="keep"></span></label><button id="wipe" class="btn" data-t="wipe"></button><p id="wipemsg" role="status"></p>
       <h3 data-t="keys"></h3><p id="keys" data-t="keysText"></p>
       <h3 data-t="about"></h3><p data-t="aboutText"></p><a id="lic" href="licences.txt" target="_blank" rel="noopener" data-t="licences"></a>
     </div>

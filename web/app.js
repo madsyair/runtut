@@ -13,7 +13,7 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids.filter(x => x != null)); return e;
 }
 const button = (label, click, cls = '', name) => el('button', { className: 'btn ' + cls, click: e => { e.stopPropagation(); click(e); }, ...(name ? { ariaLabel: name } : {}) }, label);
-const CATS = ['usage', 'notation', 'tone', 'uniformity', 'terms'], OFF = !!window.RUNTUT_OFFLINE, TABS = OFF ? ['sug', 'phr', 'sum'] : ['sug', 'phr', 'ai', 'sum'];      // the offline copy has nothing that needs a connection
+const CATS = ['usage', 'notation', 'tone', 'uniformity', 'terms'], OFF = !!window.RUNTUT_OFFLINE, TABS = OFF ? ['sug', 'phr', 'sum', 'set'] : ['sug', 'phr', 'ai', 'sum', 'set'];      // the offline copy has nothing that needs a connection
 // Indonesian checking did not pass its gate (docs/uji-bahasa-indonesia.md), so the page offers English only.
 const INDONESIAN = false;
 const FILE = location.protocol === 'file:', text = $('text');
@@ -21,22 +21,24 @@ const FILE = location.protocol === 'file:', text = $('text');
 /* ---------- state and storage ---------- */
 // Settings and manuscript have separate keys, so that a second tab cannot replace a draft by changing a setting.
 const K = { set: 'runtut-set', text: 'runtut-text', prev: 'runtut-prev' };
-const set = { field: 'general', dialect: 'us', lang: /^id/i.test(navigator.language) ? 'id' : 'en', dict: [], style: false, keep: !FILE, trialSeen: false };
+const set = { field: 'general', dialect: 'us', lang: /^id/i.test(navigator.language) ? 'id' : 'en', dict: [], style: false, keep: !FILE, keepSeen: false, deep: false, trialSeen: false };
 const doc = { text: SAMPLE, sample: true, ai: 0, ignored: [] };
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 let foreign = false, full = false, prev = null;
 function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
-const saveSet = () => write(K.set, set.keep ? set : { ...set, dict: [] });
+const saveSet = () => write(K.set, set);
 function saveText() { if (!set.keep || foreign || doc.sample) return; const was = full; full = !write(K.text, doc); if (was !== full) notices(); }
 function adopt(into, from) { if (from && typeof from === 'object') for (const k in into) if (typeof from[k] === typeof into[k] && Array.isArray(from[k]) === Array.isArray(into[k])) into[k] = from[k]; }
 const strings = a => a.filter(x => typeof x === 'string');
 function load() {
   adopt(set, read(K.set)); if (!Object.hasOwn(FIELDS, set.field)) set.field = 'general'; if (!Object.hasOwn(T, set.lang)) set.lang = 'en'; if (!['us', 'gb', INDONESIAN && 'id'].includes(set.dialect)) set.dialect = 'us'; set.dict = strings(set.dict);
   adopt(doc, read(K.text)); doc.ignored = strings(doc.ignored); if (doc.sample) doc.text = sampleText(); const p = read(K.prev); if (p && typeof p.text === 'string') prev = p;
+  const old = read('runtut1'); if (!prev && old && typeof old.text === 'string' && old.text.trim()) prev = { text: old.text, ai: 0, fresh: true };      // a draft kept by the first version
 }
 const sampleText = () => set.dialect === 'id' ? SAMPLE_ID : SAMPLE;
 const t = (k, v = {}) => T[set.lang][k].replace(/\{(\w)\}/g, (_, x) => v[x]);
-const status = s => { if ($('status').textContent !== s) $('status').textContent = s; };
+let counted = false;                                        // the line under the toolbar holds the number of suggestions
+const status = s => { counted = false; if ($('status').textContent !== s) $('status').textContent = s; };
 const busy = s => { $('busy').textContent = s; };
 
 /* ---------- checker ---------- */
@@ -71,7 +73,7 @@ async function start() {
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); worker = new Worker(url);
     worker.onmessage = e => { const d = e.data; pulse = Date.now(); if (d.part) return onDeep(d); if (d.at != null) return state === 'busy' && busy(t('checking') + ' ' + Math.round(d.at * 100) + '%'); const c = calls.get(d.id); if (!c) return; calls.delete(d.id); d.err != null ? c[1](Error(d.err)) : c[0](d.ok); };
     worker.onerror = e => fail(e.message || 'worker');
-    await call('init', { wasm, aff, dic, aturan, kata, inggris, dialect: set.dialect }, [wasm]); await call('words', { words: set.dict }); URL.revokeObjectURL(url); busy(''); state = 'ready'; check();
+    await call('init', { wasm, aff, dic, aturan, kata, inggris, dialect: set.dialect }, [wasm]); await call('words', { words: set.dict }); URL.revokeObjectURL(url); busy(''); state = 'ready'; check(); if (set.deep && deep === 'off' && set.dialect !== 'id') deepStart();
   } catch (x) { if (x.message !== 'stopped') fail(x); }
 }
 // A check that shows no sign of life for 25 s is stopped; the worker starts again once by itself.
@@ -85,7 +87,8 @@ async function check() {
   try {
     const r = await call('check', { text: v, opts: { field: set.field, dialect: set.dialect, style: set.style } }); if (me !== ticket || !r) return;
     state = 'ready'; restarts = 0; busy(''); checked = v; rules = r.issues; stats = r.stats; docLang = r.lang; meta = { latex: r.latex, refAt: r.refAt, refEnd: r.refEnd };
-    merge(); notices(); if (said !== 'keep') status(meta.latex ? t('latex') : t('found', { n: issues.length })); said = ''; if (deep === 'on') deepRun(v, me);
+    merge(); notices(); if (said !== 'keep') { status(meta.latex ? t('latex') : t('found', { n: issues.length })); counted = !meta.latex; } said = '';
+    if (r.more) return check(); if (deep === 'on') deepRun(v, me);      // many unknown words: the next check looks up the rest
   } catch (x) { if (x.message !== 'stopped' && me === ticket) fail(x); }
 }
 let said = ''; const tell = s => { status(s); said = 'keep'; };   // a message the next background check must not replace
@@ -115,7 +118,8 @@ function marks() {
   f.append(v.slice(p) + '\n'); $('back').replaceChildren(f); size();
 }
 function draw() {
-  marks(); const sure = checked != null && state !== 'fail';
+  marks(); const sure = checked != null && state !== 'fail' && (issues.length > 0 || checked === text.value);
+  if (counted) { const n = text.value.trim() ? t('found', { n: issues.length }) : ''; if ($('status').textContent !== n) $('status').textContent = n; }
   $('n-all').textContent = sure ? issues.length : '–';
   const at = document.activeElement, slot = at?.closest?.('#list .it, #cats button'), slotIn = slot && [...slot.parentNode.children].indexOf(slot), inCats = slot?.parentNode === $('cats'), nth = slot && [...slot.querySelectorAll('button')].indexOf(at);
   $('cats').replaceChildren(...CATS.map(c => el('button', { c, ariaPressed: String(cat === c), click: () => { cat = cat === c ? null : c; limit = 80; closePop(); draw(); } }, el('b', {}, sure ? String(issues.filter(i => i.cat === c).length) : '–'), t(c))));
@@ -123,7 +127,7 @@ function draw() {
   if (G.length > limit) L.append(button(t('more80', { n: G.length - limit }), () => { limit += 80; draw(); }));
   if (state === 'fail') L.replaceChildren(el('p', { className: 'warn' }, t('engFail', { e: failure })), button(t('retry'), () => { restarts = 0; start(); }, 'main'));
   else if (empty) L.replaceChildren(el('p', {}, t('start')));
-  else if (!G.length) L.append(el('p', {}, state === 'load' ? t('loading') + '…' : checked == null || (state === 'busy' && !issues.length && checked !== text.value) ? t('checking') + '…' : t(cat ? 'cleanCat' : 'clean')));
+  else if (!G.length) L.append(el('p', {}, state === 'load' ? t('loading') + '…' : !sure ? t('checking') + '…' : t(cat ? 'cleanCat' : 'clean')));
   if (slot) { const box = (inCats ? $('cats') : L).children[Math.min(slotIn, (inCats ? $('cats') : L).children.length - 1)]; (inCats ? box : box?.querySelectorAll('button')[Math.max(0, nth)] || box?.querySelector('button') || text)?.focus({ preventScroll: true }); }
   jump(); summary(); $('undo').disabled = !past.length; $('redo').disabled = !future.length;
 }
@@ -163,13 +167,14 @@ function notices() {
   if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); setText(typeof o?.text === 'string' ? o.text : '', 0); notices(); }));
   if (full) add(t('nFull'));
   if (doc.sample) add(t('nSample'), button(t('nSampleGo'), () => { setText('', 0); text.focus(); }));
-  else if (prev && (!text.value.trim() || prev.fresh)) add(t('nCleared'), button(t('nClearedGo'), () => { const p = prev; keepPrev(null); setText(p.text, 0); doc.ai = p.ai || 0; saveText(); notices(); summary(); }));
+  if (prev && (!text.value.trim() || prev.fresh)) add(t(set.keep ? 'nCleared' : 'nClearedOpen'), button(t('nClearedGo'), () => { const p = prev; keepPrev(null); setText(p.text, 0); doc.ai = p.ai || 0; saveText(); notices(); summary(); }));
+  if (!set.keep && !set.keepSeen && !doc.sample && text.value.trim()) add(t('nKeep'), button(t('nKeepGo'), () => { $('keep').checked = true; $('keep').onchange({ target: $('keep') }); }), button(t('ok'), () => { set.keepSeen = true; saveSet(); notices(); }));
   if (docLang === 'id' && set.dialect !== 'id') INDONESIAN ? add(t('nLangId'), button(t('nLangIdGo'), () => dialect('id'))) : add(t('nOnlyEn'));
   if (docLang === 'en' && set.dialect === 'id' && !doc.sample) add(t('nLangEn'), button(t('nLangEnGo'), () => dialect('us')));
   if (set.dialect === 'id' && !set.trialSeen) add(t('nTrial'), button(t('ok'), () => { set.trialSeen = true; saveSet(); notices(); }));
   $('notices').replaceChildren(...N);
 }
-function keepPrev(p) { prev = p; if (set.keep) write(K.prev, p && { text: p.text, ai: p.ai }); }
+function keepPrev(p) { prev = p; write('runtut1', null); if (set.keep) write(K.prev, p && { text: p.text, ai: p.ai }); }
 
 /* ---------- editing with one history for typing and for suggestions ---------- */
 let past = [], future = [], typedAt = 0, room = 0;
@@ -191,7 +196,7 @@ async function addWord(w) { if (!set.dict.includes(w)) set.dict.push(w); saveSet
 async function words() { summary(); if (worker && state !== 'load') { await call('words', { words: set.dict }); check(); } }
 text.addEventListener('input', () => {
   const now = Date.now(); if (now - typedAt > 1000 || !past.length) remember(); typedAt = now; future = [];
-  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; touched = true; if (prev?.fresh && v.trim()) prev.fresh = false;
+  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; touched = true; if (prev && v.trim().length > 40) keepPrev(null);
   closePop(); if (!v.trim()) checked = v; merge(); notices(); saveText(); later();
 });
 text.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); e.inputType === 'historyUndo' ? undo() : redo(); } });
@@ -210,10 +215,11 @@ addEventListener('resize', () => { closePop(); size(); jump(); });
 document.addEventListener('selectionchange', () => { if (document.activeElement === text) preview(); });
 $('undo').onclick = undo; $('redo').onclick = redo;
 const copy = async s => { try { await navigator.clipboard.writeText(s); tell(t('copied')); } catch { tell(t('copyFail')); } };
-$('copy').onclick = () => copy(text.value); $('clear').onclick = () => { closePop(); setText('', 0); $('aiout').replaceChildren(); text.focus(); };
+$('copy').onclick = () => copy(text.value); $('clear').onclick = () => { closePop(); setText('', 0); $('aiout').replaceChildren(); text.focus({ preventScroll: true }); scrollTo(0, 0); };
+addEventListener('beforeunload', e => { if (!doc.sample && text.value.trim() && (!set.keep || full || foreign)) e.preventDefault(); });      // the text is nowhere else
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 2e7) return tell(t('bigFile'));
-  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; saveText(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch { tell(t('badFile')); }
+  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; saveText(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : 'badFile')); }
 };
 addEventListener('storage', e => {
   if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); } }
@@ -221,15 +227,16 @@ addEventListener('storage', e => {
 });
 
 /* ---------- deep check ---------- */
-function deepBox(msg) { const id = set.dialect === 'id'; $('deep').hidden = id; $('deepmsg').textContent = msg || t(FILE || window.RUNTUT_OFFLINE ? 'deepWhatFile' : 'deepWhat'); $('deepgo').textContent = t(deep === 'off' ? 'deepOn' : 'deepOff'); }
+function deepBox(msg) { const id = set.dialect === 'id'; $('deep').hidden = id; $('deepmsg').textContent = msg || t(FILE || window.RUNTUT_OFFLINE ? 'deepWhatFile' : 'deepWhat'); $('deepgo').textContent = t(deep === 'off' ? 'deepOn' : 'deepOff'); $('m-none').checked = deep === 'off'; $('m-deep').checked = deep !== 'off'; $('deepnote').textContent = deep === 'off' ? t('deepNote') : $('deepmsg').textContent; }
 async function deepStart() {
   if (!worker || state === 'load') return; deep = 'load'; deepBox(t('deepLoad'));
   try { const [wasm, tok, enc, dec] = await assets(['ort.wasm', 'tokenizer.json', 'encoder.onnx', 'decoder.onnx'], 60.5e6, p => deep === 'load' && deepBox(t('deepLoad') + p)); if (deep !== 'load') return;
-    await call('model', { wasm, tok: new TextDecoder().decode(tok), enc, dec }, [wasm, enc, dec]); if (deep !== 'load') return; deep = 'on'; deepBox(); check(); } catch { if (deep === 'off') return; deep = 'off'; deepBox(t('deepFail')); }
+    await call('model', { wasm, tok: new TextDecoder().decode(tok), enc, dec }, [wasm, enc, dec]); if (deep !== 'load') return; deep = 'on'; set.deep = true; saveSet(); deepBox(); check(); } catch { if (deep === 'off') return; deep = 'off'; deepBox(t('deepFail')); }
 }
 const deepRun = (v, me) => call('deep', { text: v, opts: meta }).then(ok => { if (ok && me === ticket && deep === 'on') deepBox(t('deepDone')); }, () => {});
 function onDeep(d) { if (deep !== 'on' || text.value !== checked) return; deepBox(`${t('deepRun')}: ${d.done}/${d.total}`); const ok = d.issues.filter(i => text.value.slice(i.start, i.end) === i.text); if (ok.length) { model.push(...ok); merge(); } }
-$('deepgo').onclick = () => { if (deep === 'off') return deepStart(); deep = 'off'; model = []; deepBox(); merge(); if (state === 'ready' || state === 'busy') { call('stop', {}); check(); } };
+const deepSet = () => { if (deep === 'off') return deepStart(); deep = 'off'; set.deep = false; saveSet(); model = []; deepBox(); merge(); if (state === 'ready' || state === 'busy') { call('stop', {}); check(); } };
+$('deepgo').onclick = deepSet; $('m-none').onchange = () => { if (deep !== 'off') deepSet(); }; $('m-deep').onchange = () => { if (deep === 'off') deepSet(); }; $('toset').onclick = () => { tab('set'); $('t-set').focus(); };
 
 /* ---------- phrases ---------- */
 function phrases() {
@@ -241,7 +248,9 @@ function phrases() {
   if (!G.length) $('phr').append(el('p', {}, t('noPhrase')));
 }
 $('q').oninput = phrases;
-function insert(x) { const v = doc.sample ? '' : text.value, a = Math.min(text.selectionStart, v.length), b = Math.min(text.selectionEnd, v.length), pre = a && !/\s/.test(v[a - 1]) ? ' ' : '', post = v[b] && !/\s/.test(v[b]) ? ' ' : '', s = a + pre.length; setText(v.slice(0, a) + pre + x + post + v.slice(b), s + Math.max(0, x.indexOf('[')), s + (x.includes('[') ? x.indexOf(']') + 1 : x.length)); text.focus(); }
+function insert(x) {
+  if (!doc.sample && checked === text.value && meta.refAt >= 0 && text.selectionStart > meta.refAt && (!meta.refEnd || text.selectionStart <= meta.refEnd)) { const h = text.value.slice(0, meta.refAt).trimEnd(), s = h.length + 2, k = x.indexOf('['); setText(h + '\n\n' + x + '\n\n' + text.value.slice(meta.refAt), s + Math.max(0, k), s + (k >= 0 ? x.indexOf(']') + 1 : x.length)); tell(t('phraseRef')); return text.focus(); }      // not between the references
+  const v = doc.sample ? '' : text.value, a = Math.min(text.selectionStart, v.length), b = Math.min(text.selectionEnd, v.length), pre = a && !/\s/.test(v[a - 1]) ? ' ' : '', post = v[b] && !/\s/.test(v[b]) ? ' ' : '', s = a + pre.length; setText(v.slice(0, a) + pre + x + post + v.slice(b), s + Math.max(0, x.indexOf('[')), s + (x.includes('[') ? x.indexOf(']') + 1 : x.length)); text.focus(); }
 
 /* ---------- rewrite with Claude ---------- */
 let ask = null, aiBusy = false;
@@ -292,14 +301,15 @@ function summary() {
 $('declcopy').onclick = () => copy(DECL(doc.ai)); $('unignore').onclick = () => { remember(); doc.ignored = []; hiddenNow = []; saveText(); merge(); };
 $('dictsave').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([set.dict.join('\n') + '\n'], { type: 'text/plain' })), download: 'runtut-kamus.txt' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell(t('dictSaved')); };
 $('dictfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || f.size > 2e6) return f && tell(t('bigFile')); const w = plain(await f.arrayBuffer()).split(/\r?\n/).map(x => x.trim()).filter(x => /^[\p{L}\p{M}'’-]{2,60}$/u.test(x)); set.dict = [...new Set(set.dict.concat(w))].slice(0, 20000); saveSet(); words(); };
-$('keep').onchange = e => { set.keep = e.target.checked; saveSet(); if (set.keep) saveText(); else { write(K.text, null); write(K.prev, null); } };
+$('keep').onchange = e => { set.keep = e.target.checked; saveSet(); if (set.keep) saveText(); else { write(K.text, null); write(K.prev, null); } notices(); };
 let wipeAt = 0; $('wipe').onclick = () => {
   if (Date.now() - wipeAt > 6000) { wipeAt = Date.now(); $('wipe').textContent = t('wipeSure'); setTimeout(() => { $('wipe').textContent = t('wipe'); }, 6000); return; }
-  wipeAt = 0; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); };
+  wipeAt = 0; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
 
 /* ---------- settings and tabs ---------- */
 function tab(k) { for (const x of TABS) { $('t-' + x).ariaSelected = String(x === k); $('t-' + x).tabIndex = x === k ? 0 : -1; $('p-' + x).hidden = x !== k; } if (k === 'ai') preview(); }
 TABS.forEach((k, n) => { $('t-' + k).onclick = () => tab(k); $('t-' + k).onkeydown = e => { const to = { ArrowRight: n + 1, ArrowLeft: n + TABS.length - 1, Home: 0, End: TABS.length - 1 }[e.key]; if (to != null) { e.preventDefault(); const x = TABS[to % TABS.length]; tab(x); $('t-' + x).focus(); } }; });
+if (FILE) document.querySelector('[data-t=keep]').dataset.t = 'keepFile';
 if (OFF) { $('t-ai').hidden = true; document.querySelector('[data-t=privacyText]').dataset.t = 'privacyOff'; }
 function language() {
   document.documentElement.lang = set.lang; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); }); text.placeholder = t('empty'); text.lang = set.dialect === 'id' ? 'id' : 'en'; $('cats').ariaLabel = t('groups');

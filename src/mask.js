@@ -26,7 +26,7 @@ export function mask(text, latex) {
   add(RUN, 'X');
   add(/(?<!\\)\$[^$\n]+?\$|\\\([\s\S]*?\\\)/g, 'X');
   add(/\[MATH\]/g, 'X');
-  add(CITE_YEAR, m => '');
+  for (const m of text.matchAll(CITE_YEAR)) { const k = /^\([A-Z][A-Za-z]*[A-Z]s?(?=[;,] )/.exec(m[0]); kill.push(k ? [m.index + k[0].length, m.index + m[0].length - 1, ''] : [m.index, m.index + m[0].length, '']); }      // “(TAM; Davis, 1989)” still defines TAM
   add(NUM_CITE, ''); add(MD_CITE, '');
   add(URL_RE, 'X');
   add(/`[^`\n]+`/g, 'X');

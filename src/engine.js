@@ -1,15 +1,15 @@
 import { mask, unmap, paragraphs, isLatex } from './mask.js';
 import { RULES } from './rules.js';
-import { FIELDS } from './fields.js';
-import { documentChecks } from './document.js';
+import { FIELDS, TERMS } from './fields.js';
+import { documentChecks, VARIANTS } from './document.js';
 import { language } from './id/mesin.js';
 
 // Harper rules left out: noisy on published papers (measured on the TETRA development half).
-const OFF = ['MoreBetter', 'QuoteSpacing', 'WrongNegative', 'NounVerbConfusion', 'DisjointPrefixes', 'ExpandTimeShorthands','ExpandWith','ExpandMinimum','ExpandMemoryShorthands','LongSentences', 'SplitWords', 'OrthographicConsistency', 'UseEllipsisCharacter', 'CapitalizePersonalPronouns', 'InflectedVerbAfterTo', 'Hedging', 'QuiteQuiet', 'ToTwoToo', 'CondenseAllThe', 'QuantifierNumeralConflict', 'MergeWords', 'IDo', 'UnclosedQuotes', 'CommaFixes', 'MassNouns', 'SentenceCapitalization', 'Spaces', 'DiscourseMarkers', 'BoringWords', 'EllipsisLength', 'NoFrenchSpaces', 'MissingTo', 'AdjectiveDoubleDegree'];
+const OFF = ['MissingPreposition', 'UpdatePlaceNames', 'MoreBetter', 'QuoteSpacing', 'WrongNegative', 'NounVerbConfusion', 'DisjointPrefixes', 'ExpandTimeShorthands','ExpandWith','ExpandMinimum','ExpandMemoryShorthands','LongSentences', 'SplitWords', 'OrthographicConsistency', 'UseEllipsisCharacter', 'CapitalizePersonalPronouns', 'InflectedVerbAfterTo', 'Hedging', 'QuiteQuiet', 'ToTwoToo', 'CondenseAllThe', 'QuantifierNumeralConflict', 'MergeWords', 'IDo', 'UnclosedQuotes', 'CommaFixes', 'MassNouns', 'SentenceCapitalization', 'Spaces', 'DiscourseMarkers', 'BoringWords', 'EllipsisLength', 'NoFrenchSpaces', 'MissingTo', 'AdjectiveDoubleDegree'];
 const KIND = { Spelling: 'usage', Typo: 'usage', Style: 'tone', Enhancement: 'tone', Readability: 'tone', Redundancy: 'tone', WordChoice: 'usage', Formatting: 'notation', Regionalism: 'uniformity' };
 const KIND_ID = { Spelling: 'Kata ini tidak ada di kamus. Periksa ejaannya, atau tambahkan ke kamus jika ini istilah bidang Anda.', Agreement: 'Bentuk kata ini tidak sesuai dengan kata di sekitarnya.', Punctuation: 'Periksa tanda bacanya.', Capitalization: 'Periksa huruf kapitalnya.', Repetition: 'Kata ini berulang.', Redundancy: 'Ada kata yang mubazir.', Grammar: 'Periksa tata bahasa bagian ini.', Style: 'Ada bentuk yang lebih baik.', Typo: 'Kemungkinan salah ketik.' };
 
-const ACADEMIC = new Set('irrigators irrigator heteroscedastic homoscedastic heteroskedastic homoskedastic heteroscedasticity heteroskedasticity stationarity winsorized winsorization unbiasedness skewness multinomial studentized exchangeability estimability identifiability probit tobit kriging changepoint supremum infimum nonignorable reparameterization reparametrization misspecification misspecified decile deciles tertile boxplot boxplots loglinear regressor regressors capita pseudonymization underreporting undercoverage deflator deflators deseasonalized externality externalities unbanked underbanked securitization tradable tradables nontradable nontradables collateralized monopsonistic singulate endogamy exogamy infecundity inmigration outmigration multiparous primiparous nulliparous intercensal matrilocal patrilocal virilocal othering racialized racialization decoloniality indigeneity patrimonialism clientelistic interpretivist interpretivism subjectivities lifeworld biopolitics transnationalism memoing vitro dyspnea normotensive hypotension hyperlipidemia hyperkalemia hyponatremia leukocytosis thrombocytopenia neutropenia cytokine cytokines troponin antiretroviral thromboembolism retinopathy neuropathy intubation extubation seropositive seronegative seroconversion preeclampsia eclampsia hemodialysis polypharmacy irradiance anisotropic elastoplastic flexural pozzolan pozzolanic bainite pearlite electrodeposition dynamometer photovoltaics exergy enthalpy isentropic biodiesel gasification finetuned undersampling argmax regularizer minibatch stopword stopwords ontologies syllabi heutagogy translanguaging edtech mentee mentees tutee tutees pesantren mol mmol nmol coli molarity molality sonicated sonication lyophilized pipetted aliquot aliquots homogenate electrophoresis agarose amplicon amplicons eluted eluent elution desorption calcination stoichiometric stoichiometry seagrass peatland peatlands mesocosm throughfall edaphic allelopathic metabolomics proteomics transcriptomic flavonoid flavonoids phytochemical phytochemicals photocatalytic photocatalysis bioremediation lithology petrography speciation phenology endemism conspecific purposive granularity granularities operationalize operationalized operationalization decomposition decompositions compositionality testbed facto priori posteriori tunable likert scikit discriminative linearization typologically vectorial parametrization parametrizations triangulation generalizability replicability reproducibility codebook underexplored understudied subgroup subgroups crosstabulation snowballing thematically theorize theorized problematize'.split(' '));
+const ACADEMIC = new Set('mays gambiae mellitus tertiles quintile quintiles quartiles downweighted upweighted interquartile quasilikelihood loglikelihood cumulants cumulant sigmoidal cloglog periodogram splined equicorrelated orthonormal monotonicity nonidentifiability variogram semivariogram dendrogram varimax oblimin communality communalities equivariant equivariance misclassification backcasting nowcasting nowcast topcoding deidentified shapefile kabupaten kecamatan kelurahan ultrapoor tariffication disutility quasilinear isoquant isocost annuitized procyclical countercyclical acyclical sukuk murabaha zakat excludable duopolist oligopsony homothetic misallocation covariates amenorrhea abortifacient underenumeration periurban peri-urban rurality exogamous endogamous patrilineal matrilineal polygyny polygynous constructivist constructivism heteronormativity ethnonationalist diasporic responsibilization performativity fieldnotes emplotment adat musyawarah dramaturgical mediatization platformization othered enculturation glomerular resected adjuvant neoadjuvant hepatocellular nephrology nephrotic thrombolysis arrhythmias erythema pruritus afebrile bacteremia empyema pleural pneumothorax bronchoscopy spirometry bronchodilator corticosteroid corticosteroids dexamethasone ceftriaxone ciprofloxacin rifampicin isoniazid ethambutol statin statins lipoprotein transaminase hematocrit lymphopenia eosinophilia seropositivity viremia leptospirosis helminth helminths filariasis parasitemia epidemiologic nosocomial iatrogenic parous macrosomia undernutrition hemolytic thalassemia hypovolemia hypervolemia hypokalemia hypernatremia hypocalcemia hypercalcemia hypoxemia hypercapnia ketoacidosis alkalosis intrathecal radiograph radiographs echocardiography ultrasonography pharmacokinetics pharmacodynamics bioavailability crystallite tribological pneumatics hydrostatic turbomachinery vorticity advection emissivity isochoric recuperator psychrometric hygrothermal formability nanoindentation toolpath delamination debonding cementitious workability posttensioned shotcrete piezometer inclinometer penetrometer oedometer asphaltic hypereutectoid carburizing weldment optocoupler thyristor undervoltage busbar switchgear islanding pyranometer magnetorheological teleoperation quadcopter hexacopter livelock upsampled downsampled binarization saliency keystream webpages stemmer kernelized medoid medoids ensembling scaffolded unscaffolded connectivism cognitivism multiliteracies oracy graphophonic translingual hyflex summatively formatively dyscalculia distractor distractors polytomous dichotomously unidimensionality ethnomathematics aboveground belowground spectrophotometry litterfall polybags latosol andesite stratigraphy subduction lahar tephra pyroclastic seismicity seismometer hypocenter bathymetry bathymetric thermocline downwelling epiphytic epiphytes anthocyanin anthocyanins stomatal rhizosphere mycorrhizal mycorrhiza rhizobia nodulation germplasm introgression haplotype haplotypes heterozygosity monophyletic paraphyletic polyphyletic holotype sympatric allopatric ectotherms endotherms herbivory frugivores detritivores estuarine lacustrine lentic lotic oligotrophic mesotrophic hypereutrophic coliform coliforms leachate biochar vermicompost ammonification orthophosphate chelate chelating ligand ligands nanocomposite perovskite spinel sintered sintering titrant titrated triterpenoids saponins phenolic larvicidal bandgap photoluminescence diffractogram diffractometer deadweight comparator discretized discretize discretization glucometer ferricyanide irrigators irrigator heteroscedastic homoscedastic heteroskedastic homoskedastic heteroscedasticity heteroskedasticity stationarity winsorized winsorization unbiasedness skewness multinomial studentized exchangeability estimability identifiability probit tobit kriging changepoint supremum infimum nonignorable reparameterization reparametrization misspecification misspecified decile deciles tertile boxplot boxplots loglinear regressor regressors capita pseudonymization underreporting undercoverage deflator deflators deseasonalized externality externalities unbanked underbanked securitization tradable tradables nontradable nontradables collateralized monopsonistic singulate endogamy exogamy infecundity inmigration outmigration multiparous primiparous nulliparous intercensal matrilocal patrilocal virilocal othering racialized racialization decoloniality indigeneity patrimonialism clientelistic interpretivist interpretivism subjectivities lifeworld biopolitics transnationalism memoing vitro dyspnea normotensive hypotension hyperlipidemia hyperkalemia hyponatremia leukocytosis thrombocytopenia neutropenia cytokine cytokines troponin antiretroviral thromboembolism retinopathy neuropathy intubation extubation seropositive seronegative seroconversion preeclampsia eclampsia hemodialysis polypharmacy irradiance anisotropic elastoplastic flexural pozzolan pozzolanic bainite pearlite electrodeposition dynamometer photovoltaics exergy enthalpy isentropic biodiesel gasification finetuned undersampling argmax regularizer minibatch stopword stopwords ontologies syllabi heutagogy translanguaging edtech mentee mentees tutee tutees pesantren mol mmol nmol coli molarity molality sonicated sonication lyophilized pipetted aliquot aliquots homogenate electrophoresis agarose amplicon amplicons eluted eluent elution desorption calcination stoichiometric stoichiometry seagrass peatland peatlands mesocosm throughfall edaphic allelopathic metabolomics proteomics transcriptomic flavonoid flavonoids phytochemical phytochemicals photocatalytic photocatalysis bioremediation lithology petrography speciation phenology endemism conspecific purposive granularity granularities operationalize operationalized operationalization decomposition decompositions compositionality testbed facto priori posteriori tunable likert scikit discriminative linearization typologically vectorial parametrization parametrizations triangulation generalizability replicability reproducibility codebook underexplored understudied subgroup subgroups crosstabulation snowballing thematically theorize theorized problematize'.split(' '));
 
 const INDO = /^(?:yang|dan|untuk|dengan|dari|tidak|bahwa|terhadap|pada|adalah|ini|itu|dalam|oleh|sebagai|akan|saya|kami|atau|juga|karena|telah|sudah|dapat|bisa|ke|di|lebih|penelitian|antara|secara|hasil|ada|kalau|sangat)$/i;
 const isIndonesian = s => { const w = s.match(/[a-z]+/gi) || []; const n = w.filter(x => INDO.test(x)).length; return w.length > 2 && n > 1 && n / w.length >= .14 && !/\b(?:the|is|are|was|were|of|which|with)\b/i.test(s); };
@@ -29,17 +29,27 @@ function longSentences(text, push) {
 export class Engine {
   // linter: a set-up harper.js linter; known(word) -> bool: a second dictionary
   // id: the Indonesian checker (src/id/mesin.js)
-  constructor(linter, known = () => false, id = null) { this.linter = linter; this.known = known; this.id = id; this.words = new Set(); this.cache = new Map(); this.old = new Map(); }
+  constructor(linter, known = () => false, id = null) { this.linter = linter; this.known = known; this.id = id; this.words = new Set(); this.cache = new Map(); this.old = new Map(); this.spell = new Map(); this.more = false; this.left = 200; }
   tools = { mask, paragraphs };
   async init() {
     const c = await this.linter.getLintConfig(); for (const k of OFF) if (k in c) c[k] = false;
-    await this.linter.setLintConfig(c);
+    this.config = { ...c, SpellCheck: false }; this.speller = Object.fromEntries(Object.keys(c).map(k => [k, k === 'SpellCheck'])); this.spell.clear();
+    await this.linter.setLintConfig(this.config);
+  }
+  // Harper needs about 20 ms to look for the correction of one unknown word, so each word is looked up once and at most 200 words in one check (`more` says that some are left).
+  async lookup(words) {
+    const todo = [...new Set(words)].filter(w => !this.spell.has(w)); if (todo.length > this.left) { this.more = true; todo.length = this.left; } if (!todo.length) return; this.left -= todo.length;
+    await this.linter.setLintConfig(this.speller);
+    try { for (let i = 0; i < todo.length; i += 10) { const part = todo.slice(i, i + 10), text = part.join(' .\n\n') + ' .', g = await this.linter.organizedLints(text, { language: 'plaintext' }); for (const w of part) this.spell.set(w, null);
+      for (const l of g.SpellCheck || []) { const sp = l.span(), w = text.slice(sp.start, sp.end); if (this.spell.has(w)) this.spell.set(w, spellFixes(w, l.suggestions().slice(0, 3).map(s => s.get_replacement_text()).filter(x => x !== w))); } } }
+    finally { await this.linter.setLintConfig(this.config); }
+    if (this.spell.size > 20000) this.spell = new Map([...this.spell].slice(-10000));
   }
   setWords(ws) { this.words = new Set([...ws].map(w => w.toLowerCase())); this.id?.setWords(ws); this.clear(); }
   clear() { this.cache.clear(); this.old.clear(); }
 
   async paragraph(src, latex, field = FIELDS.general) {
-    const key = (latex ? 'L' : 'T') + field.en + '|' + src; const hit = this.cache.get(key) || this.old.get(key); if (hit) { this.cache.set(key, hit); return hit; }
+    const key = (latex ? 'L' : 'T') + (this.gb ? 'g' : '') + field.en + '|' + src; const hit = this.cache.get(key) || this.old.get(key); if (hit) { this.cache.set(key, hit); return hit; }
     const { text, map } = mask(src, latex); const out = [];
     const quoted = []; if (((text.match(/"/g) || []).length % 2) === 0) for (const m of text.matchAll(/"[^"]+"/g)) quoted.push([m.index, m.index + m[0].length]); for (const m of text.matchAll(/“[^”]+”/g)) quoted.push([m.index, m.index + m[0].length]);
     const foreign = []; for (const m of text.matchAll(/[^.!?]+[.!?]*/g)) if (isIndonesian(m[0])) foreign.push([m.index, m.index + m[0].length]);
@@ -56,16 +66,22 @@ export class Engine {
     const groups = await this.linter.organizedLints(text, { language: 'plaintext' });
     for (const [rule, ls] of Object.entries(groups)) for (const l of ls) {
       const sp = l.span(); const a = sp.start, b = sp.end; const cur = text.slice(a, b); const kind = l.lint_kind();
-      if (rule === 'SpellCheck' && this.skipSpelling(cur, text, a, field)) continue;
+      if (rule === 'SpellCheck' || (rule === 'OxfordComma' && this.gb) || (kind === 'Repetition' && /^(?:had had|that that)$/i.test(cur))) continue;
+      if (rule === 'AnA' && /^\s+[a-z]?[a-z]*[A-Z\d]/.test(text.slice(b)) && /^\s+(?:[A-Za-z][a-z]*[A-Z\d]|[a-z]\w*[A-Z\d])/.test(text.slice(b))) continue;      // HbA1c, mRNA: read letter by letter or not, only the author knows
+      if (rule === 'AnA' && cur === 'A' && /\S\s+$/.test(text.slice(0, a)) && !/[.!?:]["”’)]*\s+$/.test(text.slice(0, a))) continue;
+      if (rule === 'HowTo' && !/^\s+(?:use|make|do|apply|get|solve|find|build|write|calculate|compute|measure|create|develop|improve|determine|implement)\s+(?:the|a|an|this|these|those|it|them|our|their)\b/i.test(text.slice(b))) continue;
       if (rule === 'AnA' && /[(\[]$/.test(text.slice(0, a))) continue;
       let fix = l.suggestions().slice(0, 3).map(s => s.kind() === 1 ? '' : s.kind() === 2 ? cur + s.get_replacement_text() : s.get_replacement_text()).filter(x => x !== cur);
-      if (rule === 'CompoundNouns' && /^(?:birth|death) rates?$/i.test(cur)) continue; if (rule === 'SpellCheck') fix = spellFixes(cur, fix);
-      push(a, b, { rule, cat: KIND[kind] || 'usage', word: rule === 'SpellCheck', sev: kind === 'Spelling' || kind === 'Agreement' || kind === 'Grammar' ? 3 : 2, fix, en: l.message(), idn: KIND_ID[kind] || 'Periksa bagian ini.', src: 'harper', kind });
+      if (rule === 'CompoundNouns' && /^(?:birth|death) rates?$/i.test(cur)) continue;
+      push(a, b, { rule, cat: KIND[kind] || 'usage', sev: kind === 'Spelling' || kind === 'Agreement' || kind === 'Grammar' ? 3 : 2, fix, en: l.message(), idn: KIND_ID[kind] || 'Periksa bagian ini.', src: 'harper', kind });
     }
+    const odd = []; for (const m of text.matchAll(/(?<![\p{L}\p{N}_@#/\\'’])\p{L}[\p{L}\p{M}'’]*(?![\p{N}_@#/\\])/gu)) { const w = m[0].replace(/['’]+$/, ''); if (!this.skipSpelling(w, text, m.index, field)) odd.push([w, m.index]); }
+    await this.lookup(odd.map(x => x[0])); let sure = true;
+    for (const [w, a] of odd) { const fix = this.spell.get(w); if (fix === null) continue; if (!fix) sure = false; push(a, a + w.length, { rule: 'SpellCheck', cat: 'usage', word: true, sev: 3, fix: fix || [], en: 'This word is not in the dictionary. Check its spelling, or add it to your dictionary if it is a term of your field.', idn: KIND_ID.Spelling, src: 'harper', kind: 'Spelling' }); }
     longSentences(text, push);
     const res = { issues: dedupe(out.filter(i => !i.noop)), clean: text, map };
-    if (foreign.length && !within(quoted, ...foreign[0])) { const [a, b] = foreign[0], lead = text.slice(a, b).length - text.slice(a, b).trimStart().length, w = /^\S+(?: \S+)?/.exec(text.slice(a + lead, b)), s = unmap(map, a + lead, a + lead + w[0].length); if (s) res.issues = dedupe(res.issues.concat({ start: s[0], end: s[1], text: src.slice(...s), rule: 'indonesian', cat: 'usage', sev: 2, fix: [], src: 'runtut', en: 'This part looks Indonesian. Set the manuscript language to Indonesian to check it.', idn: 'Bagian ini tampaknya berbahasa Indonesia. Ubah Bahasa naskah ke Indonesia untuk memeriksanya.' })); }
-    this.cache.set(key, res); return res;
+    if (foreign.length && !within(quoted, ...foreign[0])) { const [a, b] = foreign[0], lead = text.slice(a, b).length - text.slice(a, b).trimStart().length, w = /^\S+(?: \S+)?/.exec(text.slice(a + lead, b)), s = unmap(map, a + lead, a + lead + w[0].length); if (s) res.issues = dedupe(res.issues.concat({ start: s[0], end: s[1], text: src.slice(...s), rule: 'indonesian', cat: 'usage', sev: 2, fix: [], src: 'runtut', en: 'This part looks Indonesian. It is not checked. Translate it first.', idn: 'Bagian ini tampaknya berbahasa Indonesia, jadi tidak diperiksa. Terjemahkan dulu ke bahasa Inggris.' })); }
+    if (sure) this.cache.set(key, res); return res;
   }
   indonesian(src, latex, fieldName, style) {
     const key = 'I' + (latex ? 'L' : 'T') + fieldName + style + '|' + src; const hit = this.cache.get(key) || this.old.get(key); if (hit) { this.cache.set(key, hit); return hit; }
@@ -75,10 +91,13 @@ export class Engine {
     const res = { issues: dedupe(out), clean: text, map }; this.cache.set(key, res); return res;
   }
   skipSpelling(w, text, a, field) {
-    if (field.wordSet.has(w.toLowerCase())) return true;
+    if (TERMS.has(w.toLowerCase()) || VARIANTS.has(w.toLowerCase())) return true;
     if (this.words.has(w.toLowerCase()) || ACADEMIC.has(w.toLowerCase())) return true;
     if (/[\d_@#/\\]|[a-z][A-Z]|^[A-Z]{2,}s?$|[^\u0000-\u024f’]/.test(w)) return true;          // codes, camelCase, acronyms, other scripts
     if (w.length < 3) return true;
+    const LAT = /^[a-z]{3,}(?:a|ae|i|us|um|is|as|os|es|ys|ens|ans|or|ix|ax)$/, before = /([A-Z][a-z]{2,}) $/.exec(text.slice(0, a)), after = /^ ([a-z]{3,})/.exec(text.slice(a + w.length));
+    if (LAT.test(w) && before && !this.known(before[1].toLowerCase())) return true;
+    if (/^[A-Z][a-z]{2,}$/.test(w) && after && LAT.test(after[1]) && !this.known(after[1])) return true;
     const start = /(?:^|[.!?:] ["“(]?)$/.test(text.slice(0, a));
     if (/^[A-Z]/.test(w) && !start) return true;                                              // names
     if (/^[A-Z]/.test(w) && /^\s+(?:et al|and [A-Z]|\()/.test(text.slice(a + w.length))) return true;
@@ -89,7 +108,7 @@ export class Engine {
   }
   async check(text, opts = {}, alive = () => true) {
     const field = (Object.hasOwn(FIELDS, opts.field) ? FIELDS[opts.field] : FIELDS.general); const latex = opts.latex ?? isLatex(text); const [refAt, refEnd] = findReferences(text); let t0 = Date.now(), told = false;
-    const paras = paragraphs(text, latex); const all = []; const cleaned = []; const indo = opts.dialect === 'id' && this.id, langs = { id: 0, en: 0 };
+    this.gb = opts.dialect === 'gb'; this.more = false; this.left = 200; const paras = paragraphs(text, latex); const all = []; const cleaned = []; const indo = opts.dialect === 'id' && this.id, langs = { id: 0, en: 0 };
     for (const p of paras) {
       if (refAt >= 0 && p.start >= refAt && p.start < refEnd) continue;
       if (Date.now() - t0 > 50) { await new Promise(r => setTimeout(r)); if (!alive(p.start / text.length)) return null; t0 = Date.now(); }      // let a newer text take over
@@ -98,16 +117,19 @@ export class Engine {
       for (const i of r.issues) { if (i.rule === 'indonesian') { if (told || indo) continue; told = true; } all.push({ ...i, start: i.start + p.start, end: i.end + p.start }); }
     }
     this.old = this.cache; this.cache = new Map();
-    // An unknown word used again and again is a term, not a typo.
-    const freq = {}; for (const i of all) if (TYPO.has(i.rule)) freq[i.text.toLowerCase()] = (freq[i.text.toLowerCase()] || 0) + 1;
-    let issues = all.filter(i => !TYPO.has(i.rule) || freq[i.text.toLowerCase()] < 3);
+    const terms = repeated(all); let issues = all.filter(i => !TYPO.has(i.rule) || !terms.has(i.text.toLowerCase()));
     const doc = documentChecks(text, cleaned, { refAt, refEnd, dialect: opts.dialect || 'us', latex, field, words: this.id?.rules });
     issues = dedupe(issues.concat(doc.issues.map(i => ({ ...i, doc: true }))));
     issues.forEach(i => i.key = i.rule + '|' + i.text + '|' + text.slice(Math.max(0, i.start - 12), i.end + 12));
-    return { issues, stats: doc.stats, latex, refAt, refEnd, lang: langs.id > langs.en ? 'id' : langs.en ? 'en' : null };
+    return { issues, stats: doc.stats, latex, refAt, refEnd, lang: langs.id > langs.en ? 'id' : langs.en ? 'en' : null, terms: [...terms], more: this.more };
   }
 }
 const TYPO = new Set(['SpellCheck', 'ejaan']);
+// An unknown word used three times or more is a term, unless a known word is only one slip away ("seperate").
+export function repeated(issues) {
+  const n = new Map(); for (const i of issues) if (TYPO.has(i.rule)) { const w = i.text.toLowerCase(), o = n.get(w) || { n: 0, near: false }; o.n++; o.near ||= i.rule === 'SpellCheck' && w.length > 4 && i.text === w && i.fix.length > 0 && dist(w, i.fix[0]) < 2; n.set(w, o); }
+  return new Set([...n].filter(([, o]) => o.n > 2 && !o.near).map(x => x[0]));
+}
 export function findReferences(t) {                       // [start, end) of the reference list, or [-1, end]
   const m = [...t.matchAll(/^(?:#+\s*)?(?:\d+\.?\s+)?(?:references|bibliography|daftar pustaka|daftar referensi|daftar rujukan|referensi|works cited)\s*:?\s*$/gim)].pop(); if (!m) return [-1, t.length];
   const from = m.index + m[0].length, e = /^(?:#+\s*)?(?:(?:appendix|appendices|lampiran|supplementary|acknowledge?ments?|funding|author contributions?|conflicts? of interest|data availability|declarations?|footnotes|catatan kaki|ucapan terima kasih)\b.{0,80}|(?:tables?|figures?)(?: \d+.{0,120})?)$/im.exec(t.slice(from)); return [m.index, e ? from + e.index : t.length]; }
