@@ -36,6 +36,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" id="t-sug" aria-controls="p-sug" aria-selected="true"><span data-t="suggestions"></span> <b id="n-all">–</b></button>
       <button role="tab" id="t-phr" aria-controls="p-phr" aria-selected="false" data-t="phrases"></button>
+      <button role="tab" id="t-re" aria-controls="p-re" aria-selected="false" data-r="rework"></button>
       <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-t="rewrite"></button>
       <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-t="summary"></button>
       <button role="tab" id="t-set" aria-controls="p-set" aria-selected="false" data-t="settings"></button>
@@ -51,6 +52,7 @@
       <p id="phnote" class="note"></p>
       <div id="phr"></div>
     </div>
+    <div id="p-re" role="tabpanel" aria-labelledby="t-re" hidden><div id="re"></div></div>
     <div id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden>
       <p data-t="aiWhat"></p>
       <h3 data-t="aiPreview"></h3><blockquote id="aiprev"></blockquote>

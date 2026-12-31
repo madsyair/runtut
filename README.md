@@ -33,6 +33,12 @@ npm run build
 - `dist/online/` is the same app for a web server.
 - Check a file from the command line: `node check.mjs --field statistics < manuscript.txt`
 
+## Rework, by copy and paste (trial)
+
+One paragraph of your own text can be reworked with an AI service of your choice (ChatGPT, Gemini, Claude, DeepSeek, Copilot). Runtut has no connection to any of them. It replaces numbers, citations, formulas and quotations by codes, you copy the request, paste the answer back, and Runtut puts the values back and compares the claims. Text that was published before, or that comes from another author, gets no request. The design is in [docs/rancangan-susun-ulang.md](docs/rancangan-susun-ulang.md).
+
+Measured with `node eval/lock.mjs test` on papers that were not used to write the rules (TETRA): of 1,510 planned changes, such as a dropped "not", "may" left out, or two values exchanged, none passed without a mark. These are changes of the kinds the program has lists for, so this does not show that it finds every change of meaning. Of 47 paragraphs corrected by professional editors, 8 were refused although most of those edits were sound.
+
 ## LibreOffice
 
 `libreoffice/` holds an extension for Writer that underlines the same suggestions while you type, without internet. It brings its own copy of Node.js, so there is one package per system:
@@ -78,6 +84,13 @@ Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, kes
 4. Klik kanan kata yang bergaris bawah untuk melihat saran. **Runtut > Periksa seluruh dokumen** memeriksa singkatan, keseragaman ejaan, dan sitasi terhadap daftar pustaka.
 
 Baru paket Linux x64 yang sudah diuji (LibreOffice 24.2). Paket Windows dan Mac belum pernah dijalankan. Add-in Word baru berupa [rancangan](docs/rancangan-addin.md).
+
+**Susun ulang (percobaan).** Di tab **Susun ulang**, satu paragraf tulisan Anda dapat disusun ulang dengan bantuan ChatGPT, Gemini, Claude, DeepSeek, atau Copilot lewat salin-tempel. Runtut tidak tersambung ke layanan itu.
+
+1. Letakkan kursor di paragraf, tekan **Susun ulang bagian ini**, dan pilih asal teksnya.
+2. Tekan **Salin permintaan**, lalu tempelkan di layanan AI. Angka, sitasi, dan kutipan sudah diganti kode.
+3. Salin jawabannya, tempelkan di Runtut, dan tekan **Periksa jawaban**. Runtut menolak jawaban yang mengubah angka, sitasi, atau kekuatan klaim yang dikenalinya.
+4. Baca hasilnya, lalu tekan **Pakai di naskah**. Tab **Ringkasan** menyiapkan pernyataan pemakaian AI untuk jurnal.
 
 **Membuat sendiri dari kode sumber:** pasang [Node.js](https://nodejs.org) 20 atau yang lebih baru, lalu jalankan perintah pada bagian *Run it*.
 

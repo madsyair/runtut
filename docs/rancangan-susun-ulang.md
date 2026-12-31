@@ -1,4 +1,4 @@
-# Rancangan "Susun ulang" di Runtut (draf 3, 31 Desember 2026, sesudah putaran 4 agen pemeriksa: tidak ada temuan berat pada rancangan ini)
+# Rancangan "Susun ulang" di Runtut (draf 4, sudah dibuat di versi 0.5.0; draf 3, 31 Desember 2026, sesudah putaran 4 agen pemeriksa: tidak ada temuan berat pada rancangan ini)
 
 Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring.
 
@@ -30,7 +30,7 @@ Kotak instruksi dapat disunting; paragraf berkode di bawahnya hanya dapat dibaca
 
 **Langkah 4, tempel jawaban**, lalu "Periksa". Kotaknya tetap dapat disunting dan diperiksa lagi.
 
-**Langkah 5, hasil.** Beda kata ditampilkan dengan tandanya. "Pakai di naskah" mengganti bagian itu sebagai satu langkah Urungkan. Letak bagian itu ikut digeser pada setiap suntingan dan Urungkan. Bila teks di sana tidak sama lagi, bagian aslinya dicari di seluruh naskah: tepat satu tempat = dipakai; tidak ada atau lebih dari satu =  tombol mati dan tertulis "Bagian ini sudah berubah di naskah. Salin hasilnya sendiri atau mulai lagi."
+**Langkah 5, hasil.** Beda kata ditampilkan dengan tandanya. "Pakai di naskah" mengganti bagian itu sebagai satu langkah Urungkan. Letak bagian itu ikut digeser pada setiap suntingan dan Urungkan. Bila teks di sana tidak sama lagi, bagian aslinya dicari di seluruh naskah: tepat satu tempat = dipakai; tidak ada atau lebih dari satu = tombol mati dan tertulis "Bagian ini sudah berubah di naskah. Salin hasilnya sendiri atau mulai lagi."
 
 Keadaan: belum memilih; memilih asal; menyusun; menunggu jawaban; ditolak; perlu dibaca; siap; sudah dipakai; bagian berubah. Permintaan yang menunggu ikut ditanyakan ketika halaman akan ditutup. Paling banyak satu permintaan terbuka; memulai yang baru menawarkan "Batalkan yang lama".
 
@@ -64,7 +64,7 @@ Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf k
 ## 4. Menerima tempelan dari AI
 
 1. Bila seluruh tempelan sama dengan permintaan: "Ini permintaannya, bukan jawabannya." Selain itu, teks permintaan yang ikut tertempel dibuang. Lalu diambil pasangan lengkap `BEGIN K7QX` … `END K7QX` **terakhir**. Hanya ada `BEGIN`: ambil semua sesudahnya, buang penutupnya, dan selalu sorot "Jawaban ini mungkin terpotong. Bandingkan kalimat terakhirnya." Tidak ada keduanya: seluruh tempelan, dikurangi pagar kode, tanda tebal `**`, baris pembuka yang berakhir ":", dan penutup seperti "Let me know …". Yang dibuang ditampilkan ("Tidak dipakai: …"). Dua pasangan yang isinya berbeda, setelah permintaan dibuang: pakai yang terakhir dan katakan.
-2. Keadaan lain: tempelan kosong = tombol Periksa mati; lebih dari 20.000 karakter = "Terlalu panjang. Tempel jawabannya saja."; batas waktu tercapai = "Runtut tidak selesai membandingkan. Coba bagian yang lebih pendek." dan "Pakai" tetap mati.
+2. Keadaan lain: tempelan kosong = tombol Periksa mati; lebih dari 20.000 karakter = "Terlalu panjang. Tempel jawabannya saja."; jawaban yang jauh lebih panjang daripada bagian asli ditolak.
 3. Kurung penanda dicocokkan longgar (⟦K7QX-N1⟧, [[K7QX-N1]], [K7QX-N1], 【K7QX-N1】, K7QX-N1); kode, huruf, dan nomornya harus tepat. Kode permintaan lain yang masih diingat: "Ini jawaban untuk bagian lain, yang diawali '…'."; yang tidak diingat: "Ini jawaban untuk permintaan sebelumnya."
 4. Penanda hilang tetapi **semua** nilai yang hilang ada di teks tepat satu kali sebagai satuan utuh dan urutannya sama: dipasang kembali.
 5. **Ditolak:** penanda hilang, berganda, atau tidak dikenal; angka atau sitasi baru; kutipan berubah; istilah tetap hilang; negasi bertambah, berkurang, atau pindah ke klausa lain; kepastian naik; pengecualian tanpa padanan; kata jumlah berubah (all/every, most, many, some, few, only, at least, at most, bilangan dengan huruf); kata di samping angka berubah kelasnya ({by} / {to} / {from} / {at least} / {more than, over} / {at most, up to} / {less than, below} / {about, approximately}); tambahan "significant(ly)", "strongly", "clearly", "always"; penanda C yang di jawaban menjadi subjek atau mengikuti "as/by/from/in/to", padahal di naskah asal tidak; lebih dari satu paragraf.
@@ -118,7 +118,7 @@ Berkas berisi permintaan, jawaban, dan hasil akhir hanya dibuat bila penulis men
 
 ## 6. Keamanan
 
-Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 karakter; karakter tersembunyi dan arah tulisan dibuang dan disebutkan. Pembandingan berjalan di web worker dengan batas 5 detik. Semua pola dibatasi panjangnya (pola alamat surel dan nama di `web/guard.js` sudah dibatasi di 0.4.1) dan diuji pada masukan 20.000 karakter yang berulang. CSP tetap melarang semua sambungan. Tidak ada tautan ke layanan AI.
+Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 karakter; karakter tersembunyi dan arah tulisan dibuang dan disebutkan. Pembandingan berjalan langsung di halaman karena waktunya terbatas: jawaban paling banyak empat kali panjang bagian asli ditambah 2.000 karakter, dan masukan ganjil terburuk yang diuji selesai di bawah 1,5 detik (`test/lock.mjs`). Semua pola dibatasi panjangnya (pola alamat surel dan nama di `web/guard.js` sudah dibatasi di 0.4.1) dan diuji pada masukan 20.000 karakter yang berulang. CSP tetap melarang semua sambungan. Tidak ada tautan ke layanan AI.
 
 ## 7. Syarat lulus tahap ini
 
@@ -128,3 +128,7 @@ Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 kara
 - Tiap kelas tertutup di bagian 4.5: sedikitnya 300 perubahan buatan dari kalimat yang tidak dipakai menyusun aturan. Angka yang tidak tertangkap dan penulisan ulang setia yang ikut ditolak diukur dan **ditulis apa adanya** di dokumentasi; sasaran 0 dari 300 dan paling banyak 8 dari 300. Bila tidak tercapai, kelas itu tidak disebut dalam pesan 4.9.
 - Uji peramban: tidak ada permintaan jaringan; satu Urungkan mengembalikan teks; pilihan ketiga dan keempat di langkah 2 tidak pernah menghasilkan permintaan; mengubah paragraf lain saat menunggu; memuat ulang halaman saat menunggu.
 - Label "percobaan" tetap terpasang sampai ada penilaian dua orang penilai dan satu pemutus.
+
+## 8. Hasil ukur (versi 0.5.0, `node eval/lock.mjs test`)
+
+Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.510 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 12 disorot, dan 27 bersih; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.
