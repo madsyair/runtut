@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 3, 31 Desember 2026, sesudah putaran 2 agen pemeriksa)
+# Rancangan add-in LibreOffice dan Word (draf 4, 31 Desember 2026, sesudah putaran 3 agen pemeriksa)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -35,34 +35,46 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 
    | Arah | Pesan | Isi |
    |---|---|---|
-   | C# → panel | `mulai` | run, ragam (us/gb), jumlah paragraf, yang dilewati per alasan |
-   | C# → panel | `paragraf` | run, id, hash, teks bersih, jenis (isi, tabel, catatan) |
-   | C# → panel | `selesai` | run |
-   | C# → panel | `berubah` | id, hash baru, teks baru (sesudah penggantian atau pemeriksaan ulang), atau hilang |
-   | C# → panel | `setelan` | isi `setelan.json` |
-   | C# → panel | `jawab` | nomor permintaan, berhasil atau alasan gagal |
+   | panel → C# | `siap` | panel sudah mendengarkan; sebelum ini C# tidak mengirim apa pun |
+   | C# → panel | `setelan` | isi `setelan.json`; juga sesudah setiap perubahan, ke semua panel |
+   | C# → panel | `keadaan` | keadaan dokumen (tabel di bawah), jumlah paragraf yang berubah sejak pemeriksaan |
    | panel → C# | `periksa`, `batal` | run |
-   | panel → C# | `pilih` | id, hash, awal, akhir |
-   | panel → C# | `ganti` | id, hash, awal, akhir, teks lama, teks baru |
-   | panel → C# | `simpanSetelan` | bidang, bahasa penjelasan, gaya, kata, aturan yang diabaikan |
-   | panel → C# | `tandaiInggris` | ragam |
+   | C# → panel | `mulai` | run, jumlah paragraf |
+   | C# → panel | `paragraf` | run, id, id sebelumnya, hash, teks bersih, jenis (isi, tabel, catatan), ragam |
+   | C# → panel | `selesai` | run, ragam terbanyak, jumlah yang dilewati per alasan |
+   | C# → panel | `berubah` | run, id, hash baru, teks baru, atau hilang; `baru` untuk paragraf tambahan dengan id sebelumnya |
+   | panel → C# | `pilih` | permintaan, run, id, hash, awal, akhir |
+   | panel → C# | `ganti` | permintaan, run, id, hash, awal, akhir, teks lama, teks baru |
+   | panel → C# | `tandaiInggris` | permintaan, ragam, lingkup (pilihan atau seluruh dokumen) |
+   | panel → C# | `tambahKata`, `hapusKata`, `abaikanAturan`, `pulihkanAturan`, `ubahSetelan` | permintaan, satu perubahan |
+   | C# → panel | `jawab` | permintaan, berhasil, atau kode alasan |
+
+   Pesan dengan run lama dibuang di kedua sisi. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
+
+   | Keadaan | Teks di panel | Tombol |
+   |---|---|---|
+   | tidak ada dokumen | Buka dokumen dahulu. | |
+   | Protected View | Word membuka berkas ini dalam Tampilan Terproteksi. Klik "Enable Editing" di Word, lalu periksa lagi. | Periksa lagi |
+   | hanya baca, terkunci, atau ditandai final | Naskah bisa diperiksa, tetapi tidak bisa diubah dari sini. | Pilih tetap ada, Ganti mati |
+   | Word sedang menampilkan dialog | Tutup dialog yang terbuka di Word. (setelah dicoba ulang selama 2 detik) | Coba lagi |
+   | kontrol isi terkunci | Bagian ini dikunci di Word. Ubah sendiri di naskah. | |
 
    C# menolak `ganti` bila hash tidak cocok, posisi di luar paragraf, teks lama tidak sama dengan isi dokumen, teks baru lebih dari 300 karakter atau memuat karakter kendali. Jadi panel yang keliru tidak dapat merusak dokumen.
 5. **Bahasa.** Ragam diambil dari bahasa pemeriksaan paragraf terbanyak (`LanguageID`), dan dapat diganti di panel. Paragraf yang tidak bertanda bahasa Inggris **tetap diperiksa** bila mesin mengenali isinya sebagai bahasa Inggris; yang dikenali sebagai bahasa lain dilewati dan dihitung. Tombol "Tandai sebagai bahasa Inggris" mengubah tanda bahasa pilihan atau seluruh dokumen dalam satu langkah Urungkan, setelah bertanya.
-6. **Peta posisi.** Untuk tiap paragraf, C# membangun potongan teks beserta `Range.Start` dan panjangnya. Persamaan, gambar, field, kontrol isi, dan tanda catatan menjadi satu tanda pengganti dengan posisinya sendiri: field yang tampak sebagai angka dibaca "1", sitasi (Zotero, Mendeley, EndNote) dibaca hasil teksnya, sisanya U+FFFC. Yang diperiksa: isi utama, tabel, catatan kaki, catatan akhir. Kotak teks, kepala halaman, dan teks terhapus dilewati dan disebutkan.
+6. **Peta posisi.** Untuk tiap paragraf, C# membangun potongan teks beserta letaknya **relatif terhadap awal paragraf**. Untuk tiap paragraf C# memegang satu objek `Range`, yang ikut bergeser ketika dokumen disunting; letak mutlak dihitung saat dipakai. Bila `Range` kosong, terbelah, atau hash-nya berbeda, paragraf dicari lewat hash di sekitarnya; bila tidak ditemukan, statusnya "berubah, belum diperiksa". Beban memegang ribuan `Range` diukur pada langkah (b); bila lebih dari 1 detik untuk 2.000 paragraf, dipakai penanda per bagian. Persamaan, gambar, field, kontrol isi, dan tanda catatan menjadi satu tanda pengganti dengan posisinya sendiri: field yang tampak sebagai angka dibaca "1", sitasi (Zotero, Mendeley, EndNote) dibaca hasil teksnya, sisanya U+FFFC. Yang diperiksa: isi utama, tabel, catatan kaki, catatan akhir. Kotak teks, kepala halaman, dan teks terhapus dilewati dan disebutkan.
 7. **Track Changes.** Teks terhapus dibaca dari `Range.Revisions` dan dikeluarkan dari peta. Bila paragraf memuat lebih dari 200 revisi, paragraf dilewati dan dihitung.
 8. **Membaca tanpa membekukan.** Paragraf dibaca bertahap dari penghitung waktu di utas antarmuka: paling lama 40 milidetik tiap putaran, lalu Word diberi giliran. Bila dokumen berubah di tengah pembacaan (jumlah paragraf atau `Range.End` berbeda), paragraf yang tersisa dicocokkan ulang lewat hash. "Memeriksa 120 dari 640 paragraf", dengan Batal.
 9. **Mengganti.** Sebelum mengganti, paragraf dibaca ulang; hash harus sama. Hanya huruf yang berbeda yang diganti, dalam satu `UndoRecord`, jadi miring dan tebal tetap dan Track Changes dihormati. **Sesudahnya** C# membaca ulang paragraf itu, menghitung hash baru, dan mengirim `berubah`; panel menggeser posisi saran lain dan memeriksa ulang paragraf itu, sehingga saran kedua di paragraf yang sama tetap dapat dipakai. Bila menyentuh field, persamaan, atau revisi: "Bagian ini memuat sitasi atau rumus. Ubah sendiri di naskah."
 10. **Pemeriksaan tingkat dokumen** (singkatan, keseragaman ejaan, sitasi terhadap daftar pustaka, melewati daftar pustaka) sama dengan LibreOffice. Fungsi `tidy`, `reference`, `back`, dan `DO.doc` dipindahkan dari `libreoffice/mesin.mjs` ke `src/dokumen.js` dan dipakai keduanya. Berjalan otomatis sesudah semua paragraf selesai dan diulang 2 detik sesudah penggantian terakhir. Pemeriksaan mendalam tidak termasuk.
-11. **Setelan dan kamus** disimpan C# di `%LOCALAPPDATA%\Runtut\setelan.json` (ditulis ke berkas sementara lalu diganti; isi rusak kembali ke bawaan). Naskah tidak pernah ditulis. Pilihan "Abaikan" untuk satu tempat berlaku sampai Word ditutup; "Abaikan aturan ini" disimpan.
-12. **Keadaan selalu terlihat.** "Belum diperiksa"; "Diperiksa 14.32, 212 paragraf"; "3 paragraf berubah, belum diperiksa". Pemicunya hanya tombol. Jumlah perubahan dihitung saat panel mendapat fokus, bukan pada tiap ketikan.
+11. **Setelan dan kamus** disimpan C# di `%LOCALAPPDATA%\Runtut\setelan.json` (ditulis ke berkas sementara lalu diganti; isi rusak kembali ke bawaan). Naskah tidak pernah ditulis. Pilihan "Abaikan" untuk satu tempat berlaku sampai panel ditutup; "Abaikan aturan ini" disimpan.
+12. **Keadaan selalu terlihat.** "Belum diperiksa"; "Diperiksa 14.32, 212 paragraf"; "3 paragraf berubah, belum diperiksa". Pemicunya hanya tombol. Jumlah perubahan dihitung saat panel mendapat fokus: mula-mula jumlah paragraf dan akhir dokumen, lalu hash dalam putaran 40 milidetik.
 13. Ejaan biasa dilipat menjadi "Ejaan (n), sudah ditandai Word". Pemeriksa bawaan Word tidak dimatikan.
 14. Worker yang diam lebih dari 25 detik dijalankan ulang, dan paragraf penyebabnya dilewati. Paragraf di atas 10.000 karakter dilewati.
 15. **Urutan kerja:** (a) `src/dokumen.js`; (b) peta posisi dan penggantian di C# dengan pengganti Word, diuji pada field, tabel, catatan kaki, dan Track Changes; (c) panel dengan jembatan tiruan, diuji di peramban; (d) penggabungan dan pemasang di GitHub Actions Windows; (e) uji akhir di Word asli milik Syahrul, termasuk sitasi Zotero.
 
 ## Batas keamanan yang tidak bisa dijanjikan
 
-Program lain yang berjalan sebagai pengguna yang sama dapat mengganti berkas ekstensi. Laporan galat Windows atau WebView2 dapat memuat potongan teks. SHA-256 tiap paket diterbitkan; pemasang belum bertanda tangan digital.
+Program lain yang berjalan sebagai pengguna yang sama dapat mengganti berkas ekstensi. Laporan galat Windows atau WebView2 dapat memuat potongan teks. Pelaporan galat WebView2 ke Microsoft, pemeriksaan reputasi, dan isi otomatis dimatikan sejauh ada pilihannya (nama pilihannya dipastikan di dokumentasi Microsoft saat membangun), dan berkas galat di folder data dihapus saat mulai dan selesai. SHA-256 tiap paket diterbitkan; pemasang belum bertanda tangan digital.
 
 ## Yang tidak bisa luring
 

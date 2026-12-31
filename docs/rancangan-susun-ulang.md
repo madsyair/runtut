@@ -1,67 +1,89 @@
-# Rancangan "Susun ulang" di Runtut (draf 1, 31 Desember 2026, belum dibuat)
+# Rancangan "Susun ulang" di Runtut (draf 2, 31 Desember 2026, sesudah putaran 3 agen pemeriksa, belum dibuat)
 
-Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring; Word dan LibreOffice menyusul.
+Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring.
 
 Tujuan: penulis menyusun ulang tulisannya sendiri tanpa mengubah klaim. Runtut tidak pernah menyebut hasilnya "aman", "lolos", "sama maknanya", atau "bebas plagiat". Ia menandai perubahan yang dikenalinya dan mengatakan apa yang tidak dapat dikenalinya.
 
 ## 1. Alur di layar (tab "Susun ulang")
 
-1. Penulis memilih bagian atau menaruh kursor di satu paragraf (15 sampai 3.000 karakter, satu paragraf, bukan daftar pustaka). Bagian itu ditampilkan.
-2. **Asal teks** ditanyakan, tanpa pilihan bawaan, untuk tiap bagian baru: "Tulisan saya sendiri" atau "Dari sumber lain". Untuk "Dari sumber lain" tidak ada permintaan untuk AI. Yang tersedia hanya pembandingan fakta dan apakah sitasinya ada, dengan saran: kutip dengan tanda petik, atau tulis dengan kata sendiri dari pemahaman dan tetap beri sitasi.
-3. Dua jalan:
-   - **"Saya tulis ulang sendiri"**: kotak teks berisi salinan bagian itu. Hasilnya dibandingkan (bagian 4).
-   - **"Minta bantuan AI pilihan saya"**: tujuan "Lebih jelas" (bawaan) atau "Lebih ringkas", lalu Runtut menyusun permintaan. Kotak menampilkan **persis seluruh teks yang akan disalin**. Di atas tombol Salin: "Teks ini akan keluar dari komputer Anda ketika Anda menempelkannya di layanan AI. Angka dan sitasi sudah diganti penanda; kalimat lainnya terbaca oleh layanan itu. Jangan lakukan untuk naskah rahasia atau naskah orang lain yang sedang Anda telaah."
-4. Penulis menempelkan jawaban AI di kotak kedua. Runtut memulihkan nilai, memeriksa, lalu menampilkan beda kata dan tandanya.
-5. "Pakai di naskah" mengganti bagian itu sebagai satu langkah Urungkan. Bila teks asal di naskah sudah berubah, tombol ini mati dan Runtut memintanya diulang.
+**Langkah 1, pilih bagian.** Penulis menyorot bagian atau menaruh kursor di satu paragraf, lalu menekan "Susun ulang bagian ini". Bagian itu dibekukan: teks, letak, dan kuncinya disimpan sebagai satu *permintaan*. Batas: 15 sampai 3.000 karakter, satu paragraf, bukan daftar pustaka. Bila di luar batas, alasannya ditulis.
+
+**Langkah 2, asal teks**, tanpa pilihan bawaan, ditanyakan untuk tiap permintaan:
+
+| Pilihan | Keterangan di layar | Yang tersedia |
+|---|---|---|
+| Draf saya untuk naskah ini | Kalimatnya saya (atau rekan penulis) susun sendiri dan belum terbit, termasuk ringkasan sumber yang diberi sitasi | tulis ulang sendiri; bantuan AI |
+| Tulisan saya yang sudah terbit atau sedang ditelaah di tempat lain | Termasuk skripsi, prosiding, dan laporan | tidak ada bantuan AI; saran: sitasi karya itu, beri tahu editor, periksa perjanjian hak cipta |
+| Dari sumber lain | Kalimatnya disalin, diterjemahkan, atau hanya diubah sedikit dari tulisan orang lain, atau dibuat AI | tidak ada bantuan AI; saran: kutip dengan tanda petik, atau pahami lalu tulis dengan kata sendiri, dan tetap beri sitasi |
+
+**Langkah 3a, "Saya tulis ulang sendiri"** (hanya pilihan pertama): kotak berisi salinan bagian itu. Perbandingan hanya **menyoroti**, tidak menolak, karena penulis berhak memperbaiki angka atau klaimnya sendiri.
+
+**Langkah 3b, "Minta bantuan AI pilihan saya"** (hanya pilihan pertama): tujuan "Lebih jelas" (bawaan) atau "Lebih ringkas". Sebelum tombol Salin:
+
+> Periksa dulu apakah jurnal dan rekan penulis Anda mengizinkan bantuan AI.
+> Teks ini keluar dari komputer Anda ketika Anda menempelkannya di layanan AI. Angka, sitasi, dan kutipan sudah diganti kode seperti ⟦K7-N2⟧; Runtut mengembalikannya nanti. Nama orang, tempat, lembaga, dan temuan Anda tetap terbaca. Layanan itu dapat menyimpan teks ini atau memakainya untuk melatih model. Jangan pakai untuk naskah rahasia, naskah orang lain yang Anda telaah, atau data partisipan.
+
+Kotak instruksi dapat disunting; paragraf berkode di bawahnya hanya dapat dibaca. Yang disalin persis sama dengan yang tampak. Setelah "Salin", bagian aslinya tetap terlihat di atas kotak tempel dan tertulis: "Jangan tutup halaman ini sebelum jawabannya ditempel. Kodenya hanya bisa dipulihkan di sini." Bila "Simpan naskah di peramban ini" aktif, permintaan yang terbuka ikut disimpan dan dihapus setelah dipakai atau dibatalkan.
+
+**Langkah 4, tempel jawaban**, lalu "Periksa". Kotaknya tetap dapat disunting dan diperiksa lagi.
+
+**Langkah 5, hasil.** Beda kata ditampilkan dengan tandanya. "Pakai di naskah" mengganti bagian itu sebagai satu langkah Urungkan. Runtut mencari bagian asli di tempat semula; bila tidak persis sama lagi, tombol mati dan tertulis "Bagian ini sudah berubah di naskah. Salin hasilnya sendiri atau mulai lagi."
+
+Keadaan: belum memilih; memilih asal; menyusun; menunggu jawaban; ditolak; perlu dibaca; siap; sudah dipakai; bagian berubah. Permintaan yang menunggu ikut ditanyakan ketika halaman akan ditutup. Paling banyak satu permintaan terbuka; memulai yang baru menawarkan "Batalkan yang lama".
 
 Tidak ada pemrosesan massal, "terima semua", skor kemiripan, skor AI, atau tujuan "lebih berbeda"/"humanize".
 
-## 2. Kunci (`src/lock.js`, dipakai juga oleh add-in nanti)
+## 2. Kunci (`src/lock.js`)
 
-`lock(teks, istilah) → { teks, nilai: [{ tanda, jenis, nilai }] }` dan `unlock`. Sifat wajib: `unlock(lock(t)) === t` untuk semua t, termasuk naskah yang sudah memuat ⟦ atau ⟧ (diloloskan lebih dahulu).
+`lock(teks, kode) → { teks, nilai }` dan `unlock`. **Kode permintaan** (satu huruf dan satu angka, berbeda untuk setiap permintaan dalam satu sesi, tidak pernah dipakai ulang) ada di setiap penanda: ⟦K7-N2⟧. Jawaban untuk bagian lain karena itu selalu dikenali dan ditolak.
 
-| Jenis | Penanda | Isi |
+| Jenis | Huruf | Isi |
 |---|---|---|
-| sitasi | ⟦C1⟧ | (Smith, 2020; Lee et al., 2021), "Smith (2020)" sebagai satu kesatuan, [3–5], \cite{…}, [@kunci] |
-| angka | ⟦N2⟧ | angka beserta satuan, tanda dan pembanding: "p < 0.05", "12.5%", "−0.42", "5 mg", "n = 40", rentang, bilangan dengan huruf dari dua ke atas |
-| rumus | ⟦F3⟧ | $…$, \[…\], perintah LaTeX, [MATH] |
-| kutipan | ⟦Q4⟧ | teks di dalam tanda petik ganda |
-| lain | ⟦L5⟧ | URL, DOI, rujukan "Table 2", "Figure 1a", "Equation (3)" |
+| sitasi dalam kurung | C | (Smith, 2020; Lee et al., 2021), [3–5], \cite{…}, [@kunci] |
+| sitasi naratif | A | "Smith (2020)", "Lee et al. (2021)"; di permintaan disebut tunggal atau jamak, karena menjadi subjek kalimat |
+| angka | N | angka beserta satuan, tanda, dan pembanding: "p < 0.05", "12.5%", "−0.42", "5 mg", "n = 40", rentang. Bilangan dengan huruf ("two", "twelve") tidak dikunci, tetapi dibandingkan |
+| rumus | F | $…$, \[…\], perintah LaTeX, [MATH] |
+| kutipan | Q | teks di dalam "…", “…”, ‘…’, '…', «…» yang lebih dari dua kata |
+| lain | L | URL, DOI, "Table 2", "Figure 1a", "Equation (3)" |
 
-Satu deret nomor untuk semua jenis. Istilah dan singkatan **tidak** diganti penanda, karena AI memerlukannya untuk memahami kalimat; istilah itu dicantumkan di permintaan sebagai "keep exactly" dan diperiksa sesudahnya. Istilah diambil dari definisi singkatan di naskah, kamus pengguna, dan daftar bidang, yang memang ada di bagian itu.
+- Teks penulis yang bentuknya mirip penanda, dalam bentuk apa pun yang diterima bagian 4 ([[N2]], 【C1】, ⟦ N2 ⟧), dikunci lebih dahulu sebagai L.
+- Sifat wajib: `unlock(baca(lock(t).teks)) === t`, dengan `baca` = pencocokan longgar bagian 4.
+- Istilah dan singkatan tidak diganti; dicantumkan di permintaan sebagai "keep exactly" dan diperiksa sesudahnya.
 
 ## 3. Permintaan yang disalin
 
-Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf karya ilmiah, bidang, ragam ejaan, tujuan), larangan (jangan menambah fakta, sumber, atau klaim; jangan mengubah tingkat kepastian; tiap penanda ⟦…⟧ harus ada tepat sekali dengan urutan yang sama; istilah tetap), arti huruf penanda, bentuk jawaban (hanya paragraf hasil, di antara baris `<<<` dan `>>>`), lalu paragrafnya. Teks naskah disebut sebagai data. Judul naskah, nama berkas, dan paragraf tetangga tidak ikut. Penulis boleh menyunting permintaan itu sebelum menyalin.
+Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf karya ilmiah, bidang, ragam ejaan, tujuan); larangan (jangan menambah fakta, sumber, atau klaim; jangan mengubah tingkat kepastian; setiap kode harus ada tepat sekali dan tetap di samping kata yang diterangkannya); arti huruf kode; istilah tetap; bentuk jawaban: hanya paragraf hasil, di antara baris `BEGIN K7` dan `END K7`, masing-masing pada baris sendiri dengan baris kosong di sekitarnya. Lalu paragrafnya, dengan pembatas `TEXT K7`. Teks naskah disebut sebagai data. Judul, nama berkas, dan paragraf tetangga tidak ikut.
 
-## 4. Menerima tempelan
+## 4. Menerima tempelan dari AI
 
-1. Ambil isi di antara `<<<` dan `>>>`. Bila tidak ada: buang pagar kode, kalimat pembuka yang berakhir dengan ":" pada baris sendiri, dan penutup seperti "Let me know …". Yang dibuang ditampilkan ("Tidak dipakai: …") agar penulis dapat memeriksanya.
-2. Bila tempelan sama dengan permintaan yang tadi disalin: "Ini permintaannya, bukan jawabannya."
-3. Penanda dicocokkan longgar pada bentuknya saja (⟦C1⟧, [[C1]], 【C1】, ⟦ C1 ⟧), tidak pada nomor atau hurufnya.
-4. Penanda yang hilang: bila **semua** nilai penanda yang hilang ada di teks tepat satu kali sebagai satuan utuh dan seluruh urutannya sama, penanda dipasang kembali. Selain itu ditolak.
-5. **Ditolak** (tidak bisa dipakai di naskah; alasannya dan tempatnya disebutkan): penanda hilang, berganda, berubah, tertukar urutan, atau tidak dikenal; angka baru; sitasi baru; istilah tetap hilang; negasi bertambah atau berkurang; kepastian naik (may → does; suggest → prove; associated with → causes); pengecualian tanpa padanan; lebih dari satu paragraf.
-6. **Disorot** (boleh dipakai setelah penulis menandai "Sudah saya baca"): kepastian turun, arah, kelompok, verba pelaporan, "such as" menjadi "namely", keterangan yang hilang, nama baru, panjang berubah lebih dari 40%.
-7. Nilai dipulihkan dengan `unlock`, lalu `compare` dijalankan pada teks asal dan hasil akhir. Hasil akhir juga diperiksa oleh mesin Runtut biasa.
-8. Bila tidak ada yang ditandai: "Tidak ada perubahan yang dikenali pada angka, sitasi, istilah, negasi, dan kepastian. Runtut tidak dapat mengenali peran yang tertukar atau makna yang bergeser halus. Baca sendiri sebelum memakainya."
+1. Teks permintaan yang ikut tertempel dibuang lebih dahulu. Lalu diambil pasangan lengkap `BEGIN K7` … `END K7` **terakhir**. Hanya ada `BEGIN`: ambil semua sesudahnya. Tidak ada keduanya: seluruh tempelan, dikurangi pagar kode, tanda tebal `**`, baris pembuka yang berakhir ":", dan penutup seperti "Let me know …". Yang dibuang ditampilkan ("Tidak dipakai: …"). Dua pasangan yang isinya berbeda, setelah permintaan dibuang: pakai yang terakhir dan katakan.
+2. Tempelan sama dengan permintaan: "Ini permintaannya, bukan jawabannya."
+3. Kurung penanda dicocokkan longgar (⟦K7-N1⟧, [[K7-N1]], [K7-N1], 【K7-N1】, K7-N1); kode, huruf, dan nomornya harus tepat. Kode permintaan lain: "Ini jawaban untuk bagian lain, yang diawali '…'."
+4. Penanda hilang tetapi **semua** nilai yang hilang ada di teks tepat satu kali sebagai satuan utuh dan urutannya sama: dipasang kembali.
+5. **Ditolak:** penanda hilang, berganda, atau tidak dikenal; angka atau sitasi baru; kutipan berubah; istilah tetap hilang; negasi bertambah, berkurang, atau pindah ke klausa lain; kepastian naik; pengecualian tanpa padanan; kata jumlah berubah (all/every, most, many, some, few, only, at least, at most, bilangan dengan huruf); kata di samping angka berubah kelasnya ({by} / {to} / {from} / {at least} / {more than, over} / {at most, up to} / {less than, below} / {about, approximately}); tambahan "significant(ly)", "strongly", "clearly", "always"; penanda C yang menjadi subjek atau mengikuti "as/by/from/in/to"; lebih dari satu paragraf.
+6. **Urutan penanda** boleh berubah. Untuk tiap penanda dibandingkan tiga kata isi terdekat dengan naskah asal: tetangganya masih sama = disorot sebagai "dipindah"; dua penanda bertukar tetangga = ditolak.
+7. **Disorot** (dapat dipakai setelah penulis menandai "Sudah saya baca"): kepastian turun, arah, kelompok, verba pelaporan, "such as" menjadi "namely", keterangan yang hilang, nama baru, panjang berubah lebih dari 40%, dan setiap bagian dengan dua sitasi atau lebih: "Periksa apakah tiap sitasi masih mendukung pernyataan yang sama."
+8. Sesudah dipulihkan, hasil akhir dibandingkan dengan naskah asal sekali lagi dan diperiksa oleh mesin Runtut biasa.
+9. Tidak ada yang ditandai: "Runtut tidak menemukan perubahan pada angka, sitasi, kutipan, istilah, negasi, kata jumlah, dan kepastian yang dikenalinya. Peran yang tertukar dan makna yang bergeser halus tidak dapat dikenali. Baca sendiri sebelum memakainya."
 
-Negasi dan pengecualian dibandingkan sebagai kelompok berpadanan ("unless" = "except when" = "if … not"; "do not" = "does not" = "fail to"; "insignificant" = "not significant"), supaya penulisan ulang yang setia tidak ikut ditolak.
+Padanan yang tidak dihitung sebagai perubahan: "unless" = "except when" = "if … not"; "do not" = "does not" = "fail to"; "insignificant" = "not significant"; "no X" = "not any X" = "did not … X"; "not until" = "only after"; "two" = "both"; "not only … but also" bukan negasi; bilangan di dalam kata majemuk (two-way, one-third) tidak dihitung.
 
-## 5. Pernyataan penggunaan AI dan catatan
+**Pesan penolakan selalu menyebut tempatnya dan langkah berikutnya**, misalnya:
+- "Jawaban AI menghilangkan 12.5% (kode ⟦K7-N2⟧)." → tombol "Salin permintaan perbaikan" (menyebut kode yang hilang, tanpa teks naskah baru) dan "Tulis sendiri".
+- "AI menulis 'causes', padahal naskah Anda 'is associated with'. Klaimnya menjadi lebih kuat." → sunting jawabannya di kotak, lalu "Periksa lagi".
 
-Setiap hasil AI yang dipakai dihitung (`doc.ai`). Penulis memilih nama layanannya dari daftar atau mengetiknya; tab Ringkasan menyusun draf pernyataan dengan nama itu. Penulis diingatkan memeriksa aturan jurnalnya. Tidak ada isi naskah atau jawaban AI yang disimpan di luar naskah itu sendiri.
+## 5. Pernyataan penggunaan AI
+
+Saat "Pakai di naskah", Runtut menanyakan layanan dan versi modelnya (diingat untuk permintaan berikutnya). Yang dicatat bersama naskah: layanan, versi, tanggal, tujuan, dan judul bagian; tidak ada teks. Catatan ikut Urungkan. Tab Ringkasan menyusun draf pernyataan dari catatan itu, dapat dikoreksi penulis (termasuk pemakaian di luar Runtut), dan mengatakan: letak pernyataan berbeda per jurnal (metode, ucapan terima kasih, atau surat pengantar); AI tidak pernah dicantumkan sebagai penulis. Berkas berisi permintaan, jawaban, dan hasil akhir hanya dibuat bila penulis menekan "Simpan catatan untuk jurnal".
 
 ## 6. Keamanan
 
-Tempelan adalah teks asing: hanya ditampilkan sebagai teks (`textContent`), dibatasi 20.000 karakter, karakter tersembunyi dan arah tulisan dibuang dan disebutkan. Semua pola dibuat linear dan diuji dengan masukan 20.000 karakter yang disusun untuk memacetkan. CSP halaman tetap melarang semua sambungan. Tidak ada tautan otomatis ke layanan AI, supaya tidak ada teks yang ikut dalam alamat.
+Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 karakter; karakter tersembunyi dan arah tulisan dibuang dan disebutkan. Pembandingan berjalan di web worker dengan batas 5 detik. Semua pola dibatasi panjangnya (pola alamat surel dan nama di `web/guard.js` diperbaiki dahulu) dan diuji pada masukan 20.000 karakter yang berulang. CSP tetap melarang semua sambungan. Tidak ada tautan ke layanan AI.
 
-## 7. Model di Setelan
+## 7. Syarat lulus tahap ini
 
-Bawaan: "Tanpa model". "Pemeriksaan mendalam" memakai model kecil yang sudah ada di folder. Pemeriksa makna 5,8 GB (perlu sekitar 11 GB RAM) belum dibuat dan hanya akan ditawarkan bila lulus syarat v4.2 bagian 4; ia hanya boleh menambah tanda.
-
-## 8. Syarat lulus tahap ini
-
-- `unlock(lock(t)) === t` pada 1.000 paragraf acak dan semua naskah uji.
-- Untuk tiap kelas tertutup (angka/satuan, sitasi, rumus, istilah, negasi, pengecualian, kepastian naik) sedikitnya 300 perubahan buatan dari kalimat yang tidak dipakai menyusun aturan: semuanya ditolak. Paling banyak 8 dari 300 penulisan ulang setia ikut ditolak. Bila belum tercapai, angka yang sebenarnya ditulis di dokumentasi dan fitur diberi label "percobaan".
-- Alur di layar lulus uji peramban: tidak ada permintaan jaringan, satu Urungkan mengembalikan teks, "Dari sumber lain" tidak pernah menghasilkan permintaan.
-- Belum ada penilaian manusia. Sampai ada dua penilai dan satu pemutus, label "percobaan" tetap terpasang.
+- `unlock(baca(lock(t).teks)) === t` pada 1.000 paragraf acak dan semua naskah uji, termasuk yang memuat bentuk mirip penanda.
+- Jawaban untuk permintaan lain ditolak pada semua kasus uji.
+- Tiap kelas tertutup di bagian 4.5: sedikitnya 300 perubahan buatan dari kalimat yang tidak dipakai menyusun aturan. Angka yang tidak tertangkap dan penulisan ulang setia yang ikut ditolak diukur dan **ditulis apa adanya** di dokumentasi; sasaran 0 dari 300 dan paling banyak 8 dari 300. Bila tidak tercapai, kelas itu tidak disebut dalam pesan 4.9.
+- Uji peramban: tidak ada permintaan jaringan; satu Urungkan mengembalikan teks; pilihan kedua dan ketiga di langkah 2 tidak pernah menghasilkan permintaan; memuat ulang halaman saat menunggu.
+- Label "percobaan" tetap terpasang sampai ada penilaian dua orang penilai dan satu pemutus.
