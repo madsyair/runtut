@@ -1,0 +1,24 @@
+import * as H from 'harper.js';
+import nspell from 'nspell';
+import * as ort from 'onnxruntime-web/wasm';
+import { Engine } from './engine.js';
+import { Neural } from './neural.js';
+let eng, linter, model, seq = 0, last;
+const bytesOnly = new Map(); const real = self.fetch?.bind(self);
+self.fetch = (u, o) => { const b = bytesOnly.get(String(u?.url || u)); return b ? Promise.resolve(new Response(b, { headers: { 'content-type': 'application/wasm' } })) : real(u, o); };
+const H_ = {
+  async init({ wasm, aff, dic, dialect }) {
+    bytesOnly.set('https://local.invalid/harper.wasm', wasm);
+    linter = new H.LocalLinter({ binary: H.createBinaryModuleFromUrl('https://local.invalid/harper.wasm', 'full'), dialect: dialect === 'gb' ? 1 : 0 }); await linter.setup();
+    const sp = nspell(aff, dic); eng = new Engine(linter, w => sp.correct(w)); await eng.init(); return true;
+  },
+  async dialect({ dialect }) { await linter.setDialect(dialect === 'gb' ? 1 : 0); await eng.init(); eng.clear(); return true; },
+  words({ words }) { eng.setWords(words); return true; },
+  async check({ text, opts }) { const me = last = ++seq; return eng.check(text, opts, () => me === last); },
+  async model({ wasm, tok, enc, dec }) { ort.env.wasm.numThreads = 1; ort.env.wasm.wasmBinary = wasm; model = await Neural.load(ort, JSON.parse(tok), new Uint8Array(enc), new Uint8Array(dec)); return true; },
+  async deep({ text, opts }) {                              // streams results paragraph by paragraph
+    const me = last; const { mask, paragraphs } = eng.tools; const latex = opts.latex; const ps = paragraphs(text, latex).filter(p => opts.refAt < 0 || p.start < opts.refAt || p.start >= opts.refEnd); let i = 0;
+    for (const p of ps) { if (me !== last) return false; const { text: c, map } = mask(p.text, latex); const issues = await model.paragraph(c, map, p.text, p.start); await new Promise(r => setTimeout(r)); if (me !== last) return false; self.postMessage({ part: true, issues, done: ++i, total: ps.length, me }); } return true;
+  },
+};
+self.onmessage = async e => { const { id, fn, arg } = e.data; try { self.postMessage({ id, ok: await H_[fn](arg) }); } catch (x) { self.postMessage({ id, err: String(x?.message || x) }); } };

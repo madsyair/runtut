@@ -1,0 +1,2 @@
+import * as H from 'harper.js';import {binaryInlined} from 'harper.js/binaryInlined';import nspell from 'nspell';import dict from 'dictionary-en';import {Engine} from './engine.js';
+export async function make(d=0){const l=new H.LocalLinter({binary:binaryInlined,dialect:d});await l.setup();const sp=nspell(Buffer.from(dict.aff),Buffer.from(dict.dic));const e=new Engine(l,w=>sp.correct(w));await e.init();return e}

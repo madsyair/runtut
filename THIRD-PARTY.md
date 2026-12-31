@@ -1,0 +1,15 @@
+# Third-party parts
+
+The MIT licence of Runtut covers its own code. These parts keep their own licences; the texts are in `licenses/`.
+
+| Part | Version | Licence | Use |
+|---|---|---|---|
+| [Harper](https://github.com/Automattic/harper) (`harper.js`) | 3.2.0 | Apache-2.0 | English grammar and spelling, compiled to WebAssembly |
+| [dictionary-en](https://github.com/wooorm/dictionaries) (SCOWL) | 4 | MIT and BSD | second English word list |
+| [nspell](https://github.com/wooorm/nspell), is-buffer | 2, 2 | MIT | reads the word list |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | 1.31.1 | MIT | runs the small language model |
+| [T5-efficient-tiny grammar correction](https://huggingface.co/visheratin/t5-efficient-tiny-grammar-correction) by visheratin | | MIT | optional deep check (`model/`) |
+
+Fonts (Instrument Sans, STIX Two Text; SIL OFL) are loaded from Google Fonts by the online page and are not in this repository.
+The phrase bank is written for Runtut. It links to the Academic Phrasebank of the University of Manchester and copies nothing from it.
+Evaluation data (TETRA corpus, CC BY 4.0) is not in this repository; `eval/tetra.py` describes how to read it.

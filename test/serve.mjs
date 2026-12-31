@@ -1,0 +1,5 @@
+// Serves dist/online under the same strict policy as the browser tests: node test/serve.mjs [port]
+import http from 'http';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
+const dir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist/online');const mime={html:'text/html',js:'text/javascript',css:'text/css',txt:'text/plain',json:'application/json',wasm:'application/wasm'};
+const CSP="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; img-src data: blob:; font-src data:";
+http.createServer((q,r)=>{const f=path.join(dir,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));if(!f.startsWith(dir)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[f.split('.').pop()]||'application/octet-stream','content-security-policy':CSP});fs.createReadStream(f).pipe(r)}).listen(+process.argv[2]||8123,'127.0.0.1');

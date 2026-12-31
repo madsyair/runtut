@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runtut</title>
+<meta name="claude:search" content="Runtut is a writing checker for academic English, an alternative to Grammarly for research papers and theses. Paste or open a manuscript, choose a research field, and accept or ignore corrections for grammar, notation, tone, consistency and terms. It has a phrase bank, a citation check and explanations in English and Indonesian. White page with a red and blue editor's-pencil header.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Runtut</h1><p data-t="tagline"></p></div>
+  <div class="set">
+    <label><span data-t="field"></span><select id="field"></select></label>
+    <label><span data-t="variant"></span><select id="dialect"><option value="us">American</option><option value="gb">British</option></select></label>
+    <label><span data-t="lang"></span><select id="lang"><option value="en">English</option><option value="id">Indonesia</option></select></label>
+  </div>
+</header>
+<main>
+  <section class="paper" aria-labelledby="ms">
+    <div class="tools">
+      <h2 id="ms" data-t="manuscript"></h2>
+      <label class="btn" for="file"><span data-t="open"></span><input id="file" type="file" accept=".docx,.txt,.md,.tex,text/plain"></label>
+      <button id="undo" class="btn" disabled data-t="undo"></button>
+      <button id="copy" class="btn" data-t="copy"></button>
+      <button id="clear" class="btn" data-t="clear"></button>
+    </div>
+    <div class="ed"><div id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-labelledby="ms"></textarea></div>
+    <p id="status" role="status"></p>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-sug" aria-controls="p-sug" aria-selected="true"><span data-t="suggestions"></span> <b id="n-all">0</b></button>
+      <button role="tab" id="t-phr" aria-controls="p-phr" aria-selected="false" data-t="phrases"></button>
+      <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-t="rewrite"></button>
+      <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-t="summary"></button>
+    </div>
+    <div id="p-sug" role="tabpanel" aria-labelledby="t-sug">
+      <div id="cats" role="group"></div>
+      <div id="deep" class="deep"><p data-t="deepWhat"></p><button id="deepgo" class="btn" data-t="deepOn"></button></div>
+      <div id="list"></div>
+    </div>
+    <div id="p-phr" role="tabpanel" aria-labelledby="t-phr" hidden>
+      <label class="wide"><span data-t="findPhrase"></span><input id="q" type="search" autocomplete="off"></label>
+      <p class="note" data-t="phraseNote"></p>
+      <div id="phr"></div>
+    </div>
+    <div id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden>
+      <p data-t="aiWhat"></p>
+      <button id="aigo" class="btn main" data-t="aiGo"></button>
+      <p id="aimsg" role="status"></p><div id="aiout"></div>
+    </div>
+    <div id="p-sum" role="tabpanel" aria-labelledby="t-sum" hidden><dl id="stats"></dl><h3 data-t="declTitle"></h3><p id="declWhy"></p><p id="decl"></p><button id="declcopy" class="btn" data-t="copyDecl" hidden></button><h3 data-t="dict"></h3><div id="dictlist"></div><h3 data-t="ignored"></h3><button id="unignore" class="btn" data-t="restore"></button><h3 data-t="about"></h3><p data-t="aboutText"></p></div>
+  </aside>
+</main>
+<div id="pop" role="dialog" aria-label="Suggestion" hidden></div>
+<button id="jump" hidden></button>
+<script src="phrases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

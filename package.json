@@ -1,0 +1,12 @@
+{
+ "name": "runtut",
+ "version": "0.2.0",
+ "private": true,
+ "type": "module",
+ "description": "Runtut: Usage, Notation, Tone, Uniformity, Terminology. A writing checker for academic manuscripts that runs on your own device.",
+ "license": "MIT",
+ "author": "Achmad Syahrul Choir",
+ "repository": "github:madsyair/runtut",
+ "scripts": { "build": "node build.mjs --offline", "test": "node test/all.mjs", "check": "node check.mjs" },
+ "dependencies": { "dictionary-en": "^4.0.0", "esbuild": "^0.28.2", "harper.js": "3.2.0", "nspell": "^2.1.5", "onnxruntime-web": "1.31.1", "playwright-core": "^1.66.1" }
+}

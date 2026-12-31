@@ -1,0 +1,8 @@
+node_modules/
+dist/
+shots/
+eval/out.*
+eval/*.json
+eval/lines.txt
+eval/id.*.tsv
+eval/id.txt
