@@ -40,8 +40,8 @@ export function documentChecks(text, paras, { refAt, refEnd = text.length, lists
   const def = new Map(), uses = new Map();
   find(/(?<![\w-])((?:[A-Za-z][\w'’]*[ –—-]){1,8})[(\[]([A-Z][A-Za-z]*[A-Z]|[A-Z]{2,})s?[)\]]/g, (m, g, p) => {
     const ab = m[2]; const ws = m[1].trim().split(/[ –—-]/); const L = ab.toLowerCase(); let k = ws.length - 1, j = L.length - 1;
-    const init = ws.map(w => w[0].toLowerCase()).join(''); const at = init.lastIndexOf(L); let from = -1;
-    if (at >= 0) from = at; else { for (let i = ws.length - 1; i >= 0 && from < 0; i--) if (ws[i][0].toLowerCase() === L[0] && ws.length - i <= L.length + 2 && ws.length - i >= Math.min(2, L.length - 1) && sub(L, ws.slice(i).join('').toLowerCase())) from = i; }
+    const init = ws.map(w => (w[0] || ' ').toLowerCase()).join(''); const at = init.lastIndexOf(L); let from = -1;
+    if (at >= 0) from = at; else { for (let i = ws.length - 1; i >= 0 && from < 0; i--) if (ws[i][0]?.toLowerCase() === L[0] && ws.length - i <= L.length + 2 && ws.length - i >= Math.min(2, L.length - 1) && sub(L, ws.slice(i).join('').toLowerCase())) from = i; }
     if (from < 0) return;
     let off = 0, c = 0; const raw = m[1].trimEnd(); for (const t of raw.matchAll(/[^ –—-]+/g)) { if (c++ === from) { off = t.index; break; } }
     const long = raw.slice(off); const s0 = m.index + off, pos = p.start + (p.map[s0] >= 0 ? p.map[s0] : 0);

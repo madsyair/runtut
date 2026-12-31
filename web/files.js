@@ -42,6 +42,6 @@ export function wordText(xml) {
     if (k === 'p') { const inner = []; o.push(line(c, []).join('')); for (const x of boxes(c, [])) block(x, inner); o.push(...inner); }
     else if (k === 'tr') o.push(cells(c).map(x => { const b = []; block(x, b); return b.join(' ').trim(); }).join('\t'));
     else block(c, o); } };
-  const boxes = (n, a) => { for (const x of n.children) x.localName === 'txbxContent' ? a.push(x) : x.localName !== 'Fallback' && boxes(x, a); return a; };      // only the outermost boxes: block() reads the inner ones
+  const boxes = (n, a) => { for (const x of n.children) x.localName === 'txbxContent' ? a.push(x) : !['Fallback', 'del', 'moveFrom'].includes(x.localName) && !(x.localName === 'r' && hidden(x)) && boxes(x, a); return a; };      // only the outermost boxes: block() reads the inner ones
   block(doc.documentElement, out); return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

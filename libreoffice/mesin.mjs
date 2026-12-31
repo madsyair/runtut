@@ -17,7 +17,9 @@ function tidy(text, notes, fields) {
   at.push(text.length); return { out, at, ok: i => !gaps.some(([a, b]) => i.start <= b && i.end >= a) };
 }
 const REF = /^(?:\[\d+\]|\d+[.)])?\s*(?!(?:The|This|These|In|A|An|Table|Figure|Class|Our|We|It|For|As|At|On|By|From|Between|During|All|Each|Both|Section|Chapter|Grade|Model|Group|Type|Phase|Since|When|While|If|Although|Because|After|Before|Under|With|Without|Until|Given|Despite|Both|Many|Most|Some|Several|Global|Total|Student)\s)(?:[A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+)?,? (?:[A-Z]\.(?! ?[a-z])|[A-Z]{1,3}\b(?=[,.]|\s?(?:\(|&|and [A-Z]|et al|(?:19|20)\d\d|[A-Z][\p{L}’'-]+ [A-Z]{1,3}\b)))|[^.]{3,120}\. \((?:19|20)\d\d).{0,400}\b(?:19|20)\d\d[a-z]?\b/u, REF2 = /doi|https?:|\bpp?\. ?\d|\d ?\(\d+\)|\d+[–-]\d+|\bPress\b|\bvol\b|\bPenerbit\b/i;
-export const reference = t => REF.test(t) && REF2.test(t);
+// A sentence with a finite verb before its first full stop, or one that opens with a connective, is text and no entry.
+const PROSE = /^(?:However|Moreover|Furthermore|Recently|Therefore|Thus|Hence|Meanwhile|Similarly|Additionally|Consequently|Nevertheless|In addition|For example|In contrast|Finally|First|Second|Third|Later|Now|Today)\b,?\s/, VERBS = /\s(?:was|were|is|are|has|have|had|rose|fell|grew|reported|reports|found|finds|showed|shows|started|began|visited|measured|observed|declined|increased|decreased|became|remained|can|may|will|did|does)\s/;
+export const reference = t => REF.test(t) && REF2.test(t) && !PROSE.test(t) && !VERBS.test(t.slice(0, 400).replace(/\b[A-Z]\.\s?/g, '').split(/\.\s/)[0] + ' ');
 const back = (i, at) => { const start = at[i.start], end = i.end > i.start ? at[i.end - 1] + 1 : at[i.end]; return { a: start, b: end, rule: i.rule, cat: i.cat, sev: i.sev, fix: i.fix.slice(0, 5), word: !!i.word, info: !!i.info, en: i.en, idn: i.idn }; };
 async function setDialect(d) { if (d === dialect) return; dialect = d; await linter.setDialect(d === 'gb' ? 1 : 0); await eng.init(); eng.clear(); }
 

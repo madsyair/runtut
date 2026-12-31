@@ -1,16 +1,17 @@
 import { mask, unmap, paragraphs, isLatex, quotations } from './mask.js';
 import { RULES } from './rules.js';
 import { FIELDS, TERMS } from './fields.js';
+import { SEEN, SEEN_GB } from './terms.js';
 import { documentChecks, VARIANTS } from './document.js';
 import { language } from './id/mesin.js';
 
 // Only these Harper rules are used. Harper has about 970; on 42,000 words of papers the others gave next to nothing, while reviewers kept finding
 // correct sentences that one of them broke. A rule enters this list only after it was seen to be right on academic sentences (test/ronde*.mjs, eval/).
-const KEEP = new Set(`AdvantageOf AllowTo AmountsFor AnA AnAnother AnotherAn AnotherThings AsEvidentBy AsFollows AspireTo AtLeasToLeast AvoidAndAlso AwareOf AwaitFor BeAllowed BellowBelow BoarderBorder CantWay CauseItIsBecause CommitmentTo CompoundNouns CompoundSubjectI ComprisesOf ConstituteAs
-CriteriaPhenomena DependOf DespiteItIs DespiteOf DidPast Didnt Discuss DoMistake DoesOrDose DontCan DoubleModal EachOthersPossessive EverEvery ExceptOf ExpandBecause ExpandThrough ExpandWithout ExtendOrExtent HadOf HavePassed HavePronoun HowTo InspiredBy InterestedIn InvestIn IsBeenAuxSequence ItAreTheOne ItCan ItsContraction ItsPossessive
-JohnsHopkins LikelyHood LookForwardTo MayOfPronoun ModalSeem NeedToNoun NoLonger NotOnlyInversion NotTo Nowadays ObsessPreposition OpenCompounds PassedPast PhrasalVerbAsCompoundNoun PluralDecades PluralWrongWordOfPhrase PreferenceAsVerb PrincipleToPrincipalRoleNoun PronounAre PronounInflectionBe PronounVerbAgreement
-QuantifierNeedsOf QuestionVerbAgreement RedundantAcronyms RedundantAdditiveAdverbs RedundantSuperlatives RegularIrregulars RepeatedWords Respond ResponsibilityFor ResponsibleFor RiseTheQuestion SameAs SimilarLike SimplePastToPastParticiple SomeOfThe SomeWithoutArticle SufficientEnough SummarySummery SupposedTo TendTo ThatThan ThatThis TheMy TheProperNounPossessive TheirToThere TheirToTheyre ThenThan ThereIsAgreement
-ThereOwn ThereToTheir ThesesThese ToTo ToTooIdioms TooTo TrustIn UseToUsedTo VeryKnown VeryLess WasAloud WasComprisedOf WereWhere Whereas WillContain WillNonLemma Without WorthToDo`.split(/\s+/));
+const KEEP = new Set(`AdvantageOf AllowTo AmountsFor AnA AnAnother AnotherAn AnotherThings AsEvidentBy AsFollows AspireTo AtLeasToLeast AwareOf AwaitFor BeAllowed BellowBelow BoarderBorder CantWay CauseItIsBecause CommitmentTo CompoundSubjectI ComprisesOf ConstituteAs
+DependOf DespiteItIs DespiteOf DidPast Didnt Discuss DoMistake DoesOrDose DontCan DoubleModal EachOthersPossessive EverEvery ExceptOf ExpandBecause ExpandThrough ExtendOrExtent HadOf HavePassed HavePronoun HowTo InterestedIn InvestIn IsBeenAuxSequence ItAreTheOne ItCan ItsPossessive
+JohnsHopkins LikelyHood LookForwardTo MayOfPronoun ModalSeem NoLonger NotOnlyInversion NotTo Nowadays ObsessPreposition OpenCompounds PassedPast PluralDecades PluralWrongWordOfPhrase PreferenceAsVerb PrincipleToPrincipalRoleNoun PronounAre PronounVerbAgreement
+QuantifierNeedsOf QuestionVerbAgreement RedundantAcronyms RedundantAdditiveAdverbs RedundantSuperlatives RepeatedWords Respond ResponsibilityFor ResponsibleFor RiseTheQuestion SameAs SimilarLike SomeOfThe SomeWithoutArticle SufficientEnough SummarySummery SupposedTo TendTo TheMy 
+ThereOwn ThesesThese ToTo ToTooIdioms TooTo TrustIn UseToUsedTo VeryKnown WasAloud WasComprisedOf Whereas WillContain WillNonLemma Without WorthToDo`.split(/\s+/));
 const KIND = { Spelling: 'usage', Typo: 'usage', Style: 'tone', Enhancement: 'tone', Readability: 'tone', Redundancy: 'tone', WordChoice: 'usage', Formatting: 'notation', Regionalism: 'uniformity' };
 const KIND_ID = { Spelling: 'Kata ini tidak ada di kamus. Periksa ejaannya, atau tambahkan ke kamus jika ini istilah bidang Anda.', Agreement: 'Bentuk kata ini tidak sesuai dengan kata di sekitarnya.', Punctuation: 'Periksa tanda bacanya.', Capitalization: 'Periksa huruf kapitalnya.', Repetition: 'Kata ini berulang.', Redundancy: 'Ada kata yang mubazir.', Grammar: 'Periksa tata bahasa bagian ini.', Style: 'Ada bentuk yang lebih baik.', Typo: 'Kemungkinan salah ketik.' };
 
@@ -28,12 +29,13 @@ const YSOUND = /^(?:uni(?!n|mp|mm)|unary\b|eu|ewe|ur(?:anium|ea|ine|in|ic|o)|ut(
 const TYPOS = new Set('wich whith becuse becase shoud coud woud thre studes resuts reserch reseach methode anlysis analyis analysys datas infomation enviroment goverment diffrent diferent efect signifcant'.split(' '));
 const single = w => w.toLowerCase().replace(/(.)\1/g, '$1'), 
   // Another consonant in the place of one ("confounder", "confounded") is more often a term than a typing error, so nothing is offered then.
+  SUBST = [/(ase|ose)s?$/, /(ite|ate)s?$/, /(ine|ene|ane|yne)s?$/, /(ide|ied)$/, /(in|on|ing)s?$/], ENDING = /^(?:s|es|al|ly|ally|ic|e|er|ers|or|a|ae|i|um|us|is|d|ed|ing|x)$/,
   near = (a, b) => { a = a.toLowerCase(); b = b.toLowerCase(); if (dist(a, b) > 1) return false; if (a.length !== b.length) return true; const k = [...a].findIndex((c, i) => c !== b[i]); return k < 0 || a[k] === b[k + 1] && a[k + 1] === b[k] || /[aeiou]{2}|cs|sc|ck|kc|sz|zs/.test(a[k] + b[k]); },
   // In a short word another vowel, or one letter more or less, is as often another term ("leptin", "lepton") as a typing error: only exchanged and doubled letters count there.
   close = (a, b) => { a = a.toLowerCase(); b = b.toLowerCase(); return !near(a, b) ? false : a.length > 8 || TYPOS.has(a) || single(a) === single(b) || a.length === b.length && [...a].sort().join('') === [...b].sort().join('') || a.length > 6 && a.length === b.length || a.length > 6 && /(?:ment|tion|ence|ance|able|ible|ally|ious|ate|ing|ity)s?$/.test(b); }, slip = (a, b) => near(a, b) || near(single(a), single(b));      // one letter wrong, missing or added, beside doubled letters
 const OPPOSITE = [['hypo', 'hyper'], ['intra', 'inter'], ['ante', 'anti'], ['endo', 'exo']];
 function spellFixes(w, fx) { if (/^childrens$/i.test(w)) return [w.slice(0, -1)]; const name = /^[A-Z]/.test(w); if (w.length > 6 && LEARNED.test(w)) return [];
-  return fx.filter(x => !/^[A-Z]/.test(x) || name).filter(x => x + 's' !== w && !/ees?$/.test(w) && !(/['’]/.test(x) && !/['’]/.test(w))).filter(x => (w.length < 6 || name ? close(w, x) : slip(w, x) && (w.length > 8 || close(w, x) || single(w) === single(x))) && !OPPOSITE.some(([p, q]) => (w.toLowerCase().startsWith(p) && x.toLowerCase().startsWith(q)) || (w.toLowerCase().startsWith(q) && x.toLowerCase().startsWith(p)))); }
+  const l = w.toLowerCase(); return fx.filter(x => { const y = x.toLowerCase(); return !(!/^(?:defin|infin|favou?r|oppos)ate(?:ly)?$/.test(l) && SUBST.some(r => { const p = r.exec(l), q = r.exec(y); return p && q && p[1] !== q[1] && l.slice(0, p.index) === y.slice(0, q.index); })) && !(l.startsWith(y) && l.length > y.length && ENDING.test(l.slice(y.length)) && l[l.length - 1] !== l[l.length - 2]); }).filter(x => !/^[A-Z]/.test(x) || name).filter(x => x + 's' !== w && !/ees?$/.test(w) && !(/['’]/.test(x) && !/['’]/.test(w))).filter(x => (w.length < 6 || name ? close(w, x) : slip(w, x) && (w.length > 8 || close(w, x) || single(w) === single(x))) && !OPPOSITE.some(([p, q]) => (w.toLowerCase().startsWith(p) && x.toLowerCase().startsWith(q)) || (w.toLowerCase().startsWith(q) && x.toLowerCase().startsWith(p)))); }
 
 const CAT_ID = { 'Tanda baca': 'notation', 'Angka dan singkatan': 'notation', Ragam: 'tone', Gaya: 'tone', 'Frasa klise': 'tone', Istilah: 'terms' };
 function longSentences(text, push) {
@@ -87,6 +89,11 @@ export class Engine {
       if (rule === 'AnA' && /^\s+[a-z]?[a-z]*[A-Z\d]/.test(text.slice(b)) && /^\s+(?:[A-Za-z][a-z]*[A-Z\d]|[a-z]\w*[A-Z\d])/.test(text.slice(b))) continue;      // HbA1c, mRNA: read letter by letter or not, only the author knows
       if (rule === 'AnA' && cur === 'A' && /\S\s+$/.test(text.slice(0, a)) && !/[.!?:]["”’)]*\s+$/.test(text.slice(0, a))) continue;
       if (rule === 'AnA' && /^a$/i.test(cur) && YSOUND.test(text.slice(b).trimStart())) continue;
+      if (rule === 'AnA') { const n = b + /^\s*/.exec(text.slice(b))[0].length; if (map[n] < 0 || /^[_(+]/.test(text.slice(b)) || /[+=(]$/.test(text.slice(0, a)) || /^\s+(?:honou?r|[^\p{L}\d]|[a-z](?![a-z]))/iu.test(text.slice(b)) || /\bsp\. $/.test(text.slice(0, a))) continue; }      // a formula, a symbol, a file name: read in ways that only the author knows
+      if (rule === 'PronounVerbAgreement') { const q = text.slice(0, a) + (/^\S+ /.exec(cur)?.[0] || ''), w = /(\S+)\s+$/.exec(q)?.[1] || ''; if (!/^(?:we|they|it|she|you|he)$/i.test(w) && w !== 'I') continue;      // type I errors, L_i has
+        if (/^(?:He|I)$/.test(w) && (!/(?:^|[.;!?] |\b(?:that|which|and|but|because|as|when|if|where|while),? )(?:He|I)\s+$/.test(q.slice(-14)) || w === 'I' && /^(?:is|was|gives|denotes)\b/.test(text.slice(q.length)))) continue; }      // He core, the current I is
+      if (rule === 'RepeatedWords' && !/^(\p{Ll}{2,}) \1$/u.test(cur) || rule === 'RepeatedWords' && /^(?:mol|kg|mg|ml|cm|mm|ha|bp|ng|pg|km|ms|in|so|had|that|very|more|blah) /.test(cur) && !/^in in (?!vitro|vivo|situ)/.test(cur + text.slice(b, b + 6)) && !/^(?:had|that)/.test(cur)) continue;      // Riparia riparia, As as, mol mol-1
+      if (rule === 'PluralDecades' && /[°′'’]\s?$/.test(text.slice(0, a))) continue;
       if (rule === 'WillNonLemma' && /(?:\b(?:political|free|good|strong|public|popular|own|their|his|her|its|sheer|collective|national)|['’]s)\s*$/i.test(text.slice(0, a))) continue;      // political will
       if (rule === 'Respond' && /^\s+(?:rates?|times?|quality|bias|patterns?|variables?|options?|categor(?:y|ies)|formats?|styles?|latenc(?:y|ies)|surfaces?|curves?|functions?|behaviou?rs?|sets?|scales?|burden|modes?|propensit(?:y|ies)|data|errors?)\b/i.test(text.slice(b))) continue;      // how do response rates vary
       if (rule === 'Without' && /^-/.test(text.slice(b))) continue;      // compared with out-of-sample forecasts
@@ -107,7 +114,7 @@ export class Engine {
     const odd = []; for (const m of text.matchAll(/(?<![\p{L}\p{N}_@#\\'’])\p{L}[\p{L}\p{M}'’]*(?![\p{L}\p{M}\p{N}'’_@#\\])/gu)) { const w = m[0].replace(/['’]+$/, ''); if (!this.skipSpelling(w, text, m.index, field)) odd.push([w, m.index]); }
     await this.lookup(odd.map(x => x[0])); let sure = true;
     for (const [w, a] of odd) { const z = w.replace(/is(e|ed|es|ing|ations?)$/, 'iz$1'); if (z !== w && (this.known(z.toLowerCase()) || ACADEMIC.has(z.toLowerCase()))) { if (!this.gb) push(a, a + w.length, { rule: 'variant', cat: 'uniformity', sev: 2, fix: [z], en: 'The manuscript is set to American spelling.', idn: 'Naskah ini memakai ejaan Amerika.', src: 'runtut' }); continue; }
-      const fix = this.spell.get(w); if (fix === null) continue; if (!fix) sure = false; push(a, a + w.length, { rule: 'SpellCheck', cat: 'usage', word: true, unsure: !fix, sev: fix?.length ? 3 : 1, fix: fix || [], en: 'This word is not in the dictionary. Check its spelling, or add it to your dictionary if it is a term of your field.', idn: KIND_ID.Spelling, src: 'harper', kind: 'Spelling' }); }
+      const fix = this.spell.get(w); if (fix === null) continue; if (!fix) sure = false; if (!this.gb && SEEN_GB.has(w.replace(/['’]s$/, '').toLowerCase()) && (fix?.length || /our/.test(w))) { push(a, a + w.length, { rule: 'variant', cat: 'uniformity', sev: 2, fix: fix?.length ? fix : [w.replace(/our/, 'or')], en: 'The manuscript is set to American spelling.', idn: 'Naskah ini memakai ejaan Amerika.', src: 'runtut' }); continue; } push(a, a + w.length, { rule: 'SpellCheck', cat: 'usage', word: true, unsure: !fix, sev: fix?.length ? 3 : 1, fix: fix || [], en: 'This word is not in the dictionary. Check its spelling, or add it to your dictionary if it is a term of your field.', idn: KIND_ID.Spelling, src: 'harper', kind: 'Spelling' }); }
     longSentences(text, push);
     const res = { issues: dedupe(out.filter(i => !i.noop)), clean: text, map };
     if (foreign.length && !within(quoted, ...foreign[0])) { const [a, b] = foreign[0], lead = text.slice(a, b).length - text.slice(a, b).trimStart().length, w = /^\S+(?: \S+)?/.exec(text.slice(a + lead, b)), s = unmap(map, a + lead, a + lead + w[0].length); if (s) res.issues = dedupe(res.issues.concat({ start: s[0], end: s[1], text: src.slice(...s), rule: 'indonesian', cat: 'usage', sev: 2, fix: [], src: 'runtut', en: 'This part looks Indonesian. It is not checked. Translate it first.', idn: 'Bagian ini tampaknya berbahasa Indonesia, jadi tidak diperiksa. Terjemahkan dulu ke bahasa Inggris.' })); }
@@ -123,6 +130,7 @@ export class Engine {
   skipSpelling(w, text, a, field) {
     if (TERMS.has(w.toLowerCase()) || VARIANTS.has(w.toLowerCase())) return true;
     if (this.words.has(w.toLowerCase()) || ACADEMIC.has(w.toLowerCase())) return true;
+    { const l = w.replace(/['’]s$/, '').toLowerCase(); if (SEEN.has(l) || this.gb && SEEN_GB.has(l)) return true; }
     if (/[\d_@#/\\]|[a-z][A-Z]|^[A-Z]{2,}s?$|[^\u0000-\u024f’]/.test(w)) return true;          // codes, camelCase, acronyms, other scripts
     if (w.length < 3) return true;
     if (/^(?:von|van|der|den|ter|ten|de|del|della|di|da|dos|du|la|le|el|al|bin|binti|ibn)$/i.test(w) && /^ (?:(?:der|den|de|la) )?\p{Lu}/u.test(text.slice(a + w.length, a + w.length + 8))) return true;

@@ -166,7 +166,7 @@ addEventListener('scroll', jump, { passive: true });
 /* ---------- notices above the text ---------- */
 function notices() {
   const N = [], add = (msg, ...b) => N.push(el('p', { className: 'notice' }, el('span', {}, msg), ...b));
-  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample) keepPrev({ text: o.text, ai: o.ai || 0, uses: goodUses(o.uses), asked: o.asked || 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []), other: true, ...(prev?.other ? prev.own ? { own: prev.own } : {} : prev ? { own: prev } : {}) }); saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string') { if (doc.text.trim() && doc.text !== o.text) keepPrev({ ...record(), other: true, ...(prev ? { own: prev.other ? { ...prev, own: undefined } : prev } : {}) }); setText(o.text, 0, 0, true); takeOver(o); saveText(); summary(); } notices(); }));
+  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample) keepPrev({ text: o.text, ai: o.ai || 0, uses: goodUses(o.uses), asked: o.asked || 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []), other: true, ...(prev?.other ? prev.own ? { own: prev.own } : {} : prev ? { own: prev } : {}) }); saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string') { if (doc.text.trim() && doc.text !== o.text) putAside(); setText(o.text, 0, 0, true); takeOver(o); saveText(); summary(); } notices(); }));
   if (wiped && !wipedSeen) add(t('nWiped'), button(t('ok'), () => { wipedSeen = true; notices(); }));
   { const w = rework.waiting(); if (rework.lost()) add(t('nReLost')); if (w) add(w, button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); })); }
   if (full) add(t('nFull'));
@@ -180,11 +180,15 @@ function notices() {
   if (set.dialect === 'id' && !set.trialSeen) add(t('nTrial'), button(t('ok'), () => { set.trialSeen = true; saveSet(); notices(); }));
   $('notices').replaceChildren(...N);
 }
+const putAside = () => keepPrev({ ...record(), other: true, ...(prev ? { own: prev.other ? { ...prev, own: undefined } : prev } : {}) });
 const dropOwn = () => { if (prev && !prev.other) keepPrev(null); else if (prev?.own) { const { own, ...rest } = prev; keepPrev(rest); } };
-const keepOwn = () => keepPrev(prev?.other ? { ...prev, own: { ...record(), fresh: true } } : { ...record(), fresh: true });      // the draft of another tab keeps its own place
+const keepOwn = () => { const p = read(K.prev); if (!prev && p && typeof p.text === 'string' && p.text !== doc.text) prev = { ...p, other: true }; keepPrev(prev?.other ? { ...prev, own: { ...record(), fresh: true } } : { ...record(), fresh: true }); };      // the draft of another tab keeps its own place
 function keepPrev(p) { prev = p; write('runtut1', null); if (set.keep) write(K.prev, p && { ...p, fresh: undefined }); }
-function stash(code, s) { const all = read(K.req), M = all && typeof all === 'object' && !Array.isArray(all) ? all : {}; if (s && set.keep) M[code] = { ...s, t: Date.now() }; else if (code in M) delete M[code]; else return; const L = Object.entries(M).sort((x, y) => (y[1]?.t || 0) - (x[1]?.t || 0)).slice(0, 10); write(K.req, L.length ? Object.fromEntries(L) : null); }
-const waits = () => Object.values(read(K.req) || {}).filter(x => x && typeof x === 'object').sort((x, y) => (doc.text.includes(y.src) - doc.text.includes(x.src)) || (y.t || 0) - (x.t || 0)), waiting = () => waits()[0];
+// Two tabs may write the list at the same moment, so that one of them loses its entry. A finished request therefore leaves the mark "done" for an hour: only that mark closes it in another tab, and an entry that is merely missing is written again.
+function stash(code, s) {
+  const all = read(K.req), now = Date.now(), M = all && typeof all === 'object' && !Array.isArray(all) ? all : {}; if (s && set.keep) M[code] = { ...s, t: now }; else if (M[code] && !M[code].done) M[code] = { done: true, t: now }; else return false;
+  const L = Object.entries(M).filter(([, x]) => x && typeof x === 'object').sort((x, y) => (y[1].t || 0) - (x[1].t || 0)), live = L.filter(([, x]) => !x.done).slice(0, 10), gone = L.filter(([, x]) => x.done && now - x.t < 36e5).slice(0, 20); return write(K.req, live.length + gone.length ? Object.fromEntries([...live, ...gone]) : null) && !!s; }
+const waits = () => Object.values(read(K.req) || {}).filter(x => x && typeof x === 'object' && !x.done && typeof x.src === 'string').sort((x, y) => (doc.text.includes(y.src) - doc.text.includes(x.src)) || (y.t || 0) - (x.t || 0)), waiting = () => waits()[0];
 const record = () => ({ text: doc.text, ai: doc.ai, uses: doc.uses, asked: doc.asked, ignored: doc.ignored });
 // The draft of another tab comes with its own record of AI use.
 function takeOver(o) { doc.ai = Number.isInteger(o.ai) ? o.ai : 0; doc.uses = goodUses(o.uses); doc.asked = Number.isInteger(o.asked) ? o.asked : 0; doc.ignored = strings(Array.isArray(o.ignored) ? o.ignored : []); }
@@ -232,12 +236,12 @@ $('copy').onclick = () => copy(text.value); $('clear').onclick = () => { closePo
 addEventListener('beforeunload', e => { rework.flush(); if (!doc.sample && text.value.trim() && (!set.keep || full || foreign)) e.preventDefault(); });      // the text is nowhere else
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 2e7) return tell(t('bigFile'));
-  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; doc.uses = []; doc.asked = 0; saveText(); notices(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : e.message === 'big' ? 'bigFile' : 'badFile')); }
+  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; if (!doc.sample && doc.text.trim() && doc.text !== v) putAside(); setText(v, 0, 0, true); doc.ai = 0; doc.uses = []; doc.asked = 0; saveText(); notices(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : e.message === 'big' ? 'bigFile' : 'badFile')); }
 };
 addEventListener('storage', e => {
   if (e.key === K.set && e.newValue === null) { set.keep = false; $('keep').checked = false; set.dict = []; prev = null; foreign = full = false; mark(); words(); wiped = !doc.sample && !!text.value.trim(); wipedSeen = false; notices(); return; }      // deleted in another tab: nothing is written back from here
-  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (!wiped && typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; $('keep').checked = o.keep; notices(); } } }
-  if (e.key === K.req) { rework.sync(read(K.req) || {}); notices(); }
+  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (!wiped && typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; $('keep').checked = o.keep; if (o.keep) rework.flush(true); else rework.loose(); notices(); } } }
+  if (e.key === K.req) { if (set.keep) rework.sync(read(K.req) || {}); else rework.loose(); notices(); }      // keeping was turned off, or everything deleted, in another tab: what is open here stays open here
   if (e.key === K.text) { const o = read(K.text); if (!o) return; if (o.text === doc.text) { takeOver(o); summary(); return; } if ((doc.sample || followed) && !rework.open() && !o.sample && typeof o.text === 'string') { doc.text = text.value = o.text; doc.sample = false; takeOver(o); followed = true; checked = null; rules = []; model = []; past = []; future = []; closePop(); merge(); notices(); check(); return; } foreign = true; notices(); }      // this tab still shows the sample: take over the draft
 });
 
@@ -313,7 +317,7 @@ const rework = setup({ $, el, button, text, doc, set, passage, setText, saveText
 // "used ChatGPT (GPT-5, 2026-12-31) to improve the clarity of 2 passages (Introduction, Methods)"
 function declare() {
   if (!doc.uses.length) return doc.ai ? DECL(doc.ai) : ''; const G = new Map(); for (const u of doc.uses) { const k = u.s + (u.v ? ` (${u.v})` : ''); G.has(k) ? G.get(k).push(u) : G.set(k, [u]); }
-  const part = [...G].map(([k, L]) => { const d = [...new Set(L.map(u => u.d))].sort(), h = [...new Set(L.map(u => u.h).filter(Boolean))], g = new Set(L.map(u => u.g)); return `${k} on ${d.length > 1 ? `${d[0]} to ${d.at(-1)}` : d[0]} to improve the ${[g.has('clear') && 'clarity', g.has('short') && 'concision'].filter(Boolean).join(' and ') || 'language'} of ${L.length} passage${L.length > 1 ? 's' : ''}${h.length ? ` (${h.slice(0, 8).join('; ')})` : ''}`; }); if (doc.ai) part.push(`Claude through Runtut to improve the language of ${doc.ai} passage${doc.ai > 1 ? 's' : ''}`);
+  const part = [...G].map(([k, L]) => { const d = [...new Set(L.map(u => u.d))].sort(), h = [...new Set(L.map(u => u.h).filter(Boolean))], g = new Set(L.map(u => u.g)); return `${k} ${d.length > 1 ? `between ${d[0]} and ${d.at(-1)}` : `on ${d[0]}`} to improve the ${[g.has('clear') && 'clarity', g.has('short') && 'concision'].filter(Boolean).join(' and ') || 'language'} of ${L.length} passage${L.length > 1 ? 's' : ''}${h.length ? ` (${h.slice(0, 8).join('; ')})` : ''}`; }); if (doc.ai) part.push(`Claude through Runtut to improve the language of ${doc.ai} passage${doc.ai > 1 ? 's' : ''}`);
   return `During the preparation of this work, the author(s) used ${part.join(', and ')}. The author(s) reviewed and edited the output as needed and take(s) full responsibility for the content of the published article.`;
 }
 

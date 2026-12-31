@@ -61,7 +61,9 @@ Results on 33 published papers that were not used to write the rules (TETRA corp
 | LanguageTool 6.8 | 25.1 | 14.4% | 9.2% |
 | Harper 3.2 | 29.4 | 13.5% | 5.1% |
 
-"Confirmed" means that at least one of three professional editors changed the same words, so it is a lower bound. All three tools miss most of what a human editor corrects.
+"Confirmed" means that at least one of three professional editors changed the same words, so it is a lower bound. All three tools miss most of what a human editor corrects. Since that measurement the rules were narrowed; without the deep check, version 0.5.4 gives 5.5 flags per 1,000 words on the same papers, 35.3% confirmed, and finds 5.0% of the grammar edits.
+
+To find rules that are often wrong, Runtut was also run on published abstracts from arXiv and PubMed. Before the narrowing it gave 4.4 suggestions per 1,000 words on 12,000 abstracts. Version 0.5.4 gives 2.8 per 1,000 words on 6,000 PubMed abstracts (1.16 million words) that were used for nothing before; half of these concern British spelling in a text that is set to American English.
 
 ## Licence
 

@@ -7,6 +7,7 @@ The MIT licence of Runtut covers its own code. These parts keep their own licenc
 | [Harper](https://github.com/Automattic/harper) (`harper.js`) | 3.2.0 | Apache-2.0 | English grammar and spelling, compiled to WebAssembly |
 | [dictionary-en](https://github.com/wooorm/dictionaries) (SCOWL) | 4 | MIT and BSD | second English word list |
 | [nspell](https://github.com/wooorm/nspell), is-buffer | 2, 2 | MIT | reads the word list |
+| `src/terms.js`, counted from abstracts on [arXiv](https://huggingface.co/datasets/gfissore/arxiv-abstracts-2021) (CC0 metadata) and [PubMed](https://huggingface.co/datasets/MedRAG/pubmed) | – | single words only, no sentences | about 27,800 scientific words that the dictionaries lack |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | 1.31.1 | MIT | runs the small language model |
 | [Node.js](https://nodejs.org) | 26.15.1 | MIT and others | runs the checker inside the LibreOffice extension; its licence text is in `licences.txt` of the extension |
 | [T5-efficient-tiny grammar correction](https://huggingface.co/visheratin/t5-efficient-tiny-grammar-correction) by visheratin | | MIT | optional deep check (`model/`) |
