@@ -27,20 +27,22 @@ const set = { field: 'general', dialect: 'us', lang: /^id/i.test(navigator.langu
 const doc = { text: SAMPLE, sample: true, ai: 0, ignored: [], uses: [], asked: 0, file: false };      // file: the text of an opened file, not changed since; uses: results of an AI service that were accepted; asked: requests copied
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 let foreign = false, full = false, opened = null, showAll = false, followed = false, wiped = false, wipedSeen = false, wrote = null;      // followed: this tab only shows what another tab writes; wiped: everything was deleted in another tab; wrote: the text this tab stored last
-const own = new Set(), newId = () => Math.random().toString(36).slice(2, 10); let fresh = null, erased = false;      // own: cleared texts of this tab; fresh: the one to offer
+const own = new Set(), newId = () => Math.random().toString(36).slice(2, 10); let fresh = null, erased = false, storing = false;      // own: cleared texts of this tab; fresh: the one to offer
 const draftOf = o => ({ text: o.text, ai: Number.isInteger(o.ai) ? o.ai : 0, uses: goodUses(o.uses), asked: Number.isInteger(o.asked) ? o.asked : 0, ignored: strings(Array.isArray(o.ignored) ? o.ignored : []) });
 const drafts = shelf(K.prev, () => set.keep, d => d && typeof d.text === 'string' && !!d.text.trim()), reqs = shelf(K.req, () => set.keep, x => x && typeof x.src === 'string');
 function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
 let stored = {}; const mark = () => { stored = Object.fromEntries(Object.entries(set).map(([k, v]) => [k, JSON.stringify(v)])); };
 function saveSet() { const s = read(K.set), out = s && typeof s === 'object' && !Array.isArray(s) ? s : {}; for (const k in set) if (!(k in out) || JSON.stringify(set[k]) !== stored[k]) out[k] = set[k]; mark(); return write(K.set, out); }      // only what changed here: another tab may have other settings
-function saveText() { if (!set.keep || foreign || doc.sample) return; const was = full; doc.file = doc.text === opened; full = !write(K.text, doc); wrote = doc.text; if (was !== full) notices(); }
+// What did not fit before is stored as soon as there is room.
+function store() { if (storing || !set.keep || !(drafts.lost() || reqs.lost())) return; storing = true; drafts.on(); reqs.on(); if (!reqs.lost() && rework.unsafe()) rework.flush(true); storing = false; }
+function saveText() { if (!set.keep || foreign || doc.sample) return; const was = full; doc.file = doc.text === opened; full = !write(K.text, doc); wrote = doc.text; const held = drafts.lost() || reqs.lost(); if (!full) store(); if (was !== full || held !== (drafts.lost() || reqs.lost())) notices(); }
 function adopt(into, from) { if (from && typeof from === 'object') for (const k in into) if (typeof from[k] === typeof into[k] && Array.isArray(from[k]) === Array.isArray(into[k])) into[k] = from[k]; }
 const strings = a => a.filter(x => typeof x === 'string'), goodUses = a => Array.isArray(a) ? a.filter(u => u && ['s', 'v', 'd', 'g', 'h'].every(k => typeof u[k] === 'string')).slice(0, 1000) : [];
 function load() {
   adopt(set, read(K.set)); if (!Object.hasOwn(FIELDS, set.field)) set.field = 'general'; if (!Object.hasOwn(T, set.lang)) set.lang = 'en'; if (!['us', 'gb', INDONESIAN && 'id'].includes(set.dialect)) set.dialect = 'us'; set.dict = strings(set.dict); mark();
   adopt(doc, read(K.text)); if (doc.file) opened = doc.text; doc.ignored = strings(doc.ignored); doc.uses = goodUses(doc.uses); if (doc.sample) doc.text = sampleText(); 
   // the lists of versions before 0.5.8 stood in one place each
-  { const p = read(K.prev), L = Array.isArray(p) ? p : p && typeof p === 'object' ? [p, p.own].map(x => x && { ...x, aside: !!x.other }) : [], R = read(K.req); let n = Date.now(); for (const d of L) if (d && typeof d.text === 'string' && d.text.trim()) drafts.put(newId(), { ...draftOf(d), aside: !!d.aside, t: n-- }); if (R && typeof R === 'object') for (const x of Object.values(R)) if (x && typeof x.src === 'string' && /^[A-Z\d]{4}$/.test(x.code)) reqs.put(x.code, x); write(K.prev, null); write(K.req, null); }
+  { const p = read(K.prev), L = Array.isArray(p) ? p : p && typeof p === 'object' ? [p, p.own].map(x => x && { ...x, aside: !!x.other }) : [], R = read(K.req); let n = Date.now(); for (const d of L) if (d && typeof d.text === 'string' && d.text.trim()) drafts.put(newId(), { ...draftOf(d), aside: !!d.aside, t: n-- }); if (R && typeof R === 'object') for (const x of Object.values(R)) if (x && typeof x.src === 'string' && /^[A-Z\d]{4}$/.test(x.code)) reqs.put(x.code, x); write(K.prev, null); write(K.req, null); drafts.on(); reqs.on(); }      // the old lists took the room of the new entries
   let first = doc.sample || !doc.text.trim(); for (const d of drafts.all()) if (!d.aside) { if (first) { first = false; fresh = d.id; } else setAside(d); }      // a cleared text goes when the author writes a new one, not by a reload
   const old = read('runtut1'); if (!drafts.all().length && old && typeof old.text === 'string' && old.text.trim()) { fresh = newId(); drafts.put(fresh, { ...draftOf(old), aside: false, t: Date.now() }); }      // a draft kept by the first version
 }
@@ -181,7 +183,7 @@ function notices() {
   if (full || set.keep && (drafts.lost() || reqs.lost()) || rework.unsafe() && set.keep) add(t('nFull'));
   if (doc.sample) add(t('nSample'), button(t('nSampleGo'), () => { setText('', 0); text.focus(); }));
   { const kept = drafts.all(), c = kept.find(d => !d.aside && (own.has(d.id) || fresh === d.id)), offer = c && (!text.value.trim() || fresh === c.id) ? c : null, L = kept.filter(d => d.aside); if (offer) add(t(set.keep ? 'nCleared' : 'nClearedOpen'), button(t('nClearedGo'), () => openDraft(offer)));
-    for (const d of showAll ? L : L.slice(0, 2)) add(t(set.keep ? 'nOther' : 'nOtherOpen', { x: d.text.trim().slice(0, 50).replace(/\s+/g, ' ') + ' …' }), button(t('nOtherGo'), () => openDraft(d)), sureButton(t('nOtherDel'), t('nOtherSure'), () => { drafts.del(d.id); notices(); })); if (!showAll && L.length > 2) add('', button(t('nMore', { n: L.length - 2 }), () => { showAll = true; notices(); })); }
+    for (const d of showAll ? L : L.slice(0, 2)) add(t(set.keep ? 'nOther' : 'nOtherOpen', { x: d.text.trim().slice(0, 50).replace(/\s+/g, ' ') + ' …' }), button(t('nOtherGo'), () => openDraft(d)), sureButton(t('nOtherDel'), t('nOtherSure'), () => { drafts.del(d.id); store(); notices(); })); if (!showAll && L.length > 2) add('', button(t('nMore', { n: L.length - 2 }), () => { showAll = true; notices(); })); }
   if (!set.keep && !set.keepSeen && !doc.sample && text.value.trim()) add(t('nKeep'), button(t('nKeepGo'), () => { $('keep').checked = true; $('keep').onchange({ target: $('keep') }); }), button(t('ok'), () => { set.keepSeen = true; saveSet(); notices(); }));
   if (/⟦[A-Z\d]{4}-[CANFQL]\d{1,3}⟧|\[([A-Z\d]{4})-[CANFQL]\d{1,3}\][\s\S]{0,3000}\[\1-[CANFQL]\d{1,3}\]|^\W*(?:BEGIN|END|TEXT) (?=[A-Z\d]*\d)[A-Z\d]{4}\W*$/m.test(text.value)) add(t('nCodes'), button(rework.goLabel(), () => { tab('re'); $('t-re').focus(); }));
   if (docLang === 'id' && set.dialect !== 'id') INDONESIAN ? add(t('nLangId'), button(t('nLangIdGo'), () => dialect('id'))) : add(t('nOnlyEn'));
@@ -223,9 +225,10 @@ function apply(list) {
 function ignore(list) { remember(); doc.ignored = doc.ignored.concat(list.map(i => place(i, text.value))); saveText(); closePop(); merge(); }
 async function addWord(w) { if (!set.dict.includes(w)) set.dict.push(w); saveSet(); closePop(); rules = rules.filter(i => !(i.word && low(i.text) === low(w))); merge(); await words(); }
 async function words() { summary(); if (worker && state !== 'load') { await call('words', { words: set.dict }); check(); } }
-text.addEventListener('input', () => {
+text.addEventListener('input', e => {
   const now = Date.now(); if (now - typedAt > 1000 || !past.length) remember(); typedAt = now; future = [];
-  const v = text.value; if (!v.trim() && !doc.sample && doc.text.trim().length > 40) keepOwn(); moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (v.trim().length > 40) dropOwn();
+  const v = text.value, over = /^insertFrom(?:Paste|Drop)/.test(e.inputType) && v.trim() && !doc.sample && doc.text.trim().length > 40 && !v.includes(doc.text.trim().slice(0, 30)) && !v.includes(doc.text.trim().slice(-30)) ? record() : null; if (!v.trim() && !doc.sample && doc.text.trim().length > 40) keepOwn(); moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (v.trim().length > 40) dropOwn();
+  if (over && over.text !== opened) addDraft({ ...over, aside: true });      // pasted over the whole text
   closePop(); if (!v.trim()) checked = v; merge(); notices(); saveText(); later();
 });
 text.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); e.inputType === 'historyUndo' ? undo() : redo(); } });

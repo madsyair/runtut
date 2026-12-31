@@ -86,6 +86,9 @@ for (const [t, w] of [['Knowlege was measured twice.', 'Knowledge'], ['This resu
 // Round 12
 for (const t of ['Sri Lanka has a high literacy rate.', 'Suparman: conceptualization and writing.', 'Manurung was elected in 2010.', 'Hsu, however, found no effect.', 'Bakker was elected in 2010.']) await none(t);
 await wants('Furthermroe (see Table 2) the rate fell.', 'Furthermore');
+// Round 13
+await wants('Several approach were used in this study.', 'approaches');
+for (const t of ['Both test for a unit root in the series.', 'These test for a unit root in the residuals.', 'Several approaches were used in this study.']) await none(t);
 // The same advice with an indent and with the line ends of a PDF; positions are those of the text that was given
 { const t = 'This study use the data of the census. The result show that income rose.', a = await chk(t); for (const x of ['\t', ' ', '    ']) { const r = await chk(x + t); ok(show(r) === show(a) && r.issues.every(i => (x + t).slice(i.start, i.end) === i.text), 'indent :: ' + show(r)); } }
 { const t = 'We asked the farmers of the region about income. This study use\nthe data of the national census of the year. The result\nshow that income rose in all of the villages. This model\nhave two parameters.', r = await chk(t), a = await chk(t.replace(/\n/g, ' ')); ok(r.issues.length === a.issues.length && r.issues.length > 2 && r.issues.every(i => t.slice(i.start, i.end) === i.text), `lines :: ${show(r)} / ${show(a)}`); }
