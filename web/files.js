@@ -2,7 +2,7 @@
 const LIMIT = 6e7;                                          // unpacked size of one part, against zip bombs
 export async function readFile(f, note) {
   const buf = await f.arrayBuffer(); const head = new TextDecoder('latin1').decode(new Uint8Array(buf, 0, Math.min(1024, buf.byteLength))); if (/%PDF-\d/.test(head)) throw Error('pdf'); if (/^\{\\rtf/.test(head)) throw Error('rtf'); const v = /\.docx$/i.test(f.name) ? await docx(buf, note) : plain(buf);
-  if (/[\0\x01-\x08\x0e-\x1f]/.test(v)) throw Error('binary'); return v.replace(/\r\n?/g, '\n');
+  if (/[\0\x01-\x08\x0e-\x1f]/.test(v)) throw Error('binary'); if (v.length > 5e6) throw Error('big'); return v.replace(/\r\n?/g, '\n');
 }
 export function plain(buf) {
   const b = new Uint8Array(buf); if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
@@ -15,13 +15,14 @@ async function docx(buf, note) {
     if (d.getUint32(p, true) !== 0x02014b50) throw Error('zip'); const nl = d.getUint16(p + 28, true), name = td.decode(new Uint8Array(buf, p + 46, nl));
     part[name] = { method: d.getUint16(p + 10, true), size: d.getUint32(p + 20, true), at: d.getUint32(p + 42, true) }; p += 46 + nl + d.getUint16(p + 30, true) + d.getUint16(p + 32, true);
   }
-  const read = async name => {
+  const read = async (name, plainXml) => {
     const q = part[name]; if (!q) return ''; const s = q.at + 30 + d.getUint16(q.at + 26, true) + d.getUint16(q.at + 28, true); let raw = new Blob([new Uint8Array(buf, s, q.size)]).stream();
     if (q.method === 8) raw = raw.pipeThrough(new DecompressionStream('deflate-raw')); else if (q.method) throw Error('zip');
     const rd = raw.getReader(), parts = []; let z = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; z += value.length; if (z > LIMIT) { rd.cancel(); throw Error('big'); } parts.push(value); }
-    return wordText(await new Blob(parts).text());
+    const xml = await new Blob(parts).text(); return plainXml ? xml : wordText(xml);
   };
-  if (!part['word/document.xml']) throw Error('docx'); const body = await read('word/document.xml'), notes = [await read('word/footnotes.xml'), await read('word/endnotes.xml')].filter(Boolean).join('\n');
+  let main = 'word/document.xml'; const rel = await read('_rels/.rels', true); for (const m of rel.matchAll(/<Relationship\b[^>]*>/g)) if (/\/officeDocument"/.test(m[0])) { const t = /Target="\/?([^"]+)"/.exec(m[0]); if (t && part[t[1]]) main = t[1]; }
+  if (!part[main]) throw Error('docx'); const body = await read(main), notes = [await read('word/footnotes.xml'), await read('word/endnotes.xml')].filter(Boolean).join('\n');
   return notes ? body + '\n\n' + note + '\n' + notes : body;
 }
 const GREEK = 'αβχδεφγηιϕκλμνοπθρστυϖωξψζ', LATIN = 'abcdefghijklmnopqrstuvwxyz', SIGN = { a3: '≤', b1: '±', b3: '≥', b4: '×', b9: '≠', bb: '≈', '2d': '−' };
@@ -33,12 +34,13 @@ export function wordText(xml) {
   const line = (n, a) => { for (const c of n.childNodes) { const k = c.localName;
     if (k === 't') a.push(c.textContent); else if (k === 'tab' || k === 'br' || k === 'cr') a.push(' '); else if (k === 'noBreakHyphen') a.push('-'); else if (k === 'sym') a.push(symbol(c)); else if (k === 'oMath' || k === 'object') a.push('[MATH]');
     else if (['del', 'instrText', 'pPr', 'rPr', 'Fallback', 'moveFrom', 'txbxContent'].includes(k) || (k === 'r' && hidden(c))) continue; else if (c.childNodes.length) line(c, a); } return a; };
+  const cells = n => [...n.children].flatMap(x => x.localName === 'tc' ? [x] : ['trPr', 'del', 'moveFrom', 'Fallback'].includes(x.localName) ? [] : cells(x));      // a cell may sit inside sdt, customXml, ins …
   const out = [];
   const block = (n, o) => { for (const c of n.children) { const k = c.localName;
     if ((k === 'footnote' || k === 'endnote') && /separator/i.test(c.getAttribute('w:type') || '')) continue;
     if (['del', 'moveFrom', 'Fallback', 'sectPr', 'tblPr', 'trPr', 'tcPr'].includes(k)) continue;
     if (k === 'p') { const inner = []; o.push(line(c, []).join('')); for (const x of c.querySelectorAll('*')) if (x.localName === 'txbxContent' && !up(x, 'Fallback')) block(x, inner); o.push(...inner); }
-    else if (k === 'tr') o.push([...c.children].filter(x => x.localName === 'tc' || x.localName === 'sdt').map(x => { const b = []; block(x, b); return b.join(' ').trim(); }).join('\t'));
+    else if (k === 'tr') o.push(cells(c).map(x => { const b = []; block(x, b); return b.join(' ').trim(); }).join('\t'));
     else block(c, o); } };
   const up = (x, k) => { while ((x = x.parentElement)) if (x.localName === k) return true; return false; };
   block(doc.documentElement, out); return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();

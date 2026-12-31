@@ -4,7 +4,7 @@
 
 *Petunjuk bahasa Indonesia ada [di bawah](#bahasa-indonesia).*
 
-> Status: prototype 0.3, under active testing. Read every suggestion before you accept it.
+> Status: prototype 0.4, under active testing. Read every suggestion before you accept it.
 
 ## What it checks
 
@@ -65,10 +65,20 @@ Results on 33 published papers that were not used to write the rules (TETRA corp
 
 Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, keseragaman, dan istilah sesuai bidang riset. Pemeriksaan berjalan di perangkat Anda. Pemeriksa naskah berbahasa Indonesia sudah dibuat tetapi dimatikan karena [belum lulus uji](docs/uji-bahasa-indonesia.md).
 
-1. Pasang [Node.js](https://nodejs.org) 20 atau yang lebih baru.
-2. Jalankan perintah pada bagian *Run it*.
-3. Buka `dist/offline/Runtut/Runtut.html` dengan klik dua kali.
+**Halaman luring (Windows, Mac, Linux).** Jika Anda menerima berkas `Runtut-luring-….zip`:
 
-Untuk LibreOffice Writer ada ekstensi luring di folder `libreoffice/` (baru diuji di Linux). Add-in Word baru berupa [rancangan](docs/rancangan-addin.md).
+1. Ekstrak zip itu ke satu folder. Jangan membuka halamannya dari dalam zip.
+2. Klik dua kali `Runtut.html`. Halaman terbuka di peramban, tanpa internet.
+
+**LibreOffice Writer.** Pilih berkas `.oxt` yang sesuai: `win-x64` untuk kebanyakan komputer Windows, `linux-x64` untuk Ubuntu, `darwin-arm64` untuk Mac dengan cip Apple.
+
+1. Buka LibreOffice, lalu menu **Perkakas > Ekstensi > Tambah** dan pilih berkas `.oxt` itu.
+2. Tutup LibreOffice dan buka lagi.
+3. Buka naskah. Kalau teksnya belum bertanda bahasa Inggris, pilih **Runtut > Tandai teks sebagai bahasa Inggris**.
+4. Klik kanan kata yang bergaris bawah untuk melihat saran. **Runtut > Periksa seluruh dokumen** memeriksa singkatan, keseragaman ejaan, dan sitasi terhadap daftar pustaka.
+
+Baru paket Linux x64 yang sudah diuji (LibreOffice 24.2). Paket Windows dan Mac belum pernah dijalankan. Add-in Word baru berupa [rancangan](docs/rancangan-addin.md).
+
+**Membuat sendiri dari kode sumber:** pasang [Node.js](https://nodejs.org) 20 atau yang lebih baru, lalu jalankan perintah pada bagian *Run it*.
 
 Runtut masih purwarupa. Baca setiap saran sebelum menerimanya.

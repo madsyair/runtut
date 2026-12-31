@@ -35,7 +35,7 @@ const DO = {
     const r = await eng.check(all, { field, dialect: d, latex: false }), res = paras.map(() => []), refs = [];
     const find = x => { let a = 0, b = from.length - 1; while (a < b) { const m = (a + b + 1) >> 1; from[m] <= x ? a = m : b = m - 1; } return a; };
     for (const i of r.issues) if (i.doc) { const n = find(i.start), o = from[n]; if (i.end - o <= T[n].out.length) res[n].push(back({ ...i, start: i.start - o, end: i.end - o }, T[n].at)); }
-    if (r.refAt >= 0) for (let n = 0; n < from.length; n++) if (from[n] >= r.refAt && from[n] < r.refEnd) refs.push(n);
+    for (let n = 0; n < from.length; n++) if (r.lists.some(([a, b]) => from[n] >= a && from[n] < b)) refs.push(n);
     const each = []; for (const n in T) if (!refs.includes(+n) && T[n].out) each.push(...(await eng.paragraph(T[n].out, false, own(field))).issues);
     return { issues: res, refs, terms: [...repeated(each)], long: paras.filter(p => p.text.length > LIMIT).length, words: r.stats?.words ?? 0 };
   },

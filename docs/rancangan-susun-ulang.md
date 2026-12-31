@@ -1,6 +1,6 @@
 # Rancangan "Susun ulang" di Runtut (draf 1, 31 Desember 2026, belum dibuat)
 
-Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, dan Claude dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring; Word dan LibreOffice menyusul.
+Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring; Word dan LibreOffice menyusul.
 
 Tujuan: penulis menyusun ulang tulisannya sendiri tanpa mengubah klaim. Runtut tidak pernah menyebut hasilnya "aman", "lolos", "sama maknanya", atau "bebas plagiat". Ia menandai perubahan yang dikenalinya dan mengatakan apa yang tidak dapat dikenalinya.
 

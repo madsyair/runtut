@@ -34,10 +34,10 @@ export class Neural {
     return null;
   }
   // issues for one clean paragraph
-  async paragraph(clean, map, src, base) {
+  async paragraph(clean, map, src, base, alive = () => true) {
     const out = []; for (const m of clean.matchAll(/\S.*?(?:(?<!\bal)(?<!\be\.g)(?<!\bi\.e)(?<!\bFig)[.!?](?=\s+[A-Z])|$)/g)) {
       const s = m[0]; const n = s.split(' ').length; if (n < 5 || n > 60 || /[^\u0000-\u024f\u2010-\u2030]/.test(s)) continue;
-      let g = this.cache.get(s); if (g === undefined) { g = await this.generate(s); this.cache.set(s, g); } if (!g) continue;
+      let g = this.cache.get(s); if (g === undefined) { await new Promise(r => setTimeout(r)); if (!alive()) return out; g = await this.generate(s); this.cache.set(s, g); } if (!g) continue;
       const A = words(s), B = words(g.text), D = diff(A, B); if (D.length > 4) continue;               // a rewrite, not a correction
       for (const [i0, i1, j0, j1] of D) { const t = B.slice(j0, j1).map(x => x[0]).join(' '), o = A.slice(i0, i1).map(x => x[0]).join(' '); const k = kind(o, t); if (!k || g.low < LIMIT[k]) continue;
         if (k === 'aux' && /^data$/i.test(A[i0 - 1]?.[0] || '')) continue;                          // “data are” is a style choice

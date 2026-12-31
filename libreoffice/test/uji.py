@@ -84,6 +84,13 @@ try:
     doc.setPropertyValue('RecordChanges', True); said.clear(); menu.status(); ok('recorded changes are named', 'recorded changes' in said[-1], said); doc.setPropertyValue('RecordChanges', False)
     two = make('com.sun.star.frame.Desktop').loadComponentFromURL('private:factory/swriter', '_blank', 0, ()); two.StyleFamilies.getByName('ParagraphStyles').getByName('Standard').CharLocale = ID; two.Text.setString('The colour of the sample was red.\nThe color of the other sample was blue.')
     menu.document = lambda: two; said.clear(); n = len(L.G['docs']); menu.check(); ok('the check goes on after “mark as English”', until(lambda: any('Checked at' in s for s in said)) and len(L.G['docs']) == n + 1, said); two.close(True); menu.document = lambda: doc
+    # two versions that share a long paragraph, and a document that is opened again
+    same = 'This paragraph is the same in both versions of the manuscript, word for word.'; tail = '\nReferences\nSmith, J. (2020). Prices. Journal, 3(2), 4–5.\nLee, K. (2021). Wages. Journal, 3(2), 6–7.'; new = lambda t: (lambda d: (setattr(d.StyleFamilies.getByName('ParagraphStyles').getByName('Standard'), 'CharLocale', US), d.Text.setString(t.replace(chr(10), chr(13))), d)[2])(make('com.sun.star.frame.Desktop').loadComponentFromURL('private:factory/swriter', '_blank', 0, ()))
+    def run(d):
+        said.clear(); menu.document = lambda: d; menu.check(); until(lambda: any('Checked at' in s for s in said))
+    marks = lambda n, t: [e.aRuleIdentifier for e in P.doProofreading(n, t, US, 0, len(t), ()).aErrors]; line1, line2 = 'Prices rose again (Smith, 2020).', 'Wages were first studied in a rural district (Jones, 2019).'
+    one = new(same + '\n' + line1 + tail); run(one); marks('91', same); two = new(same + '\n' + line2 + tail); marks('92', same); run(two); ok('a new finding in the second version is marked', 'cite-missing' in marks('92', line2), marks('92', line2)); one.close(True)
+    two.Text.setString((same + '\n' + line2 + tail + '\nJones, K. (2019). Farms. Journal, 4(1), 7–9.').replace(chr(10), chr(13))); run(two); marks('92', same); ok('a solved finding goes', 'cite-missing' not in marks('92', line2), marks('92', line2)); two.close(True); menu.document = lambda: doc
     limits = open('/proc/%d/limits' % L.G['mesin'].proc.pid).read(); ok('no core file', any(l.startswith('Max core file size') and l.split()[4] == l.split()[5] == '0' for l in limits.splitlines()))
 
     # the engine dies

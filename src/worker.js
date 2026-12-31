@@ -18,9 +18,9 @@ const H_ = {
   async check({ text, opts }) { const me = last = ++seq; return eng.check(text, opts, part => { if (part != null) self.postMessage({ at: part }); return me === last; }); },
   stop() { last = ++seq; return true; },
   async model({ wasm, tok, enc, dec }) { ort.env.wasm.numThreads = 1; ort.env.wasm.wasmBinary = wasm; model = await Neural.load(ort, JSON.parse(tok), new Uint8Array(enc), new Uint8Array(dec)); return true; },
-  async deep({ text, opts }) {                              // streams results paragraph by paragraph
-    const me = last; const { mask, paragraphs } = eng.tools; const latex = opts.latex; const ps = paragraphs(text, latex).filter(p => (opts.refAt < 0 || p.start < opts.refAt || p.start >= opts.refEnd) && language(p.text) !== 'id'); let i = 0;
-    for (const p of ps) { if (me !== last) return false; const { text: c, map } = mask(p.text, latex); const issues = await model.paragraph(c, map, p.text, p.start); await new Promise(r => setTimeout(r)); if (me !== last) return false; self.postMessage({ part: true, issues, done: ++i, total: ps.length, me }); } return true;
+  async deep({ text, opts }) { if (!model) throw Error('model');                              // streams results paragraph by paragraph
+    const me = last; const { mask, paragraphs } = eng.tools; const latex = opts.latex; const ps = paragraphs(text, latex).filter(p => !(opts.lists || []).some(([a, b]) => p.start >= a && p.start < b) && language(p.text) !== 'id'); let i = 0;
+    for (const p of ps) { if (me !== last) return false; const { text: c, map } = mask(p.text, latex); const issues = await model.paragraph(c, map, p.text, p.start, () => me === last); await new Promise(r => setTimeout(r)); if (me !== last) return false; self.postMessage({ part: true, issues, done: ++i, total: ps.length, me }); } return true;
   },
 };
 self.onmessage = async e => { const { id, fn, arg } = e.data; try { self.postMessage({ id, ok: await H_[fn](arg) }); } catch (x) { self.postMessage({ id, err: String(x?.message || x) }); } };

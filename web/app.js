@@ -32,7 +32,7 @@ function adopt(into, from) { if (from && typeof from === 'object') for (const k 
 const strings = a => a.filter(x => typeof x === 'string');
 function load() {
   adopt(set, read(K.set)); if (!Object.hasOwn(FIELDS, set.field)) set.field = 'general'; if (!Object.hasOwn(T, set.lang)) set.lang = 'en'; if (!['us', 'gb', INDONESIAN && 'id'].includes(set.dialect)) set.dialect = 'us'; set.dict = strings(set.dict);
-  adopt(doc, read(K.text)); doc.ignored = strings(doc.ignored); if (doc.sample) doc.text = sampleText(); const p = read(K.prev); if (p && typeof p.text === 'string') prev = p;
+  adopt(doc, read(K.text)); doc.ignored = strings(doc.ignored); if (doc.sample) doc.text = sampleText(); const p = read(K.prev); if (p && typeof p.text === 'string') doc.sample || !doc.text.trim() ? prev = p : write(K.prev, null);      // a new text is there: the earlier one goes
   const old = read('runtut1'); if (!prev && old && typeof old.text === 'string' && old.text.trim()) prev = { text: old.text, ai: 0, fresh: true };      // a draft kept by the first version
 }
 const sampleText = () => set.dialect === 'id' ? SAMPLE_ID : SAMPLE;
@@ -64,7 +64,7 @@ async function assets(list, total, label) {                 // several files wit
 function stop() { worker?.terminate(); worker = null; for (const [, no] of calls.values()) no(Error('stopped')); calls = new Map(); }
 function fail(e) { stop(); state = 'fail'; failure = String(e?.message || e).slice(0, 200); rules = []; model = []; checked = null; deep = 'off'; busy(''); status(''); merge(); deepBox(); }
 async function start() {
-  stop(); state = 'load'; busy(t('loading')); draw();
+  stop(); state = 'load'; deep = 'off'; model = []; busy(t('loading')); draw();
   try {
     const dec = new TextDecoder(); let code;
     if (window.RUNTUT_OFFLINE) { await script('worker.js'); code = window.RUNTUT_WORKER; } else code = dec.decode(await asset('worker.txt'));
@@ -86,9 +86,9 @@ async function check() {
   state = 'busy'; pulse = Date.now(); busy(t('checking')); if (checked == null) draw();
   try {
     const r = await call('check', { text: v, opts: { field: set.field, dialect: set.dialect, style: set.style } }); if (me !== ticket || !r) return;
-    state = 'ready'; restarts = 0; busy(''); checked = v; rules = r.issues; stats = r.stats; docLang = r.lang; meta = { latex: r.latex, refAt: r.refAt, refEnd: r.refEnd };
+    state = 'ready'; restarts = 0; busy(''); checked = v; rules = r.issues; stats = r.stats; docLang = r.lang; meta = { latex: r.latex, refAt: r.refAt, refEnd: r.refEnd, lists: r.lists };
     merge(); notices(); if (said !== 'keep') { status(meta.latex ? t('latex') : t('found', { n: issues.length })); counted = !meta.latex; } said = '';
-    if (r.more) return check(); if (deep === 'on') deepRun(v, me);      // many unknown words: the next check looks up the rest
+    if (r.more) return check(); if (deep === 'on') { deepBox(t('deepRun')); deepRun(v, me); }      // many unknown words: the next check looks up the rest
   } catch (x) { if (x.message !== 'stopped' && me === ticket) fail(x); }
 }
 let said = ''; const tell = s => { status(s); said = 'keep'; };   // a message the next background check must not replace
@@ -119,7 +119,7 @@ function marks() {
 }
 function draw() {
   marks(); const sure = checked != null && state !== 'fail' && (issues.length > 0 || checked === text.value);
-  if (counted) { const n = text.value.trim() ? t('found', { n: issues.length }) : ''; if ($('status').textContent !== n) $('status').textContent = n; }
+  if (counted) { const n = sure && text.value.trim() ? t('found', { n: issues.length }) : ''; if ($('status').textContent !== n) $('status').textContent = n; }
   $('n-all').textContent = sure ? issues.length : '–';
   const at = document.activeElement, slot = at?.closest?.('#list .it, #cats button'), slotIn = slot && [...slot.parentNode.children].indexOf(slot), inCats = slot?.parentNode === $('cats'), nth = slot && [...slot.querySelectorAll('button')].indexOf(at);
   $('cats').replaceChildren(...CATS.map(c => el('button', { c, ariaPressed: String(cat === c), click: () => { cat = cat === c ? null : c; limit = 80; closePop(); draw(); } }, el('b', {}, sure ? String(issues.filter(i => i.cat === c).length) : '–'), t(c))));
@@ -156,7 +156,7 @@ function pick(i, from) {                                     // from: 'text' | '
 }
 function closePop(focus) { const P = $('pop'), had = P.contains(document.activeElement); P.hidden = true; if (sel) { sel.mark?.classList.remove('on'); document.querySelector('#list .it.on')?.classList.remove('on'); sel = null; } if (focus || had) text.focus({ preventScroll: true }); }
 function size() { const h = $('back').scrollHeight; text.style.height = h + 'px'; if (text.scrollHeight > h + 1) text.style.height = text.scrollHeight + 'px'; }
-function jump() { const J = $('jump'); if (innerWidth > 860) { J.hidden = true; return; } const below = $('list').getBoundingClientRect().top < innerHeight * .6; J.hidden = !below && !issues.length; J.textContent = below ? t('back') : `${t('suggestions')} ${issues.length}`; J.dataset.back = below ? '1' : ''; }
+function jump() { const J = $('jump'); if (innerWidth > 860) { J.hidden = true; return; } const below = document.querySelector('aside').getBoundingClientRect().top < innerHeight * .6; J.hidden = !below && !issues.length; J.textContent = below ? t('back') : `${t('suggestions')} ${issues.length}`; J.dataset.back = below ? '1' : ''; }
 let backTo = 0;
 $('jump').onclick = () => { if ($('jump').dataset.back) return scrollTo(0, backTo); backTo = scrollY; tab('sug'); $('cats').scrollIntoView({ block: 'start' }); };
 addEventListener('scroll', jump, { passive: true });
@@ -189,7 +189,7 @@ function apply(list) {
   remember(); const done = new Set(list.map(x => x[0]));
   rules = rules.filter(i => !done.has(i)); model = model.filter(i => !done.has(i));
   for (const [i, x] of list) { let e = i.end; if (x === '' && /\s/.test(v[e] || ' ') && (!i.start || /\s/.test(v[i.start - 1])) && !/^\s|\s$/.test(i.text)) e++; v = v.slice(0, i.start) + x + v.slice(e); moveBy(i.start, e, x.length - (e - i.start)); at = i.start + x.length; }
-  const y = scrollY; closePop(); text.value = doc.text = v; doc.sample = false; text.setSelectionRange(at, at); scrollTo(0, y); saveText(); merge(); notices(); later();
+  const y = scrollY; closePop(); if (prev && !doc.sample) keepPrev(null); text.value = doc.text = v; doc.sample = false; text.setSelectionRange(at, at); scrollTo(0, y); saveText(); merge(); notices(); later();
 }
 function ignore(list) { remember(); doc.ignored = doc.ignored.concat(list.map(i => place(i, text.value))); saveText(); closePop(); merge(); }
 async function addWord(w) { if (!set.dict.includes(w)) set.dict.push(w); saveSet(); closePop(); rules = rules.filter(i => !(i.word && low(i.text) === low(w))); merge(); await words(); }
@@ -219,24 +219,24 @@ $('copy').onclick = () => copy(text.value); $('clear').onclick = () => { closePo
 addEventListener('beforeunload', e => { if (!doc.sample && text.value.trim() && (!set.keep || full || foreign)) e.preventDefault(); });      // the text is nowhere else
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 2e7) return tell(t('bigFile'));
-  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; saveText(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : 'badFile')); }
+  try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; saveText(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : e.message === 'big' ? 'bigFile' : 'badFile')); }
 };
 addEventListener('storage', e => {
-  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); } }
-  if (e.key === K.text) { const o = read(K.text); if (!o || o.text === doc.text) return; if (doc.sample) return; foreign = true; notices(); }
+  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; $('keep').checked = o.keep; notices(); } } }
+  if (e.key === K.text) { const o = read(K.text); if (!o || o.text === doc.text) return; if (doc.sample && !o.sample && typeof o.text === 'string') { doc.text = text.value = o.text; doc.ai = o.ai || 0; doc.ignored = strings(Array.isArray(o.ignored) ? o.ignored : []); doc.sample = false; checked = null; rules = []; model = []; past = []; future = []; closePop(); merge(); notices(); check(); return; } foreign = true; notices(); }      // this tab still shows the sample: take over the draft
 });
 
 /* ---------- deep check ---------- */
-function deepBox(msg) { const id = set.dialect === 'id'; $('deep').hidden = id; $('deepmsg').textContent = msg || t(FILE || window.RUNTUT_OFFLINE ? 'deepWhatFile' : 'deepWhat'); $('deepgo').textContent = t(deep === 'off' ? 'deepOn' : 'deepOff'); $('m-none').checked = deep === 'off'; $('m-deep').checked = deep !== 'off'; $('deepnote').textContent = deep === 'off' ? t('deepNote') : $('deepmsg').textContent; }
+function deepBox(msg) { const id = set.dialect === 'id'; $('deep').hidden = id; $('deepmsg').textContent = msg || t(FILE || window.RUNTUT_OFFLINE ? 'deepWhatFile' : 'deepWhat'); $('deepgo').textContent = t(set.deep ? 'deepOff' : 'deepOn'); $('m-none').checked = !set.deep; $('m-deep').checked = set.deep; $('deepnote').textContent = !set.deep ? t('deepNote') : $('deepmsg').textContent; }
 async function deepStart() {
-  if (!worker || state === 'load') return; deep = 'load'; deepBox(t('deepLoad'));
+  set.deep = true; saveSet(); if (!worker || state === 'load') return deepBox(t('loading') + '…'); deep = 'load';      // start() turns it on when the checker is ready deepBox(t('deepLoad'));
   try { const [wasm, tok, enc, dec] = await assets(['ort.wasm', 'tokenizer.json', 'encoder.onnx', 'decoder.onnx'], 60.5e6, p => deep === 'load' && deepBox(t('deepLoad') + p)); if (deep !== 'load') return;
-    await call('model', { wasm, tok: new TextDecoder().decode(tok), enc, dec }, [wasm, enc, dec]); if (deep !== 'load') return; deep = 'on'; set.deep = true; saveSet(); deepBox(); check(); } catch { if (deep === 'off') return; deep = 'off'; deepBox(t('deepFail')); }
+    await call('model', { wasm, tok: new TextDecoder().decode(tok), enc, dec }, [wasm, enc, dec]); if (deep !== 'load') return; deep = 'on'; set.deep = true; saveSet(); deepBox(); check(); } catch { if (deep === 'off') return; deep = 'off'; set.deep = false; saveSet(); deepBox(t('deepFail')); }
 }
-const deepRun = (v, me) => call('deep', { text: v, opts: meta }).then(ok => { if (ok && me === ticket && deep === 'on') deepBox(t('deepDone')); }, () => {});
+const deepRun = (v, me) => call('deep', { text: v, opts: meta }).then(ok => { if (ok && me === ticket && deep === 'on') deepBox(t('deepDone')); }, x => { if (x.message !== 'stopped' && deep === 'on') { deep = 'off'; deepBox(t('deepFail')); } });
 function onDeep(d) { if (deep !== 'on' || text.value !== checked) return; deepBox(`${t('deepRun')}: ${d.done}/${d.total}`); const ok = d.issues.filter(i => text.value.slice(i.start, i.end) === i.text); if (ok.length) { model.push(...ok); merge(); } }
-const deepSet = () => { if (deep === 'off') return deepStart(); deep = 'off'; set.deep = false; saveSet(); model = []; deepBox(); merge(); if (state === 'ready' || state === 'busy') { call('stop', {}); check(); } };
-$('deepgo').onclick = deepSet; $('m-none').onchange = () => { if (deep !== 'off') deepSet(); }; $('m-deep').onchange = () => { if (deep === 'off') deepSet(); }; $('toset').onclick = () => { tab('set'); $('t-set').focus(); };
+const deepSet = () => { if (deep === 'off' && !set.deep) return deepStart(); deep = 'off'; set.deep = false; saveSet(); model = []; deepBox(); merge(); if (state === 'ready' || state === 'busy') { call('stop', {}); check(); } };
+$('deepgo').onclick = deepSet; $('m-none').onchange = () => { if (set.deep) deepSet(); }; $('m-deep').onchange = () => { if (!set.deep) deepSet(); }; $('toset').onclick = () => { tab('set'); $('t-set').focus(); };
 
 /* ---------- phrases ---------- */
 function phrases() {
@@ -299,12 +299,12 @@ function summary() {
   $('dictlist').replaceChildren(...(set.dict.length ? set.dict.map(w => button(w + ' ×', () => { set.dict = set.dict.filter(x => x !== w); saveSet(); words(); }, '', `${t('remove')} ${w}`)) : [t('dictNone')])); $('dictsave').disabled = !set.dict.length; $('unignore').disabled = !doc.ignored.length;
 }
 $('declcopy').onclick = () => copy(DECL(doc.ai)); $('unignore').onclick = () => { remember(); doc.ignored = []; hiddenNow = []; saveText(); merge(); };
-$('dictsave').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([set.dict.join('\n') + '\n'], { type: 'text/plain' })), download: 'runtut-kamus.txt' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell(t('dictSaved')); };
-$('dictfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || f.size > 2e6) return f && tell(t('bigFile')); const w = plain(await f.arrayBuffer()).split(/\r?\n/).map(x => x.trim()).filter(x => /^[\p{L}\p{M}'’-]{2,60}$/u.test(x)); set.dict = [...new Set(set.dict.concat(w))].slice(0, 20000); saveSet(); words(); };
+$('dictsave').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([set.dict.join('\n') + '\n'], { type: 'text/plain' })), download: 'runtut-kamus.txt' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell(t('dictSaved')); $('dictmsg').textContent = t('dictSaved'); };
+$('dictfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || f.size > 2e6) return f && tell(t('bigFile')); const w = plain(await f.arrayBuffer()).split(/\r?\n/).map(x => x.trim()).filter(x => /^[\p{L}\p{M}'’-]{2,60}$/u.test(x)); set.dict = [...new Set(set.dict.concat(w))].slice(0, 20000); saveSet(); words(); $('dictmsg').textContent = t('dictGot', { n: w.length }); };
 $('keep').onchange = e => { set.keep = e.target.checked; saveSet(); if (set.keep) saveText(); else { write(K.text, null); write(K.prev, null); } notices(); };
 let wipeAt = 0; $('wipe').onclick = () => {
   if (Date.now() - wipeAt > 6000) { wipeAt = Date.now(); $('wipe').textContent = t('wipeSure'); setTimeout(() => { $('wipe').textContent = t('wipe'); }, 6000); return; }
-  wipeAt = 0; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
+  wipeAt = 0; if (set.deep) deepSet(); Object.assign(set, { field: 'general', dialect: 'us', style: false, keep: !FILE, keepSeen: false, trialSeen: false }); $('dialect').value = 'us'; $('field').value = 'general'; $('keep').checked = set.keep; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
 
 /* ---------- settings and tabs ---------- */
 function tab(k) { for (const x of TABS) { $('t-' + x).ariaSelected = String(x === k); $('t-' + x).tabIndex = x === k ? 0 : -1; $('p-' + x).hidden = x !== k; } if (k === 'ai') preview(); }

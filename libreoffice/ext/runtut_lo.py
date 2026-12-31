@@ -81,12 +81,10 @@ def entry_of(doc, own, long):
     e = G['ids'].get(doc)
     if e and any(e is x for x in G['docs']):
         return e
-    for e in reversed(G['docs']):
-        if own in e['keys']:
-            if long:
-                G['ids'][doc] = e
-            return e
-    return None
+    fits = [e for e in G['docs'] if own in e['keys']]
+    if fits and long and len(fits) == 1:                             # two versions of a manuscript share paragraphs: wait for one that only this version has
+        G['ids'][doc] = fits[0]
+    return fits[-1] if fits else None
 
 
 def whole(doc, text, own):
@@ -307,6 +305,12 @@ class Menu(unohelper.Base, XJobExecutor, XServiceInfo):
             out.append(tr('redline'))
         self.box('\n\n'.join(out + [tr('limits')]))
 
+    def open_documents(self):
+        it = self.make('com.sun.star.frame.Desktop').getComponents().createEnumeration(); out = set()
+        while it.hasMoreElements():
+            d = it.nextElement(); out.add(getattr(d, 'RuntimeUID', None))
+        return out
+
     def redlines(self, doc):
         try:
             return bool(doc.getPropertyValue('RecordChanges')) or doc.getRedlines().createEnumeration().hasMoreElements()
@@ -335,8 +339,11 @@ class Menu(unohelper.Base, XJobExecutor, XServiceInfo):
     def finish(self, a, ps, bar, uid, red):
         try:
             bar.end()
-        except Exception:                                            # the document was closed in the meantime
+        except Exception:
             pass
+        alive = self.open_documents()
+        if uid not in alive:                                         # the document was closed in the meantime
+            return
         if not a:
             self.box(tr('failed')); return
         keys = [G['key'](x[0]) for x in ps]; found = [(n, i) for n, i in enumerate(a['issues']) if i]
@@ -344,7 +351,8 @@ class Menu(unohelper.Base, XJobExecutor, XServiceInfo):
         s = G['set']; n = sum(1 for l in a['issues'] for i in l if i['rule'] not in s['ignored'] and (i['sev'] > 1 or s['style']))
         new['last'] = tr('done', w=a['words'], n=len(ps), t=time.strftime('%H.%M' if G['ui'] else '%H:%M'))
         with LOCK:
-            G['ids'] = {k: new if e['uid'] == uid else e for k, e in G['ids'].items()}; G['docs'] = [e for e in G['docs'] if e['uid'] != uid][-19:] + [new]
+            G['ids'].clear()                                         # every document is recognized anew from its paragraphs, which are all asked for again below
+            G['docs'] = [e for e in G['docs'] if e['uid'] != uid and e['uid'] in alive][-19:] + [new]
         again()
         self.box('\n\n'.join([new['last'], tr('found', n=n) if n else tr('nofound')] + ([tr('skipped', n=a['long'])] if a['long'] else []) + ([tr('redline')] if red else []) + [tr('again')]))
 
