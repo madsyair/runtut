@@ -34,7 +34,7 @@ export function mask(text, latex) {
   add(/`[^`\n]+`/g, 'X');
   kill.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   let out = '', map = [], i = 0;
-  const copy = to => { while (i < to) { out += text[i]; map.push(i++); } };
+  const copy = to => { while (i < to) { out += /[\u00a0\u2007\u202f]/.test(text[i]) ? ' ' : text[i]; map.push(i++); } };      // a no-break space is a space to the rules
   for (let [a, b, r] of kill) {
     if (a < i) continue;
     copy(a);
@@ -44,6 +44,15 @@ export function mask(text, latex) {
   }
   copy(text.length); map.push(text.length);
   return { text: out, map };
+}
+
+// Quoted speech and quotations in clean text: they keep the words and the spelling of their source.
+export function quotations(text) {
+  const out = [], put = re => { for (const m of text.matchAll(re)) out.push([m.index, m.index + m[0].length]); };
+  if (((text.match(/"/g) || []).length % 2) === 0) put(/"[^"]+"/g);
+  put(/“[^”]+”/g);
+  for (const m of text.matchAll(/(?<![\p{L}\p{N}])(?:‘(?!\d)[^‘\n]{1,600}?’(?![\p{L}])|'\p{L}(?:[^'\n]|'(?=\p{L})){0,600}'(?!\p{L}))/gu)) if (/ .* /.test(m[0])) out.push([m.index, m.index + m[0].length]);      // ‘speech of an informant’, not ’90s
+  return out;
 }
 
 // Span in clean text -> span in the original, or null when it crosses hidden material.

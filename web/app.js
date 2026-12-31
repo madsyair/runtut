@@ -24,14 +24,15 @@ const K = { set: 'runtut-set', text: 'runtut-text', prev: 'runtut-prev' };
 const set = { field: 'general', dialect: 'us', lang: /^id/i.test(navigator.language) ? 'id' : 'en', dict: [], style: false, keep: !FILE, keepSeen: false, deep: false, trialSeen: false };
 const doc = { text: SAMPLE, sample: true, ai: 0, ignored: [] };
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-let foreign = false, full = false, prev = null;
+let foreign = false, full = false, prev = null, followed = false, wiped = false;      // followed: this tab only shows what another tab writes; wiped: everything was deleted in another tab
 function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
-const saveSet = () => write(K.set, set);
+let stored = {}; const mark = () => { stored = Object.fromEntries(Object.entries(set).map(([k, v]) => [k, JSON.stringify(v)])); };
+function saveSet() { const s = read(K.set), out = s && typeof s === 'object' && !Array.isArray(s) ? s : {}; for (const k in set) if (!(k in out) || JSON.stringify(set[k]) !== stored[k]) out[k] = set[k]; mark(); return write(K.set, out); }      // only what changed here: another tab may have other settings
 function saveText() { if (!set.keep || foreign || doc.sample) return; const was = full; full = !write(K.text, doc); if (was !== full) notices(); }
 function adopt(into, from) { if (from && typeof from === 'object') for (const k in into) if (typeof from[k] === typeof into[k] && Array.isArray(from[k]) === Array.isArray(into[k])) into[k] = from[k]; }
 const strings = a => a.filter(x => typeof x === 'string');
 function load() {
-  adopt(set, read(K.set)); if (!Object.hasOwn(FIELDS, set.field)) set.field = 'general'; if (!Object.hasOwn(T, set.lang)) set.lang = 'en'; if (!['us', 'gb', INDONESIAN && 'id'].includes(set.dialect)) set.dialect = 'us'; set.dict = strings(set.dict);
+  adopt(set, read(K.set)); if (!Object.hasOwn(FIELDS, set.field)) set.field = 'general'; if (!Object.hasOwn(T, set.lang)) set.lang = 'en'; if (!['us', 'gb', INDONESIAN && 'id'].includes(set.dialect)) set.dialect = 'us'; set.dict = strings(set.dict); mark();
   adopt(doc, read(K.text)); doc.ignored = strings(doc.ignored); if (doc.sample) doc.text = sampleText(); const p = read(K.prev); if (p && typeof p.text === 'string') doc.sample || !doc.text.trim() ? prev = p : write(K.prev, null);      // a new text is there: the earlier one goes
   const old = read('runtut1'); if (!prev && old && typeof old.text === 'string' && old.text.trim()) prev = { text: old.text, ai: 0, fresh: true };      // a draft kept by the first version
 }
@@ -164,7 +165,8 @@ addEventListener('scroll', jump, { passive: true });
 /* ---------- notices above the text ---------- */
 function notices() {
   const N = [], add = (msg, ...b) => N.push(el('p', { className: 'notice' }, el('span', {}, msg), ...b));
-  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); setText(typeof o?.text === 'string' ? o.text : '', 0); notices(); }));
+  if (foreign) add(t('nTab'), button(t('nTabMine'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string' && o.text.trim() && !o.sample) keepPrev({ text: o.text, ai: o.ai || 0, fresh: true }); saveText(); notices(); }), button(t('nTabTheirs'), () => { foreign = false; const o = read(K.text); if (typeof o?.text === 'string') setText(o.text, 0); notices(); }));
+  if (wiped) add(t('nWiped'), button(t('ok'), () => { wiped = false; notices(); }));
   if (full) add(t('nFull'));
   if (doc.sample) add(t('nSample'), button(t('nSampleGo'), () => { setText('', 0); text.focus(); }));
   if (prev && (!text.value.trim() || prev.fresh)) add(t(set.keep ? 'nCleared' : 'nClearedOpen'), button(t('nClearedGo'), () => { const p = prev; keepPrev(null); setText(p.text, 0); doc.ai = p.ai || 0; saveText(); notices(); summary(); }));
@@ -179,7 +181,7 @@ function keepPrev(p) { prev = p; write('runtut1', null); if (set.keep) write(K.p
 /* ---------- editing with one history for typing and for suggestions ---------- */
 let past = [], future = [], typedAt = 0, room = 0;
 const snap = () => ({ text: doc.text, ai: doc.ai, ignored: doc.ignored, sample: doc.sample, at: text.selectionStart });
-function remember() { past.push(snap()); future = []; room = past.reduce((n, h) => n + h.text.length, 0); while (past.length > 200 || (room > 4e7 && past.length > 1)) room -= past.shift().text.length; typedAt = 0; }
+function remember() { followed = false; past.push(snap()); future = []; room = past.reduce((n, h) => n + h.text.length, 0); while (past.length > 200 || (room > 4e7 && past.length > 1)) room -= past.shift().text.length; typedAt = 0; }
 function show(v, a, b = a) { const y = scrollY; moveFor(text.value, v); text.value = doc.text = v; if (a != null) text.setSelectionRange(a, b); scrollTo(0, y); }
 function setText(v, a, b = a) { if (!doc.sample && doc.text.trim().length > 40 && (!v.trim() || v.length && !v.includes(doc.text.slice(0, 30)) && Math.abs(v.length - doc.text.length) > 40)) keepPrev({ text: doc.text, ai: doc.ai, fresh: true }); remember(); if (!v.trim()) { doc.ai = 0; doc.ignored = []; } show(v, a, b); doc.sample = false; touched = !!v.trim(); if (!v.trim()) checked = v; saveText(); merge(); notices(); later(); }
 function travel(from, to) { const h = from.pop(); if (!h) return; to.push(snap()); closePop(); show(h.text, h.at); doc.ai = h.ai; doc.ignored = h.ignored; doc.sample = h.sample; typedAt = 0; saveText(); if (doc.sample && set.keep) write(K.text, null); merge(); notices(); later(); }
@@ -196,7 +198,7 @@ async function addWord(w) { if (!set.dict.includes(w)) set.dict.push(w); saveSet
 async function words() { summary(); if (worker && state !== 'load') { await call('words', { words: set.dict }); check(); } }
 text.addEventListener('input', () => {
   const now = Date.now(); if (now - typedAt > 1000 || !past.length) remember(); typedAt = now; future = [];
-  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; touched = true; if (prev && v.trim().length > 40) keepPrev(null);
+  const v = text.value; moveFor(doc.text, v); doc.text = v; doc.sample = false; followed = false; touched = true; if (prev && v.trim().length > 40) keepPrev(null);
   closePop(); if (!v.trim()) checked = v; merge(); notices(); saveText(); later();
 });
 text.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); e.inputType === 'historyUndo' ? undo() : redo(); } });
@@ -222,8 +224,9 @@ $('file').onchange = async e => {
   try { const v = await readFile(f, set.dialect === 'id' ? 'Catatan kaki' : 'Footnotes'); closePop(); checked = null; setText(v, 0); doc.ai = 0; saveText(); summary(); $('aiout').replaceChildren(); tell(t('opened', { f: f.name })); } catch (e) { tell(t(e.message === 'pdf' ? 'pdfFile' : e.message === 'big' ? 'bigFile' : 'badFile')); }
 };
 addEventListener('storage', e => {
-  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; $('keep').checked = o.keep; notices(); } } }
-  if (e.key === K.text) { const o = read(K.text); if (!o || o.text === doc.text) return; if (doc.sample && !o.sample && typeof o.text === 'string') { doc.text = text.value = o.text; doc.ai = o.ai || 0; doc.ignored = strings(Array.isArray(o.ignored) ? o.ignored : []); doc.sample = false; checked = null; rules = []; model = []; past = []; future = []; closePop(); merge(); notices(); check(); return; } foreign = true; notices(); }      // this tab still shows the sample: take over the draft
+  if (e.key === K.set && e.newValue === null) { set.keep = false; $('keep').checked = false; set.dict = []; prev = null; foreign = full = false; mark(); words(); wiped = !doc.sample && !!text.value.trim(); notices(); return; }      // deleted in another tab: nothing is written back from here
+  if (e.key === K.set) { const o = read(K.set); if (o && Array.isArray(o.dict)) { set.dict = strings(o.dict); words(); if (typeof o.keep === 'boolean' && o.keep !== set.keep) { set.keep = o.keep; wiped = false; $('keep').checked = o.keep; notices(); } } }
+  if (e.key === K.text) { const o = read(K.text); if (!o || o.text === doc.text) return; if ((doc.sample || followed) && !o.sample && typeof o.text === 'string') { doc.text = text.value = o.text; doc.ai = o.ai || 0; doc.ignored = strings(Array.isArray(o.ignored) ? o.ignored : []); doc.sample = false; followed = true; checked = null; rules = []; model = []; past = []; future = []; closePop(); merge(); notices(); check(); return; } foreign = true; notices(); }      // this tab still shows the sample: take over the draft
 });
 
 /* ---------- deep check ---------- */
@@ -294,17 +297,17 @@ const DECL = n => set.dialect === 'id' ? `Selama penyusunan naskah ini, penulis 
   : `During the preparation of this work, the author(s) used Claude (Anthropic) through Runtut to improve the language and readability of ${n} passage${n > 1 ? 's' : ''}. After using this tool, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.`;
 function summary() {
   const nf = new Intl.NumberFormat(set.lang), s = stats;
-  $('stats').replaceChildren(...(s ? [['words', nf.format(s.words)], ['sents', nf.format(s.sents)], ['avg', nf.format(Math.round(s.avg * 10) / 10)], ['passive', Math.round(s.passive * 100) + '%'], ['long', nf.format(s.long)]] : []).flatMap(([k, v]) => [el('dt', {}, t(k)), el('dd', {}, v)]));
+  $('stats').replaceChildren(...(s ? [['words', nf.format(s.words)], ['sents', nf.format(s.sents)], ['avg', nf.format(Math.round(s.avg * 10) / 10)], ['passive', Math.round(s.passive * 100) + '%'], ['long', nf.format(s.long)], ['refs', nf.format(s.refs || 0)]] : []).flatMap(([k, v]) => [el('dt', {}, t(k)), el('dd', {}, v)]));
   for (const x of [$('declWhy'), $('declWhy').previousElementSibling]) x.hidden = OFF && !doc.ai; $('declWhy').textContent = doc.ai ? t('declSome', { n: doc.ai }) : t('declNone'); $('decl').textContent = doc.ai ? DECL(doc.ai) : ''; $('declcopy').hidden = !doc.ai;
   $('dictlist').replaceChildren(...(set.dict.length ? set.dict.map(w => button(w + ' ×', () => { set.dict = set.dict.filter(x => x !== w); saveSet(); words(); }, '', `${t('remove')} ${w}`)) : [t('dictNone')])); $('dictsave').disabled = !set.dict.length; $('unignore').disabled = !doc.ignored.length;
 }
 $('declcopy').onclick = () => copy(DECL(doc.ai)); $('unignore').onclick = () => { remember(); doc.ignored = []; hiddenNow = []; saveText(); merge(); };
 $('dictsave').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([set.dict.join('\n') + '\n'], { type: 'text/plain' })), download: 'runtut-kamus.txt' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); tell(t('dictSaved')); $('dictmsg').textContent = t('dictSaved'); };
 $('dictfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || f.size > 2e6) return f && tell(t('bigFile')); const w = plain(await f.arrayBuffer()).split(/\r?\n/).map(x => x.trim()).filter(x => /^[\p{L}\p{M}'’-]{2,60}$/u.test(x)); set.dict = [...new Set(set.dict.concat(w))].slice(0, 20000); saveSet(); words(); $('dictmsg').textContent = t('dictGot', { n: w.length }); };
-$('keep').onchange = e => { set.keep = e.target.checked; saveSet(); if (set.keep) saveText(); else { write(K.text, null); write(K.prev, null); } notices(); };
+$('keep').onchange = e => { set.keep = e.target.checked; saveSet(); if (set.keep) saveText(); else { write(K.text, null); write(K.prev, null); write('runtut1', null); } notices(); };
 let wipeAt = 0; $('wipe').onclick = () => {
   if (Date.now() - wipeAt > 6000) { wipeAt = Date.now(); $('wipe').textContent = t('wipeSure'); setTimeout(() => { $('wipe').textContent = t('wipe'); }, 6000); return; }
-  wipeAt = 0; if (set.deep) deepSet(); Object.assign(set, { field: 'general', dialect: 'us', style: false, keep: !FILE, keepSeen: false, trialSeen: false }); $('dialect').value = 'us'; $('field').value = 'general'; $('keep').checked = set.keep; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
+  wipeAt = 0; if (set.deep) deepSet(); Object.assign(set, { field: 'general', dialect: 'us', style: false, keep: !FILE, keepSeen: false, trialSeen: false }); $('dialect').value = 'us'; $('field').value = 'general'; $('keep').checked = set.keep; for (const k of [...Object.values(K), 'runtut1']) write(k, null); Object.assign(doc, { text: '', sample: false, ai: 0, ignored: [] }); set.dict = []; mark(); foreign = full = followed = wiped = false; prev = null; past = []; future = []; rules = []; model = []; hiddenNow = []; stats = null; text.value = ''; checked = ''; $('aiout').replaceChildren(); $('wipe').textContent = t('wipe'); closePop(); merge(); notices(); if (worker && state !== 'load') { call('words', { words: [] }); check(); } tell(t('wiped')); $('wipemsg').textContent = t('wiped'); };
 
 /* ---------- settings and tabs ---------- */
 function tab(k) { for (const x of TABS) { $('t-' + x).ariaSelected = String(x === k); $('t-' + x).tabIndex = x === k ? 0 : -1; $('p-' + x).hidden = x !== k; } if (k === 'ai') preview(); }

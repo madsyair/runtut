@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 4, 31 Desember 2026, sesudah putaran 3 agen pemeriksa)
+# Rancangan add-in LibreOffice dan Word (draf 5, 31 Desember 2026, sesudah putaran 4 agen pemeriksa: tidak ada temuan berat pada rancangan ini)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -39,15 +39,32 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | C# → panel | `setelan` | isi `setelan.json`; juga sesudah setiap perubahan, ke semua panel |
    | C# → panel | `keadaan` | keadaan dokumen (tabel di bawah), jumlah paragraf yang berubah sejak pemeriksaan |
    | panel → C# | `periksa`, `batal` | run |
-   | C# → panel | `mulai` | run, jumlah paragraf |
+   | C# → panel | `mulai` | run, jumlah paragraf, ragam ejaan yang dipakai |
    | C# → panel | `paragraf` | run, id, id sebelumnya, hash, teks bersih, jenis (isi, tabel, catatan), ragam |
-   | C# → panel | `selesai` | run, ragam terbanyak, jumlah yang dilewati per alasan |
+   | C# → panel | `selesai` | run, lengkap atau dibatalkan, ragam terbanyak, jumlah yang dilewati per alasan |
    | C# → panel | `berubah` | run, id, hash baru, teks baru, atau hilang; `baru` untuk paragraf tambahan dengan id sebelumnya |
    | panel → C# | `pilih` | permintaan, run, id, hash, awal, akhir |
    | panel → C# | `ganti` | permintaan, run, id, hash, awal, akhir, teks lama, teks baru |
    | panel → C# | `tandaiInggris` | permintaan, ragam, lingkup (pilihan atau seluruh dokumen) |
    | panel → C# | `tambahKata`, `hapusKata`, `abaikanAturan`, `pulihkanAturan`, `ubahSetelan` | permintaan, satu perubahan |
    | C# → panel | `jawab` | permintaan, berhasil, atau kode alasan |
+
+   **Nomor run** diberikan oleh C#; `siap` membuat semua run sebelumnya tidak berlaku. `batal` dijawab dengan `selesai` bertanda dibatalkan: panel menulis "Berhenti sesudah 120 dari 640 paragraf" dan pemeriksaan tingkat dokumen tidak dijalankan. Pesan paling besar 64 KB, kata kamus 2 sampai 60 huruf, kamus paling banyak 20.000 kata.
+
+   **Ragam ejaan**: pilihan penulis di panel didahulukan. Tanpa pilihan, C# mula-mula membaca `LanguageID` saja (paling banyak 200 paragraf; untuk paragraf campuran, bahasa terbanyak dari potongannya) dan mengirim ragamnya di `mulai`. Bila ragam terbanyak di `selesai` berbeda, panel menawarkan "Periksa lagi dengan ejaan British", tidak berganti sendiri.
+
+   | Kode alasan | Teks di panel |
+   |---|---|
+   | `berubah` | Bagian ini sudah berubah. Paragrafnya diperiksa lagi. |
+   | `revisi` | Terima atau tolak perubahan terlacak di sini dahulu. |
+   | `field` | Bagian ini memuat sitasi atau rumus. Ubah sendiri di Word. |
+   | `terkunci` | Bagian ini dikunci di Word. |
+   | `terlalu-panjang` | Saran ini terlalu panjang untuk diganti otomatis. |
+   | `mesin-gagal` | Pemeriksa berhenti. (tombol "Coba lagi"; sesudah tiga kali gagal: "Tutup dan buka lagi panel ini.") |
+
+   **Kontrol isi**: isi kontrol teks (biasa dan berformat) dibaca seperti teks lain, batasnya dihitung sebagai letak tanpa teks. Kontrol milik Mendeley (dikenali dari tag) dibaca, tetapi tidak diganti. Kontrol tanggal, pilihan, centang, dan gambar menjadi tanda pengganti. Penggantian ditolak bila `LockContents` menyala atau perubahan melewati batas kontrol. Ini berlaku di atas aturan umum di nomor 6.
+
+   **Teks tersembunyi**: diperlakukan seperti teks yang dihapus, dan disebut dalam jumlah yang dilewati. `TextRetrievalMode` disetel tegas pada salinan `Range`; tiap potongan diperiksa bahwa teks pada letak itu sama, bila tidak, potongan dipecah atau paragrafnya dilewati dan dihitung.
 
    Pesan dengan run lama dibuang di kedua sisi. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
 
@@ -82,4 +99,4 @@ Tulis ulang dengan Claude; Word untuk Mac dan Word di web (panel add-in di sana 
 
 ## Syarat lulus
 
-Tiap paragraf memberi hasil yang sama dengan mesin yang dipakai halaman untuk paragraf itu, dan pemeriksaan tingkat dokumen memberi temuan yang sama seperti LibreOffice; paragraf biasa dijawab di bawah 100 ms; dokumen 10.000 kata tidak membekukan pengolah kata; naskah tidak pernah ditulis ke berkas atau log (diuji dengan mencari kalimat penanda di folder data); mematikan paksa mesin tidak mengganggu pengolah kata; memasang dan mencopot bersih.
+Tiap paragraf memberi hasil yang sama dengan mesin yang dipakai halaman untuk paragraf itu, dan pemeriksaan tingkat dokumen memberi temuan yang sama seperti LibreOffice; paragraf biasa dijawab di bawah 100 ms; dokumen 10.000 kata tidak membekukan pengolah kata; proses tampilan panel dimatikan paksa sesudah memeriksa paragraf penanda, lalu paragraf itu tidak ditemukan di `%LOCALAPPDATA%\Runtut`; naskah tidak pernah ditulis ke berkas atau log (diuji dengan mencari kalimat penanda di folder data); mematikan paksa mesin tidak mengganggu pengolah kata; memasang dan mencopot bersih.

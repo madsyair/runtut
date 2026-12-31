@@ -84,6 +84,10 @@ def entry_of(doc, own, long):
     fits = [e for e in G['docs'] if own in e['keys']]
     if fits and long and len(fits) == 1:                             # two versions of a manuscript share paragraphs: wait for one that only this version has
         G['ids'][doc] = fits[0]
+        if len(G['docs']) > 1:                                       # paragraphs answered before this one was seen: ask for them once more
+            t = threading.Timer(.5, again); t.daemon = True; t.start()
+    if len(fits) > 1 and any((e['extra'].get(own, []), own in e['refs'], e['terms']) != (fits[-1]['extra'].get(own, []), own in fits[-1]['refs'], fits[-1]['terms']) for e in fits):
+        return None                                                  # the versions differ here, and this document is not known yet
     return fits[-1] if fits else None
 
 
