@@ -1,4 +1,4 @@
-# Rancangan "Susun ulang" di Runtut (draf 4, sudah dibuat di versi 0.5.0; draf 3, 31 Desember 2026, sesudah putaran 4 agen pemeriksa: tidak ada temuan berat pada rancangan ini)
+# Rancangan "Susun ulang" di Runtut (draf 5, 31 Desember 2026, dibuat di versi 0.5.1, sesudah putaran 5 agen pemeriksa)
 
 Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring.
 
@@ -63,6 +63,10 @@ Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf k
 
 ## 4. Menerima tempelan dari AI
 
+**Asas (baru sejak draf 5).** Daftar kata tidak pernah lengkap: di putaran 5 beberapa pemeriksa menemukan perubahan makna yang lewat tanpa tanda. Karena itu setiap jawaban yang berbeda dari naskah asal selalu menampilkan **semua** kata yang hilang, semua kata baru, setiap angka dan sitasi yang kata di sampingnya berubah (sebelum → sesudah), kalimat yang hampir hilang, dan urutan kata yang berubah. Tombol "Pakai di naskah" baru hidup setelah penulis mencentang "Setiap perubahan sudah saya baca". Tidak ada lagi pesan "tidak menemukan perubahan". Daftar kata tetap dipakai untuk menolak yang jelas salah dan untuk mengurutkan yang perlu dilihat lebih dulu. Nomor 6, 7, dan 9 di bawah dibaca dengan asas ini.
+
+Tambahan yang ditolak: satuan, tanda (− < > ± % $), dan batas ("or more" menjadi "or fewer") di samping angka; "associated with" menjadi kata kerja akibat (reduced, improved, …); lawan kata berawalan (consistent/inconsistent) dan positive/negative; "rarely", "hardly", "little" yang hilang; bilangan dalam aksara lain (½, １２); alamat baru; kode pemformatan; huruf dari abjad lain. Permintaan perbaikan hanya memuat kode, tidak pernah nilainya. Nilai dikunci bersama satuan dan pangkatnya (2.4 × 10⁻³ s⁻¹, 2.5-fold, 6°12′30″ S).
+
 1. Bila seluruh tempelan sama dengan permintaan: "Ini permintaannya, bukan jawabannya." Selain itu, teks permintaan yang ikut tertempel dibuang. Lalu diambil pasangan lengkap `BEGIN K7QX` … `END K7QX` **terakhir**. Hanya ada `BEGIN`: ambil semua sesudahnya, buang penutupnya, dan selalu sorot "Jawaban ini mungkin terpotong. Bandingkan kalimat terakhirnya." Tidak ada keduanya: seluruh tempelan, dikurangi pagar kode, tanda tebal `**`, baris pembuka yang berakhir ":", dan penutup seperti "Let me know …". Yang dibuang ditampilkan ("Tidak dipakai: …"). Dua pasangan yang isinya berbeda, setelah permintaan dibuang: pakai yang terakhir dan katakan.
 2. Keadaan lain: tempelan kosong = tombol Periksa mati; lebih dari 20.000 karakter = "Terlalu panjang. Tempel jawabannya saja."; jawaban yang jauh lebih panjang daripada bagian asli ditolak.
 3. Kurung penanda dicocokkan longgar (⟦K7QX-N1⟧, [[K7QX-N1]], [K7QX-N1], 【K7QX-N1】, K7QX-N1); kode, huruf, dan nomornya harus tepat. Kode permintaan lain yang masih diingat: "Ini jawaban untuk bagian lain, yang diawali '…'."; yang tidak diingat: "Ini jawaban untuk permintaan sebelumnya."
@@ -76,7 +80,7 @@ Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf k
    Penukaran tidak disebut "pasti dikenali" di mana pun sebelum diukur (bagian 7).
 7. **Disorot** (dapat dipakai setelah penulis menandai "Sudah saya baca"): kepastian turun, kata kerja temuan yang berubah dari lampau ke kini ("preferred" menjadi "prefer"), arah, kelompok, verba pelaporan, "such as" menjadi "namely", keterangan yang hilang, nama baru, panjang berubah lebih dari 40%, dan setiap bagian dengan dua sitasi atau lebih: "Periksa apakah tiap sitasi masih mendukung pernyataan yang sama."
 8. Sesudah dipulihkan, hasil akhir dibandingkan dengan naskah asal sekali lagi dan diperiksa oleh mesin Runtut biasa.
-9. Tidak ada yang ditandai: "Runtut tidak menemukan perubahan pada angka, sitasi, kutipan, dan istilah, atau pada kata seperti not, most, some, may, dan show yang dikenalinya. Peran yang tertukar dan makna yang bergeser halus tidak dapat dikenali. Baca sendiri sebelum memakainya."
+9. Jawaban yang sama persis dengan naskah asal: "Teks ini sama dengan teks Anda. Tidak ada yang berubah." Tanpa tombol pakai.
 
 Padanan yang tidak dihitung sebagai perubahan: "unless" = "except when" = "if … not"; "do not" = "does not" = "fail to"; "insignificant" = "not significant"; "no X" = "not any X" = "did not … X"; "not until" = "only after"; "two" = "both" hanya setelah "the/these/those/its/their"; "not only … but also" bukan negasi; bilangan di dalam kata majemuk (two-way, one-third) tidak dihitung.
 
@@ -129,6 +133,6 @@ Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 kara
 - Uji peramban: tidak ada permintaan jaringan; satu Urungkan mengembalikan teks; pilihan ketiga dan keempat di langkah 2 tidak pernah menghasilkan permintaan; mengubah paragraf lain saat menunggu; memuat ulang halaman saat menunggu.
 - Label "percobaan" tetap terpasang sampai ada penilaian dua orang penilai dan satu pemutus.
 
-## 8. Hasil ukur (versi 0.5.0, `node eval/lock.mjs test`)
+## 8. Hasil ukur (versi 0.5.1, `node eval/lock.mjs test`)
 
-Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.510 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 12 disorot, dan 27 bersih; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.
+Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.516 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 24 disorot, dan 15 hanya menampilkan daftar kata yang berubah; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.
