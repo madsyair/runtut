@@ -1,4 +1,4 @@
-# Rancangan "Susun ulang" di Runtut (draf 5, 31 Desember 2026, dibuat di versi 0.5.1, sesudah putaran 5 agen pemeriksa)
+# Rancangan "Susun ulang" di Runtut (draf 6, 31 Desember 2026, dibuat di versi 0.5.2, sesudah putaran 6 agen pemeriksa)
 
 Dasar: rancangan parafrase v4.2 dan keputusan pemilik: untuk ChatGPT, Gemini, DeepSeek, Claude, Copilot, dan layanan lain dipakai **salin-tempel saja**. Runtut tetap luring: tanpa masuk akun, kunci API, atau panggilan jaringan. Hanya naskah bahasa Inggris. Tahap pertama hanya di halaman luring.
 
@@ -24,7 +24,7 @@ Di bawah tabel: "Kutipan panjang dan ucapan partisipan jangan disusun ulang."
 **Langkah 3b, "Minta bantuan AI pilihan saya"** (dua pilihan pertama): tujuan "Lebih jelas" (bawaan) atau "Lebih ringkas". Sebelum tombol Salin:
 
 > Periksa dulu apakah jurnal dan rekan penulis Anda mengizinkan bantuan AI.
-> Teks ini keluar dari komputer Anda ketika Anda menempelkannya di layanan AI. Angka yang ditulis dengan angka, sitasi, alamat, dan kutipan lebih dari dua kata sudah diganti kode seperti ⟦K7QX-N2⟧; Runtut mengembalikannya nanti. Bilangan dengan huruf, kutipan pendek, nama orang, tempat, lembaga, dan temuan Anda tetap terbaca. Layanan itu dapat menyimpan teks ini atau memakainya untuk melatih model. Jangan pakai untuk naskah rahasia, naskah orang lain yang Anda telaah, atau data partisipan.
+> Teks ini keluar dari komputer Anda ketika Anda menempelkannya di layanan AI. Angka yang ditulis dengan angka, sitasi, alamat, dan kutipan lebih dari dua kata sudah diganti kode seperti ⟦K7QX-N2⟧; Runtut mengembalikannya nanti. Bilangan dengan huruf, kode seperti ID7734, kutipan pendek, nama orang, tempat, lembaga, dan temuan Anda tetap terbaca. Layanan itu dapat menyimpan teks ini atau memakainya untuk melatih model. Jangan pakai untuk naskah rahasia, naskah orang lain yang Anda telaah, atau data partisipan.
 
 Kotak instruksi dapat disunting; paragraf berkode di bawahnya hanya dapat dibaca. Yang disalin persis sama dengan yang tampak. Setelah "Salin", bagian aslinya tetap terlihat di atas kotak tempel dan tertulis: "Jangan tutup halaman ini sebelum jawabannya ditempel. Kodenya hanya bisa dipulihkan di sini." Bila "Simpan naskah di peramban ini" aktif, permintaan yang terbuka ikut disimpan dan dihapus setelah dipakai atau dibatalkan.
 
@@ -32,9 +32,13 @@ Kotak instruksi dapat disunting; paragraf berkode di bawahnya hanya dapat dibaca
 
 **Langkah 5, hasil.** Beda kata ditampilkan dengan tandanya. "Pakai di naskah" mengganti bagian itu sebagai satu langkah Urungkan. Letak bagian itu ikut digeser pada setiap suntingan dan Urungkan. Bila teks di sana tidak sama lagi, bagian aslinya dicari di seluruh naskah: tepat satu tempat = dipakai; tidak ada atau lebih dari satu = tombol mati dan tertulis "Bagian ini sudah berubah di naskah. Salin hasilnya sendiri atau mulai lagi."
 
-Keadaan: belum memilih; memilih asal; menyusun; menunggu jawaban; ditolak; perlu dibaca; siap; sudah dipakai; bagian berubah. Permintaan yang menunggu ikut ditanyakan ketika halaman akan ditutup. Paling banyak satu permintaan terbuka; memulai yang baru menawarkan "Batalkan yang lama".
+Keadaan: belum memilih; memilih asal; menyusun; menunggu jawaban; ditolak; perlu dibaca; siap; sudah dipakai; bagian berubah. Permintaan yang menunggu ikut ditanyakan ketika halaman akan ditutup. Paling banyak satu permintaan terbuka per tab; "Batal" bertanya dahulu sebelum tulisan atau permintaan dibuang.
 
-Di samping "Pakai di naskah" ada "Simpan catatan untuk jurnal" (bagian 5).
+**Penyimpanan dan dua tab.** Bila "Simpan naskah" aktif, permintaan yang menunggu dan tulisan sendiri disimpan di kunci terpisah (`runtut-req`), menurut kode permintaan, paling banyak sepuluh. Tiap tab hanya mengubah permintaannya sendiri. Mengosongkan naskah atau membuka berkas tidak menghapusnya; hanya "Pakai", "Batal", "Hapus semua", dan mematikan penyimpanan yang menghapusnya. Tab yang sedang menyusun ulang tidak mengikuti naskah tab lain, tetapi memberi tahu bahwa naskah di sana berbeda.
+
+Sesudah dipakai, panel menulis bahwa bagiannya sudah diganti, dengan tombol "Urungkan" dan "Lihat di naskah". Kode permintaan yang tertempel di naskah, bukan di panel, disebut di atas naskah.
+
+Di samping "Pakai di naskah" ada "Simpan catatan untuk jurnal" (bagian 5). Pada tulisan sendiri sesudah permintaan disalin ada "Kembali ke jawaban AI", dan bila penulis mengaku memakai kalimat AI, layanan dan versinya ditanyakan juga.
 
 Tidak ada pemrosesan massal, "terima semua", skor kemiripan, skor AI, atau tujuan "lebih berbeda"/"humanize".
 
@@ -48,7 +52,7 @@ Tidak ada pemrosesan massal, "terima semua", skor kemiripan, skor AI, atau tujua
 | sitasi naratif | A | "Smith (2020)", \citet{…}, \textcite{…}, @kunci di luar kurung, serta [3] dan \cite{…} yang mengikuti kata depan atau "as" ("as shown in [3]") atau menjadi subjek; di permintaan disebut tunggal atau jamak |
 | angka | N | angka beserta satuan, tanda, dan pembanding: "p < 0.05", "12.5%", "−0.42", "5 mg", "n = 40", rentang. Bilangan dengan huruf ("two", "twelve") tidak dikunci, tetapi dibandingkan |
 | rumus | F | $…$, \[…\], perintah LaTeX, [MATH] |
-| kutipan | Q | teks di dalam "…", “…”, ‘…’, '…', «…» yang lebih dari dua kata |
+| kutipan | Q | teks di dalam "…", “…”, ”…”, „…“, ‘…’, '…', «…», ‹…›, ``…'', \enquote{…}, atau lingkungan quote yang lebih dari dua kata. Bila kutipan panjang masih terbaca, panel memperingatkan |
 | lain | L | URL, DOI, alamat surel, "Table 2", "Figure 1a", "Equation (3)" |
 
 - Teks penulis yang bentuknya mirip penanda ([[N2]], ⟦N2⟧) tetap teks biasa: hanya penanda dengan kode permintaan yang dibaca, dan kode itu dipilih yang tidak ada di bagian itu.
@@ -63,9 +67,9 @@ Bahasa Inggris, pendek, sama untuk semua layanan: tugas (sunting satu paragraf k
 
 ## 4. Menerima tempelan dari AI
 
-**Asas (baru sejak draf 5).** Daftar kata tidak pernah lengkap: di putaran 5 beberapa pemeriksa menemukan perubahan makna yang lewat tanpa tanda. Karena itu setiap jawaban yang berbeda dari naskah asal selalu menampilkan **semua** kata yang hilang, semua kata baru, setiap angka dan sitasi yang kata di sampingnya berubah (sebelum → sesudah), kalimat yang hampir hilang, dan urutan kata yang berubah. Tombol "Pakai di naskah" baru hidup setelah penulis mencentang "Setiap perubahan sudah saya baca". Tidak ada lagi pesan "tidak menemukan perubahan". Daftar kata tetap dipakai untuk menolak yang jelas salah dan untuk mengurutkan yang perlu dilihat lebih dulu. Nomor 6, 7, dan 9 di bawah dibaca dengan asas ini.
+**Asas (baru sejak draf 5).** Daftar kata tidak pernah lengkap: di putaran 5 beberapa pemeriksa menemukan perubahan makna yang lewat tanpa tanda. Karena itu setiap jawaban yang berbeda dari naskah asal selalu menampilkan **semua** kata yang hilang, semua kata baru, setiap angka dan sitasi yang kata di sampingnya berubah (sebelum → sesudah), kalimat yang hampir hilang, dan urutan kata yang berubah. Sejak draf 6 kata dibandingkan persis (high/highest, developing/developed, mM/MM), kata kecil (a, the, by, to) ditulis di baris sendiri, dan ditandai pula: tingkat, pelaku dan penderita kalimat pasif, serta "or" yang menjadi "and". Tombol "Pakai di naskah" baru hidup setelah penulis mencentang "Setiap perubahan sudah saya baca". Tidak ada lagi pesan "tidak menemukan perubahan". Daftar kata tetap dipakai untuk menolak yang jelas salah dan untuk mengurutkan yang perlu dilihat lebih dulu. Nomor 6, 7, dan 9 di bawah dibaca dengan asas ini.
 
-Tambahan yang ditolak: satuan, tanda (− < > ± % $), dan batas ("or more" menjadi "or fewer") di samping angka; "associated with" menjadi kata kerja akibat (reduced, improved, …); lawan kata berawalan (consistent/inconsistent) dan positive/negative; "rarely", "hardly", "little" yang hilang; bilangan dalam aksara lain (½, １２); alamat baru; kode pemformatan; huruf dari abjad lain. Permintaan perbaikan hanya memuat kode, tidak pernah nilainya. Nilai dikunci bersama satuan dan pangkatnya (2.4 × 10⁻³ s⁻¹, 2.5-fold, 6°12′30″ S).
+Tambahan yang ditolak: satuan, tanda (− < > ± % $), dan batas ("or more" menjadi "or fewer") di samping angka; "associated with" menjadi kata kerja akibat (reduced, improved, …); lawan kata berawalan (consistent/inconsistent) dan positive/negative; "rarely", "hardly", "little" yang hilang; bilangan dalam aksara lain (½, １２); alamat baru; kode pemformatan; huruf dari abjad lain. Dua angka yang menyatu (12 dan 450 menjadi 12,450) dan kurung kode palsu juga ditolak. Permintaan perbaikan hanya memuat kode, tidak pernah nilainya. Nilai dikunci bersama satuan dan pangkatnya (2.4 × 10⁻³ s⁻¹, 2.5-fold, 6°12′30″ S).
 
 1. Bila seluruh tempelan sama dengan permintaan: "Ini permintaannya, bukan jawabannya." Selain itu, teks permintaan yang ikut tertempel dibuang. Lalu diambil pasangan lengkap `BEGIN K7QX` … `END K7QX` **terakhir**. Hanya ada `BEGIN`: ambil semua sesudahnya, buang penutupnya, dan selalu sorot "Jawaban ini mungkin terpotong. Bandingkan kalimat terakhirnya." Tidak ada keduanya: seluruh tempelan, dikurangi pagar kode, tanda tebal `**`, baris pembuka yang berakhir ":", dan penutup seperti "Let me know …". Yang dibuang ditampilkan ("Tidak dipakai: …"). Dua pasangan yang isinya berbeda, setelah permintaan dibuang: pakai yang terakhir dan katakan.
 2. Keadaan lain: tempelan kosong = tombol Periksa mati; lebih dari 20.000 karakter = "Terlalu panjang. Tempel jawabannya saja."; jawaban yang jauh lebih panjang daripada bagian asli ditolak.
@@ -116,7 +120,7 @@ Tombol sesudahnya sama untuk semua:
 
 Saat "Pakai di naskah", Runtut menanyakan layanan dan versi modelnya (diingat untuk permintaan berikutnya). Yang dicatat bersama naskah: layanan, versi, tanggal, tujuan, dan judul bagian; tidak ada teks. Catatan ikut Urungkan. Tab Ringkasan menyusun draf pernyataan dari catatan itu, dapat dikoreksi penulis (termasuk pemakaian di luar Runtut), dan mengatakan: letak pernyataan berbeda per jurnal (metode, ucapan terima kasih, atau surat pengantar); AI tidak pernah dicantumkan sebagai penulis. Draf itu memuat kalimat "The authors reviewed and edited the output and take full responsibility for the content", dengan catatan "Pertahankan hanya bila benar", dan di atasnya jumlah "n permintaan disalin, m tercatat dipakai". Bila penulis menyalin hasil dari Runtut tanpa "Pakai di naskah", Runtut menanyakan "Apakah hasil ini Anda pakai?".
 
-Tempat catatan: bersama naskah bila "Simpan naskah di peramban ini" aktif; bila tidak, hanya selama halaman terbuka, dengan tulisan "Catatan ini hanya mencakup pemakaian sejak halaman ini dibuka. Salin pernyataannya sebelum menutup." dan pertanyaan saat halaman ditutup. Catatannya menjadi bagian dari naskah tersimpan (`runtut-text`), jadi ikut dihapus oleh "Hapus semua" dan ketika penyimpanan dimatikan, di semua tab.
+Tempat catatan: bersama naskah bila "Simpan naskah di peramban ini" aktif; bila tidak, hanya selama halaman terbuka, dengan tulisan "Catatan ini hanya mencakup pemakaian sejak halaman ini dibuka. Salin pernyataannya sebelum menutup." dan pertanyaan saat halaman ditutup. Catatan pemakaian menjadi bagian dari naskah tersimpan (`runtut-text`), jadi ikut dihapus oleh "Hapus semua" dan ketika penyimpanan dimatikan, di semua tab.
 
 Berkas berisi permintaan, jawaban, dan hasil akhir hanya dibuat bila penulis menekan "Simpan catatan untuk jurnal" di langkah 5. Di sampingnya tertulis: "Sesudah halaman ditutup, permintaan dan jawabannya tidak dapat diambil lagi."
 
@@ -133,6 +137,6 @@ Tempelan adalah teks asing: hanya ditampilkan sebagai teks, dibatasi 20.000 kara
 - Uji peramban: tidak ada permintaan jaringan; satu Urungkan mengembalikan teks; pilihan ketiga dan keempat di langkah 2 tidak pernah menghasilkan permintaan; mengubah paragraf lain saat menunggu; memuat ulang halaman saat menunggu.
 - Label "percobaan" tetap terpasang sampai ada penilaian dua orang penilai dan satu pemutus.
 
-## 8. Hasil ukur (versi 0.5.1, `node eval/lock.mjs test`)
+## 8. Hasil ukur (versi 0.5.2, `node eval/lock.mjs test`)
 
-Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.516 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 24 disorot, dan 15 hanya menampilkan daftar kata yang berubah; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.
+Naskah TETRA yang tidak dipakai menyusun aturan. Dari 1.516 perubahan buatan, 0 lewat tanpa tanda; dari 304 penukaran dua nilai, 276 ditolak dan 28 disorot. Perubahan itu dibuat dari jenis yang memang ada di daftar kata, jadi angka ini bukan bukti bahwa semua pergeseran makna dikenali. "Sebab untuk hubungan" tidak punya contoh di naskah uji ini. Dari 47 paragraf yang disunting editor profesional, 8 ditolak (17%), 30 disorot, dan 9 hanya menampilkan daftar kata yang berubah; sasaran 8 dari 300 **tidak tercapai**. Penolakan yang keliru dapat diatasi penulis dengan menyunting jawaban di kotaknya.

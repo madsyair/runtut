@@ -16,7 +16,7 @@ function tidy(text, notes, fields) {
   const gaps = [...out.matchAll(/(?<![.!?:]) {2,}(?=\S)|(?<=\S) (?=[.,;)])/g)].map(m => [m.index, m.index + m[0].length]);      // a formula set in the line leaves nothing but its spaces
   at.push(text.length); return { out, at, ok: i => !gaps.some(([a, b]) => i.start <= b && i.end >= a) };
 }
-const REF = /^(?:\[\d+\]|\d+[.)])?\s*(?:[A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+)?,? (?:[A-Z]\.|[A-Z]{1,3}\b)|[^.]{3,120}\. \((?:19|20)\d\d).{0,400}\b(?:19|20)\d\d[a-z]?\b/u, REF2 = /doi|https?:|\bpp?\. ?\d|\d ?\(\d+\)|\d+[–-]\d+|\bPress\b|\bvol\b|\bPenerbit\b/i;
+const REF = /^(?:\[\d+\]|\d+[.)])?\s*(?!(?:The|This|These|In|A|An|Table|Figure|Class|Our|We|It|For|As|At|On|By|From|Between|During|All|Each|Both|Section|Chapter|Grade|Model|Group|Type|Phase)\s)(?:[A-Z][\p{L}’'-]+(?: [A-Z][\p{L}’'-]+)?,? (?:[A-Z]\.|[A-Z]{1,3}\b)|[^.]{3,120}\. \((?:19|20)\d\d).{0,400}\b(?:19|20)\d\d[a-z]?\b/u, REF2 = /doi|https?:|\bpp?\. ?\d|\d ?\(\d+\)|\d+[–-]\d+|\bPress\b|\bvol\b|\bPenerbit\b/i;
 export const reference = t => REF.test(t) && REF2.test(t);
 const back = (i, at) => { const start = at[i.start], end = i.end > i.start ? at[i.end - 1] + 1 : at[i.end]; return { a: start, b: end, rule: i.rule, cat: i.cat, sev: i.sev, fix: i.fix.slice(0, 5), word: !!i.word, info: !!i.info, en: i.en, idn: i.idn }; };
 async function setDialect(d) { if (d === dialect) return; dialect = d; await linter.setDialect(d === 'gb' ? 1 : 0); await eng.init(); eng.clear(); }

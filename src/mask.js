@@ -23,6 +23,7 @@ export function mask(text, latex) {
     add(/~/g, ' ');
     add(/\n/g, ' ');
   }
+  add(/\u00ad/g, '\u00ad');      // a soft hyphen: dropped below
   add(RUN, 'X');
   if (latex) add(/(?<!\\)\$[^$\n]+?\$/g, 'X');
   else for (const m of text.matchAll(/(?<![\\\p{L}\p{N}$])\$(?![\s$])[^$\n]{0,400}?(?<!\s)\$(?![\d$])/gu)) if (!/^\$\d[\d.,]*\s?(?:\p{L}|[,;.)] )/u.test(m[0]) || !/\p{L}{3,} \p{L}{2,}/u.test(m[0])) kill.push([m.index, m.index + m[0].length, 'X']);      // $x + y$, not “$5 … $3”
@@ -39,6 +40,7 @@ export function mask(text, latex) {
     if (a < i) continue;
     copy(a);
     if (r === '' && out.endsWith(' ') && /[\s.,;:)]/.test(text[b] ?? ' ')) { out = out.slice(0, -1); map.pop(); }
+    if (r === '\u00ad') { i = b; continue; }
     for (const c of r) { out += c; map.push(-1); }
     i = b;
   }

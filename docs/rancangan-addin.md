@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 6, 31 Desember 2026, sesudah putaran 5 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 7, 31 Desember 2026, sesudah putaran 6 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -40,8 +40,11 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | C# → panel | `kamus` | bagian ke-n dari m, paling banyak 1.000 kata; hanya saat panel siap |
    | C# → panel | `kataBerubah` | satu kata, ditambah atau dihapus; ke semua panel |
    | C# → panel | `keadaan` | keadaan dokumen (tabel di bawah), jumlah paragraf yang berubah sejak pemeriksaan |
-   | panel → C# | `periksa`, `batal` | run |
-   | C# → panel | `mulai` | run, jumlah paragraf, ragam ejaan yang dipakai |
+   | panel → C# | `periksa` | nomor permintaan; dijawab `mulai` dengan nomor itu dan run |
+   | panel → C# | `batal` | run |
+   | panel → C# | `keWord` | pindahkan fokus ke jendela dokumen |
+   | C# → panel | `perintah` | `periksa` atau `fokus` (dari pita atau tombol pintas); panel menjawab dengan `periksa` miliknya sendiri |
+   | C# → panel | `mulai` | permintaan, run, jumlah paragraf, ragam ejaan yang dipakai |
    | C# → panel | `paragraf` | run, id, id sebelumnya, hash, teks bersih, jenis (isi, tabel, catatan), ragam |
    | C# → panel | `selesai` | run, lengkap atau dibatalkan, ragam terbanyak, jumlah yang dilewati per alasan |
    | C# → panel | `berubah` | run, id, hash baru, teks baru, atau hilang; `baru` untuk paragraf tambahan dengan id sebelumnya |
@@ -61,6 +64,11 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | `revisi` | Terima atau tolak perubahan terlacak di sini dahulu. |
    | `field` | Bagian ini memuat sitasi atau rumus. Ubah sendiri di Word. |
    | `terkunci` | Bagian ini dikunci di Word. Buka kuncinya dahulu (tab Developer). |
+   | `hanya-baca` | Naskah ini tidak bisa diubah dari sini. |
+   | `sibuk` | Tutup dialog yang terbuka di Word, lalu coba lagi. |
+   | `tanpa-dokumen` | Buka dokumen dahulu. |
+   | `tidak-tersimpan` | Setelan ini tidak dapat disimpan di komputer ini. |
+   | `gagal` | Word tidak dapat melakukan ini. Tidak ada yang berubah. (hanya sesudah paragrafnya dibaca ulang dan memang sama) |
    | `terlalu-panjang` | Saran ini terlalu panjang untuk diganti otomatis. |
    | `kamus-penuh` | Kamus Anda sudah berisi 20.000 kata. Hapus sebagian dahulu. |
 
@@ -78,7 +86,6 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | Protected View | Word membuka berkas ini dalam Tampilan Terproteksi. Klik "Enable Editing" di Word, lalu periksa lagi. | Periksa lagi |
    | hanya baca, terkunci, atau ditandai final | Naskah bisa diperiksa, tetapi tidak bisa diubah dari sini. | Pilih tetap ada, Ganti mati |
    | Word sedang menampilkan dialog | Tutup dialog yang terbuka di Word. (setelah dicoba ulang selama 2 detik) | Coba lagi |
-   | kontrol isi terkunci | Bagian ini dikunci di Word. Ubah sendiri di naskah. | |
 
    C# menolak `ganti` bila hash tidak cocok, posisi di luar paragraf, teks lama tidak sama dengan isi dokumen, teks baru lebih dari 300 karakter atau memuat karakter kendali. Jadi panel yang keliru tidak dapat merusak dokumen.
 5. **Bahasa.** Ragam diambil dari bahasa pemeriksaan paragraf terbanyak (`LanguageID`), dan dapat diganti di panel. Paragraf yang tidak bertanda bahasa Inggris **tetap diperiksa** bila mesin mengenali isinya sebagai bahasa Inggris; yang dikenali sebagai bahasa lain dilewati dan dihitung. Tombol "Tandai sebagai bahasa Inggris" mengubah tanda bahasa pilihan atau seluruh dokumen dalam satu langkah Urungkan, setelah bertanya.
