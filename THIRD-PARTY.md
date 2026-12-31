@@ -8,6 +8,7 @@ The MIT licence of Runtut covers its own code. These parts keep their own licenc
 | [dictionary-en](https://github.com/wooorm/dictionaries) (SCOWL) | 4 | MIT and BSD | second English word list |
 | [nspell](https://github.com/wooorm/nspell), is-buffer | 2, 2 | MIT | reads the word list |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | 1.31.1 | MIT | runs the small language model |
+| [Node.js](https://nodejs.org) | 26.15.1 | MIT and others | runs the checker inside the LibreOffice extension; its licence text is in `licences.txt` of the extension |
 | [T5-efficient-tiny grammar correction](https://huggingface.co/visheratin/t5-efficient-tiny-grammar-correction) by visheratin | | MIT | optional deep check (`model/`) |
 | [Instrument Sans](https://github.com/Instrument/instrument-sans), [STIX Two Text](https://github.com/stipub/stixfonts) (`@fontsource`) | 5 | SIL OFL 1.1 | fonts, built into the page |
 | Indonesian word list `data/id/kamus/kata.txt` | | LGPL-3.0 | Indonesian checker (switched off in the page); source and history in `data/id/kamus/SUMBER.md` |

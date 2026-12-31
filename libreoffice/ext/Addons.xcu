@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Addons" oor:package="org.openoffice.Office">
+  <node oor:name="AddonUI"><node oor:name="OfficeMenuBar"><node oor:name="id.runtut.menu" oor:op="replace">
+    <prop oor:name="Title" oor:type="xs:string"><value>Runtut</value></prop>
+    <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+    <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+    <node oor:name="Submenu">
+      <node oor:name="m1" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string"><value>service:id.runtut.Menu?periksa</value></prop>
+        <prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Check whole document</value><value xml:lang="id">Periksa seluruh dokumen</value></prop>
+        <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+      </node>
+      <node oor:name="m2" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string"><value>service:id.runtut.Menu?bahasa</value></prop>
+        <prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Mark text as English</value><value xml:lang="id">Tandai teks sebagai bahasa Inggris</value></prop>
+        <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+      </node>
+      <node oor:name="m3" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string"><value>service:id.runtut.Menu?status</value></prop>
+        <prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Status…</value><value xml:lang="id">Status…</value></prop>
+        <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+      </node>
+      <node oor:name="m4" oor:op="replace">
+        <prop oor:name="URL" oor:type="xs:string"><value>service:id.runtut.Menu?setelan</value></prop>
+        <prop oor:name="Title" oor:type="xs:string"><value xml:lang="en">Settings…</value><value xml:lang="id">Setelan…</value></prop>
+        <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+      </node>
+    </node>
+  </node></node></node>
+</oor:component-data>

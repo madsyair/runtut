@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="id.runtut.libreoffice"/>
+  <version value="@VERSION@"/>
+  <platform value="@PLATFORM@"/>
+  <dependencies><l:LibreOffice-minimal-version xmlns:l="http://libreoffice.org/extensions/description/2011" value="7.4" l:name="LibreOffice 7.4"/></dependencies>
+  <display-name><name lang="en">Runtut, checker for academic English</name><name lang="id">Runtut, pemeriksa bahasa Inggris akademik</name></display-name>
+  <publisher><name xlink:href="https://github.com/madsyair/runtut" lang="en">Achmad Syahrul Choir</name></publisher>
+</description>

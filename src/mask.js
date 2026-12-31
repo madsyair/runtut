@@ -3,8 +3,8 @@
 const CITE_YEAR = /\((?:(?:see|e\.g\.,?|cf\.|for example,?|i\.e\.,?)\s+)?[^()]*?\b(?:1[89]|20)\d\d[a-z]?(?:[^()]*?)\)/g;
 const NUM_CITE = /\s?\[\d+(?:\s?[,;–-]\s?\d+)*\]/g;
 const MD_CITE = /\s?\[@[^\]]+\]/g;
-const URL_RE = /\b(?:https?:\/\/|www\.|doi:\s?|10\.\d{4,}\/)\S+[^\s.,;)]|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|edu|gov|int|io|id|uk|de|nl|au|jp)\b(?:\/\S*[^\s.,;)])?|\b[\w-]+\.(?:csv|xlsx?|docx?|pdf|txt|tex|bib|py|R|ipynb|sav|dta|json|xml|html|zip|png|jpe?g)\b/g;
-const RUN = /\S{300,}/g;                          // sequences and other endless strings crash the grammar checker
+const URL_RE = /\b(?:https?:\/\/|www\.|doi:\s?|10\.\d{4,}\/)\S+[^\s.,;)]|(?<![\w-])[\w-]{1,63}(?:\.[\w-]{1,63}){0,6}\.(?:com|org|net|edu|gov|int|io|id|uk|de|nl|au|jp)\b(?:\/\S*[^\s.,;)])?|(?<![\w-])[\w-]{1,80}\.(?:csv|xlsx?|docx?|pdf|txt|tex|bib|py|R|ipynb|sav|dta|json|xml|html|zip|png|jpe?g)\b/g;
+const RUN = /\S{300,}|(?:[^\p{L}\s]{1,12}[ \t]){20,}/gu;                          // endless strings and long rows of figures or signs are slow or crash the grammar checker
 const ENV = /\\begin\{(equation|align|alignat|gather|multline|eqnarray|displaymath|table|tabular|figure|verbatim|Verbatim|lstlisting|minted|algorithm|algorithmic|tikzpicture|thebibliography)(\*?)\}[\s\S]*?(?:\\end\{\1\2\}|$)/g;
 
 export const isLatex = s => /\\(?:documentclass|begin\{|section\*?\{|cite[a-z]*\{|ref\{|textbf\{|emph\{)/.test(s);

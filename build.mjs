@@ -1,7 +1,7 @@
 // node build.mjs [--offline]: the online page in dist/online, the copy that opens from the disk in dist/offline/Runtut
 import * as esbuild from 'esbuild'; import fs from 'fs';
 const out = 'dist/online', N = 'node_modules/', M = process.env.MODEL || 'model/', F = N + '@fontsource/';
-fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+fs.rmSync(out, { recursive: true, force: true }); fs.rmSync('dist/offline', { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 const common = { bundle: true, format: 'iife', logLevel: 'error', target: 'es2022' };
 await esbuild.build({ ...common, entryPoints: ['src/worker.js'], outfile: out + '/worker.js', define: { 'import.meta.url': '"https://local.invalid/"' }, external: ['node:*', 'module', 'fs', 'path', 'worker_threads'] });
 fs.renameSync(out + '/worker.js', out + '/worker.txt');

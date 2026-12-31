@@ -13,7 +13,7 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids.filter(x => x != null)); return e;
 }
 const button = (label, click, cls = '', name) => el('button', { className: 'btn ' + cls, click: e => { e.stopPropagation(); click(e); }, ...(name ? { ariaLabel: name } : {}) }, label);
-const CATS = ['usage', 'notation', 'tone', 'uniformity', 'terms'], TABS = ['sug', 'phr', 'ai', 'sum'];
+const CATS = ['usage', 'notation', 'tone', 'uniformity', 'terms'], OFF = !!window.RUNTUT_OFFLINE, TABS = OFF ? ['sug', 'phr', 'sum'] : ['sug', 'phr', 'ai', 'sum'];      // the offline copy has nothing that needs a connection
 // Indonesian checking did not pass its gate (docs/uji-bahasa-indonesia.md), so the page offers English only.
 const INDONESIAN = false;
 const FILE = location.protocol === 'file:', text = $('text');
@@ -286,7 +286,7 @@ const DECL = n => set.dialect === 'id' ? `Selama penyusunan naskah ini, penulis 
 function summary() {
   const nf = new Intl.NumberFormat(set.lang), s = stats;
   $('stats').replaceChildren(...(s ? [['words', nf.format(s.words)], ['sents', nf.format(s.sents)], ['avg', nf.format(Math.round(s.avg * 10) / 10)], ['passive', Math.round(s.passive * 100) + '%'], ['long', nf.format(s.long)]] : []).flatMap(([k, v]) => [el('dt', {}, t(k)), el('dd', {}, v)]));
-  $('declWhy').textContent = doc.ai ? t('declSome', { n: doc.ai }) : t('declNone'); $('decl').textContent = doc.ai ? DECL(doc.ai) : ''; $('declcopy').hidden = !doc.ai;
+  for (const x of [$('declWhy'), $('declWhy').previousElementSibling]) x.hidden = OFF && !doc.ai; $('declWhy').textContent = doc.ai ? t('declSome', { n: doc.ai }) : t('declNone'); $('decl').textContent = doc.ai ? DECL(doc.ai) : ''; $('declcopy').hidden = !doc.ai;
   $('dictlist').replaceChildren(...(set.dict.length ? set.dict.map(w => button(w + ' ×', () => { set.dict = set.dict.filter(x => x !== w); saveSet(); words(); }, '', `${t('remove')} ${w}`)) : [t('dictNone')])); $('dictsave').disabled = !set.dict.length; $('unignore').disabled = !doc.ignored.length;
 }
 $('declcopy').onclick = () => copy(DECL(doc.ai)); $('unignore').onclick = () => { remember(); doc.ignored = []; hiddenNow = []; saveText(); merge(); };
@@ -299,7 +299,8 @@ let wipeAt = 0; $('wipe').onclick = () => {
 
 /* ---------- settings and tabs ---------- */
 function tab(k) { for (const x of TABS) { $('t-' + x).ariaSelected = String(x === k); $('t-' + x).tabIndex = x === k ? 0 : -1; $('p-' + x).hidden = x !== k; } if (k === 'ai') preview(); }
-TABS.forEach((k, n) => { $('t-' + k).onclick = () => tab(k); $('t-' + k).onkeydown = e => { const to = { ArrowRight: n + 1, ArrowLeft: n + 3, Home: 0, End: 3 }[e.key]; if (to != null) { e.preventDefault(); const x = TABS[to % 4]; tab(x); $('t-' + x).focus(); } }; });
+TABS.forEach((k, n) => { $('t-' + k).onclick = () => tab(k); $('t-' + k).onkeydown = e => { const to = { ArrowRight: n + 1, ArrowLeft: n + TABS.length - 1, Home: 0, End: TABS.length - 1 }[e.key]; if (to != null) { e.preventDefault(); const x = TABS[to % TABS.length]; tab(x); $('t-' + x).focus(); } }; });
+if (OFF) { $('t-ai').hidden = true; document.querySelector('[data-t=privacyText]').dataset.t = 'privacyOff'; }
 function language() {
   document.documentElement.lang = set.lang; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); }); text.placeholder = t('empty'); text.lang = set.dialect === 'id' ? 'id' : 'en'; $('cats').ariaLabel = t('groups');
   $('field').replaceChildren(...Object.entries(FIELDS).map(([k, f]) => el('option', { value: k }, set.lang === 'id' ? f.idn : f.en))); $('field').value = set.field; $('styleBox').hidden = set.dialect !== 'id'; closePop(); phrases(); deepBox(deep === 'on' ? t('deepDone') : ''); notices(); draw(); preview(); status('');

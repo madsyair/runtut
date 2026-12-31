@@ -102,7 +102,7 @@ export class Engine {
     const freq = {}; for (const i of all) if (TYPO.has(i.rule)) freq[i.text.toLowerCase()] = (freq[i.text.toLowerCase()] || 0) + 1;
     let issues = all.filter(i => !TYPO.has(i.rule) || freq[i.text.toLowerCase()] < 3);
     const doc = documentChecks(text, cleaned, { refAt, refEnd, dialect: opts.dialect || 'us', latex, field, words: this.id?.rules });
-    issues = dedupe(issues.concat(doc.issues));
+    issues = dedupe(issues.concat(doc.issues.map(i => ({ ...i, doc: true }))));
     issues.forEach(i => i.key = i.rule + '|' + i.text + '|' + text.slice(Math.max(0, i.start - 12), i.end + 12));
     return { issues, stats: doc.stats, latex, refAt, refEnd, lang: langs.id > langs.en ? 'id' : langs.en ? 'en' : null };
   }
