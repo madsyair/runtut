@@ -1,6 +1,6 @@
 {
  "name": "runtut",
- "version": "0.5.5",
+ "version": "0.5.6",
  "private": true,
  "type": "module",
  "description": "Runtut: Usage, Notation, Tone, Uniformity, Terminology. A writing checker for academic manuscripts that runs on your own device.",

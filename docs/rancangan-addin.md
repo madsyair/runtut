@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 10, 1 Januari 2027, sesudah putaran 9 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 11, 1 Januari 2027, sesudah putaran 10 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -71,6 +71,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | `terproteksi` | Klik "Enable Editing" di Word dahulu. Runtut tidak membaca naskah di Protected View. |
    | `tidak-tersimpan` | Setelan ini tidak dapat disimpan di komputer ini. |
    | `run-lama` | (tidak ditampilkan) |
+   | `terlambat` | Word baru menjawab sekarang. Tidak ada yang diganti. |
    | `tidak-sah` | Saran ini tidak dapat dipasang otomatis. Ubah sendiri di Word. (teks baru memuat karakter kendali, atau pesannya tidak lolos pemeriksaan jenis dan ukuran; pesan tanpa nomor permintaan dibuang) |
    | `gagal` | Word tidak dapat melakukan ini. Tidak ada yang berubah. (hanya sesudah paragrafnya dibaca ulang dan memang sama) |
    | `terlalu-panjang` | Saran ini terlalu panjang untuk diganti otomatis. |
@@ -93,7 +94,19 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | `tandaiInggris` | Batasnya 60 detik, dengan tulisan "Masih menandai …"; sesudah itu seperti `periksa`. |
    | setelan, kamus, aturan | Panel memakai nilai lama sampai `setelan` atau `kataBerubah` berikutnya datang. |
 
-   C# mencatat jam terima setiap `ganti` dan tidak mengerjakannya bila sudah lebih dari 10 detik, jadi penggantian yang terlambat tidak terjadi diam-diam. `jawab` yang datang terlambat hanya memperbarui keadaan panel.
+   `ganti` membawa waktu kirim (jam komputer yang sama). C# membandingkannya dengan jamnya sendiri tepat sebelum mengganti; bila sudah lebih dari 10 detik, tidak ada yang diganti dan jawabannya `terlambat`. `jawab` yang datang terlambat hanya memperbarui keadaan panel. `mulai` yang terlambat diterima bila penulis belum menekan "Coba lagi"; setiap `mulai` yang diterima mengosongkan daftar saran lama.
+
+   Isi `setelan` dan `ubahSetelan`:
+
+   | Kunci | Nilai | Bawaan |
+   |---|---|---|
+   | `bidang` | salah satu kunci `src/fields.js` | `general` |
+   | `ragam` | kosong (ikut bahasa dokumen), `us`, `gb` | kosong; dokumen tanpa ragam yang dikenal dianggap `us` |
+   | `bahasaPanel` | `id`, `en` | bahasa tampilan Word |
+   | `aturanDiabaikan` | daftar nama aturan, paling banyak 200 | kosong |
+   | `versi` | 1 | 1 |
+
+   Kamus disimpan di berkas yang sama tetapi dikirim terpisah. Mengubah `bidang` atau `ragam` menandai daftar saran "Belum diperiksa" dan memulai pemeriksaan baru. Mesin selalu dipanggil dengan `latex: false`.
 
    Pesan `paragraf`, `selesai`, dan `berubah` dengan run lama dibuang oleh panel. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
 

@@ -91,7 +91,7 @@ export class Engine {
       if (rule === 'AnA' && cur === 'A' && /\S\s+$/.test(text.slice(0, a)) && !/[.!?:]["”’)]*\s+$/.test(text.slice(0, a))) continue;
       if (rule === 'AnA' && /^a$/i.test(cur) && YSOUND.test(text.slice(b).trimStart())) continue;
       if (rule === 'AnA') { const n = b + /^\s*/.exec(text.slice(b))[0].length; if (map[n] < 0 || /^[_(+]/.test(text.slice(b)) || /[+=(]$/.test(text.slice(0, a)) || /^\s+(?:honou?r|[^\p{L}\d]|[a-z](?![a-z]))/iu.test(text.slice(b)) || /\bsp\. $/.test(text.slice(0, a))) continue; }      // a formula, a symbol, a file name: read in ways that only the author knows
-      if (rule === 'PronounVerbAgreement') { const q = text.slice(0, a) + (/^\S+ /.exec(cur)?.[0] || ''), w = /(\S+)\s+$/.exec(q)?.[1] || ''; if (!/^(?:we|they|it|she|you|he)$/i.test(w) && w !== 'I') continue;      // type I errors, L_i has
+      if (rule === 'PronounVerbAgreement') { const q = text.slice(0, a) + (/^\S+ /.exec(cur)?.[0] || ''), w = /(\S+)\s+$/.exec(q)?.[1] || ''; if (!/^(?:we|they|it|she|you|he)$/i.test(w) && w !== 'I' || /\b(?:and|or) (?:he|she|it|I)\s+$/i.test(q)) continue;      // type I errors, L_i has
         if (/^(?:He|I)$/.test(w) && (!/(?:^|[.;!?] |\b(?:that|which|and|but|because|as|when|if|where|while),? )(?:He|I)\s+$/.test(q.slice(-14)) || w === 'I' && /^(?:is|was|gives|denotes)\b/.test(text.slice(q.length)))) continue; }      // He core, the current I is
       if (rule === 'RepeatedWords' && !/^(\p{Ll}{2,}) \1$/u.test(cur) || rule === 'RepeatedWords' && /^(?:mol|kg|mg|ml|cm|mm|ha|bp|ng|pg|km|ms|in|so|had|that|very|more|blah) /.test(cur) && !/^in in (?!vitro|vivo|situ)/.test(cur + text.slice(b, b + 6)) && !/^(?:had|that)/.test(cur)) continue;      // Riparia riparia, As as, mol mol-1
       if (rule === 'PluralDecades' && /[°′'’]\s?$/.test(text.slice(0, a))) continue;
@@ -112,7 +112,7 @@ export class Engine {
       if (rule === 'AnA' && cur === 'A') fix = fix.map(x => x === 'AN' ? 'An' : x);
       push(a, b, { rule, cat: KIND[kind] || 'usage', sev: kind === 'Spelling' || kind === 'Agreement' || kind === 'Grammar' ? 3 : 2, fix, en: l.message(), idn: KIND_ID[kind] || 'Periksa bagian ini.', src: 'harper', kind });
     }
-    const odd = []; for (const m of text.matchAll(/(?<![\p{L}\p{N}_@#\\'’])\p{L}[\p{L}\p{M}'’]*(?![\p{L}\p{M}\p{N}'’_@#\\])/gu)) { const w = m[0].replace(/['’]+$/, ''); if (!this.skipSpelling(w, text, m.index, field)) odd.push([w, m.index]); }
+    const odd = []; for (const m of text.matchAll(/(?<![\p{L}\p{N}_@#\\'’])\p{L}[\p{L}\p{M}'’]*(?![\p{L}\p{M}\p{N}'’_@#\\])/gu)) { const w = m[0].replace(/['’]+$/, ''); if (/^[A-Z]/.test(w) && map[m.index] >= 0 && /^,? ?(?:\((?:1[89]|20)\d\d|et al)/.test(src.slice(map[m.index] + w.length, map[m.index] + w.length + 9))) continue; if (!this.skipSpelling(w, text, m.index, field)) odd.push([w, m.index]); }      // Teh (2006) is an author
     await this.lookup(odd.map(x => x[0]).filter(w => !misspelt(w))); let sure = true;
     for (const [w, a] of odd) { const z = w.replace(/is(e|ed|es|ing|ations?)$/, 'iz$1'); if (z !== w && (this.known(z.toLowerCase()) || ACADEMIC.has(z.toLowerCase()))) { if (!this.gb) push(a, a + w.length, { rule: 'variant', cat: 'uniformity', sev: 2, fix: [z], en: 'The manuscript is set to American spelling.', idn: 'Naskah ini memakai ejaan Amerika.', src: 'runtut' }); continue; }
       const slip = misspelt(w), fix = slip ? [slip] : /-$/.test(text.slice(a, a + w.length + 1)) && /^- [a-z]/.test(text.slice(a + w.length)) ? null : this.spell.get(w); if (fix === null) continue; if (!fix) sure = false; if (!this.gb && SEEN_GB.has(w.replace(/['’]s$/, '').toLowerCase()) && (fix?.length || /our/.test(w))) { push(a, a + w.length, { rule: 'variant', cat: 'uniformity', sev: 2, fix: fix?.length ? fix : [w.replace(/our/, 'or')], en: 'The manuscript is set to American spelling.', idn: 'Naskah ini memakai ejaan Amerika.', src: 'runtut' }); continue; } push(a, a + w.length, { rule: 'SpellCheck', cat: 'usage', word: true, unsure: !fix || !!slip, sev: fix?.length ? 3 : 1, fix: fix || [], en: 'This word is not in the dictionary. Check its spelling, or add it to your dictionary if it is a term of your field.', idn: KIND_ID.Spelling, src: 'harper', kind: 'Spelling' }); }
@@ -129,7 +129,7 @@ export class Engine {
     const res = { issues: dedupe(out), clean: text, map }; this.cache.set(key, res); return res;
   }
   skipSpelling(w, text, a, field) {
-    if (misspelt(w) && (/^[a-z]/.test(w) || /(?:^|[.!?:] ["“(]?)$/.test(text.slice(0, a)))) return this.words.has(w.toLowerCase());
+    if (/^wether$/i.test(w) && /^ (?:sheep|lambs?|goats?|hogg)/i.test(text.slice(a + w.length))) return true; if (misspelt(w) && (/^[a-z]/.test(w) || /(?:^|[.!?:] ["“(]?)$/.test(text.slice(0, a)) && /^,? [a-z]/.test(text.slice(a + w.length)) && !/^,? (?:et al|and \p{Lu}|and (?:colleagues|co-?workers))/u.test(text.slice(a + w.length)) && !new RegExp(`[a-z,;(] ${w}\\b`).test(text))) return this.words.has(w.toLowerCase());
     if (TERMS.has(w.toLowerCase()) || VARIANTS.has(w.toLowerCase())) return true;
     if (this.words.has(w.toLowerCase()) || ACADEMIC.has(w.toLowerCase())) return true;
     { const l = w.replace(/['’]s$/, '').toLowerCase(); if (SEEN.has(l) || this.gb && SEEN_GB.has(l)) return true; }
@@ -150,7 +150,7 @@ export class Engine {
   }
   async check(source, opts = {}, alive = () => true) {
     // Text from a PDF has a line end after every line: there it counts as a space. The length stays the same, so every position does.
-    const text = source.replace(/(?<=[^\n]{40}[a-z,-])\n(?=[a-z][^\n]{25})|(?<=[^\n]{40}[a-z,-])\n(?=[a-z][^\n]*[.!?](?:\n|$))/g, ' ');
+    const text = joined(source, opts.latex ?? isLatex(source));
     const field = (Object.hasOwn(FIELDS, opts.field) ? FIELDS[opts.field] : FIELDS.general); const latex = opts.latex ?? isLatex(text); const lists = referenceLists(text), [refAt, refEnd] = lists.at(-1) || [-1, text.length]; let t0 = Date.now(), told = false;
     this.gb = opts.dialect === 'gb'; this.more = false; this.left = 200; const paras = paragraphs(text, latex); const all = []; const cleaned = []; const indo = opts.dialect === 'id' && this.id, langs = { id: 0, en: 0 };
     for (const p of paras) {
@@ -171,6 +171,13 @@ export class Engine {
 }
 const TYPO = new Set(['SpellCheck', 'ejaan']);
 // An unknown word used three times or more is a term, unless a known word is only one slip away ("seperate").
+function joined(s, latex) {
+  if (!s.includes('\n')) return s; const L = s.split('\n'); let out = L[0], last = L[0];
+  for (let i = 1; i < L.length; i++) { const x = L[i], m = /^[ \t]*(?=[a-z])/.exec(x), end = out.length - out.trimEnd().length; 
+    if (m && last.trim().length > 40 && /[a-z,-]\s*$/.test(last) && (x.trim().length > 25 || /[.!?]\s*$/.test(x)) && !(latex && /(?:^|[^\\])%/.test(last))) out = out.trimEnd() + ' ' + '\u00ad'.repeat(end + m[0].length) + x.slice(m[0].length);      // the soft hyphens hold the place and are dropped before the check
+    else out += '\n' + x; last = x; }
+  return out;
+}
 export function repeated(issues) {
   const n = new Map(); for (const i of issues) if (TYPO.has(i.rule)) { const w = i.text.toLowerCase(), o = n.get(w) || { n: 0, near: false }; o.n++; o.near ||= i.unsure || i.rule === 'SpellCheck' && w.length > 4 && i.text === w && i.fix.length > 0 && dist(w, i.fix[0]) < 2; n.set(w, o); }
   return new Set([...n].filter(([, o]) => o.n > 2 && !o.near).map(x => x[0]));
