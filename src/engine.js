@@ -141,7 +141,7 @@ export class Engine {
     if (/^[A-Z][a-z]{2,}$/.test(w) && after && LAT.test(after[1]) && !this.known(after[1])) return true;
     const start = /(?:^|[.!?:] ["“(]?)$/.test(text.slice(0, a));
     if (/^[A-Z]/.test(w) && !start) return true;                                              // names
-    if (/^[A-Z]/.test(w) && /^\s+(?:et al|and [A-Z]|\()/.test(text.slice(a + w.length))) return true;
+    if (/^[A-Z]/.test(w) && /^\s+(?:et al|and [A-Z]|\((?!see |cf|Table|Figure|Fig|Section))/.test(text.slice(a + w.length))) return true;
     const bare = w.replace(/['’]s$/, ''); if (/^[A-Z]/.test(w) && bare !== w && !this.known(bare) && !this.known(bare.toLowerCase())) return true;      // Tukey's test
     if (ACADEMIC.has(bare.toLowerCase())) return true;
     if (this.known(bare) || this.known(bare.toLowerCase())) return true;
@@ -172,10 +172,10 @@ export class Engine {
 const TYPO = new Set(['SpellCheck', 'ejaan']);
 // An unknown word used three times or more is a term, unless a known word is only one slip away ("seperate").
 // A capitalised word at the start of a sentence is the name of an author when a citation goes with it, when the same word stands with a capital inside a sentence, or when it opens an entry of the reference list.
-const CITED = /^(?:['’]s?)?(?:,? et al|,? (?:and|&) (?:\p{Lu}|(?:his |her |their )?(?:colleagues|co-?workers|co-?authors|associates|collaborators))|, \p{Lu}[\p{L}'’-]+(?:,| and | & )|,? ?[[(] ?(?:\d|see |e\.g))/u, SAYS = /^ (?:argue|propose|show|prove|suggest|introduce|claim|report|demonstrate|describe|define|note|observe|observ|develop|extend|conclude|find|found|write|wrote|call|assert|maintain|present|derive|establish|analy[sz]e|use|consider|discuss|examine|investigate|estimate|criticize|criticise|distinguish)(?:s|d|ed)?\b/;
+const CITED = /^(?:['’]s?)?(?:,? et al|,? (?:and|&) (?:\p{Lu}|(?:his |her |their )?(?:colleagues|co-?workers|co-?authors|associates|collaborators))|, \p{Lu}[\p{L}'’-]+(?:,| and | & )|,? ?[[(] ?\d)/u, SAYS = /^ (?:argue|propose|show|prove|suggest|introduce|claim|report|demonstrate|describe|define|note|observe|observ|develop|extend|conclude|find|found|write|wrote|call|assert|maintain|present|derive|establish|analy[sz]e|use|consider|discuss|examine|investigate|estimate|criticize|criticise|distinguish)(?:s|d|ed)?\b/;
 function surnames(s, issues) {
   const at = issues.filter(i => (i.rule === 'SpellCheck' || i.rule === 'variant') && /^\p{Lu}\p{Ll}/u.test(i.text)); if (!at.length) return issues; const drop = new Set();
-  for (const i of at) { const w = i.text.replace(/['’]s$/, ''), next = s.slice(i.start + w.length, i.start + w.length + 60); if (CITED.test(next) || new RegExp(`[\\p{Ll}\\d,;(&] \\(?${w}(?![\\p{L}])|(?:^|\\n)\\s*(?:\\[?\\d+[\\].]\\s*)?${w},? (?:\\p{Lu}\\.|\\p{Lu}{1,3}[,. ])`, 'u').test(s)) drop.add(i); else if (i.rule === 'SpellCheck' && SAYS.test(next) && !misspelt(w)) { i.fix = []; i.sev = 1; } }
+  for (const i of at) { const w = i.text.replace(/['’]s$/, ''), next = s.slice(i.start + w.length, i.start + w.length + 60); if (CITED.test(next) || new RegExp(`[\\p{Ll}\\d,;(&] \\(?${w}(?![\\p{L}])|(?:^|\\n)\\s*(?:\\[?\\d+[\\].]\\s*)?${w},? (?:\\p{Lu}\\.|\\p{Lu}{1,3}[,. ])`, 'u').test(s)) drop.add(i); else if (i.rule === 'SpellCheck' && !misspelt(w)) { if (/^[ -]\p{Lu}\p{Ll}/u.test(next)) drop.add(i); else if (w.length < 10 || SAYS.test(next)) { i.fix = []; i.sev = 1; } } }      // Sri Lanka; Suparman, Bakker
   return issues.filter(i => !drop.has(i));
 }
 function joined(s, latex) {
