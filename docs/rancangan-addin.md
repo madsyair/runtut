@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 9, 1 Januari 2027, sesudah putaran 8 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
+# Rancangan add-in LibreOffice dan Word (draf 10, 1 Januari 2027, sesudah putaran 9 agen pemeriksa: tidak ada temuan berat pada rancangan Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 
@@ -71,6 +71,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | `terproteksi` | Klik "Enable Editing" di Word dahulu. Runtut tidak membaca naskah di Protected View. |
    | `tidak-tersimpan` | Setelan ini tidak dapat disimpan di komputer ini. |
    | `run-lama` | (tidak ditampilkan) |
+   | `tidak-sah` | Saran ini tidak dapat dipasang otomatis. Ubah sendiri di Word. (teks baru memuat karakter kendali, atau pesannya tidak lolos pemeriksaan jenis dan ukuran; pesan tanpa nomor permintaan dibuang) |
    | `gagal` | Word tidak dapat melakukan ini. Tidak ada yang berubah. (hanya sesudah paragrafnya dibaca ulang dan memang sama) |
    | `terlalu-panjang` | Saran ini terlalu panjang untuk diganti otomatis. |
    | `kamus-penuh` | Kamus Anda sudah berisi 20.000 kata. Hapus sebagian dahulu. |
@@ -81,7 +82,18 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 
    **Teks tersembunyi**: diperlakukan seperti teks yang dihapus, dan disebut dalam jumlah yang dilewati. `TextRetrievalMode` disetel tegas pada salinan `Range`; tiap potongan diperiksa bahwa teks pada letak itu sama, bila tidak, potongan dipecah atau paragrafnya dilewati dan dihitung.
 
-   **Jawaban selalu ada.** Setiap pesan bernomor permintaan dijawab tepat satu kali: `periksa` dengan `mulai`, atau dengan `jawab` dan kode alasan (`tanpa-dokumen`, `terproteksi`, `sibuk`); pesan lain dengan `jawab`. `ganti` atau `pilih` dengan run lama dijawab `run-lama`; panel tidak menampilkannya, hanya melepas tombolnya. `berubah` selalu dikirim sebelum `jawab`, sehingga panel sudah memegang teks baru ketika tombolnya dilepas. Run yang dibatalkan tetap berlaku untuk `ganti` dan `pilih` sampai `mulai` berikutnya. Bila jawaban tidak datang dalam 10 detik, panel menulis "Word belum menjawab. Memeriksa paragrafnya …" dan mengirim `bacaUlang`. Jawabannya `berubah` (juga bila teksnya sama), lalu `jawab`. Bila teksnya masih sama, panel menulis teks `gagal`; bila sudah berubah, penggantian dianggap selesai. Tombol baru dilepas sesudah itu, atau sesudah 10 detik kedua dengan tulisan "Word tidak menjawab. Lihat naskahnya sebelum mencoba lagi." `jawab` yang datang terlambat hanya memperbarui keadaan panel dan tidak memicu penggantian kedua.
+   **Jawaban selalu ada.** Setiap pesan bernomor permintaan dijawab tepat satu kali: `periksa` dengan `mulai`, atau dengan `jawab` dan kode alasan (`tanpa-dokumen`, `terproteksi`, `sibuk`); pesan lain dengan `jawab`. `ganti` atau `pilih` dengan run lama dijawab `run-lama`; panel tidak menampilkannya, hanya melepas tombolnya. `berubah` selalu dikirim sebelum `jawab`, sehingga panel sudah memegang teks baru ketika tombolnya dilepas. Run yang dibatalkan tetap berlaku untuk `ganti` dan `pilih` sampai `mulai` berikutnya. Batas waktu berbeda per pesan:
+
+   | Pesan | Sesudah 10 detik tanpa jawaban |
+   |---|---|
+   | `ganti` | Panel menulis "Word belum menjawab. Memeriksa paragrafnya …" dan mengirim `bacaUlang`. Jawabannya `berubah` (juga bila teksnya sama), lalu `jawab`. Panel membandingkan teks itu dengan teks yang diharapkan: sama dengan hasil penggantian = selesai; sama dengan teks lama = `gagal`; selain itu = `berubah`, tanpa menyebut penggantiannya berhasil. |
+   | `pilih` | Tombolnya dilepas. Tidak ada pernyataan tentang isi dokumen. |
+   | `periksa` | "Word belum menjawab." dengan tombol "Coba lagi". `mulai` yang terlambat dari permintaan lama dijawab `batal`. |
+   | `bacaUlang` | "Word tidak menjawab. Lihat naskahnya sebelum mencoba lagi." |
+   | `tandaiInggris` | Batasnya 60 detik, dengan tulisan "Masih menandai …"; sesudah itu seperti `periksa`. |
+   | setelan, kamus, aturan | Panel memakai nilai lama sampai `setelan` atau `kataBerubah` berikutnya datang. |
+
+   C# mencatat jam terima setiap `ganti` dan tidak mengerjakannya bila sudah lebih dari 10 detik, jadi penggantian yang terlambat tidak terjadi diam-diam. `jawab` yang datang terlambat hanya memperbarui keadaan panel.
 
    Pesan `paragraf`, `selesai`, dan `berubah` dengan run lama dibuang oleh panel. Perubahan setelan dikirim satu per satu, jadi dua jendela tidak saling menimpa.
 
@@ -92,7 +104,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
    | hanya baca, terkunci, atau ditandai final | Naskah bisa diperiksa, tetapi tidak bisa diubah dari sini. | Pilih tetap ada, Ganti mati |
    | Word sedang menampilkan dialog | Tutup dialog yang terbuka di Word. (setelah dicoba ulang selama 2 detik) | Coba lagi |
 
-   C# menolak `ganti` bila hash tidak cocok, posisi di luar paragraf, teks lama tidak sama dengan isi dokumen, teks baru lebih dari 300 karakter atau memuat karakter kendali. Jadi panel yang keliru tidak dapat merusak dokumen.
+   C# menolak `ganti` bila hash tidak cocok atau posisi di luar paragraf (`berubah`), teks lama tidak sama dengan isi dokumen, teks baru lebih dari 300 karakter atau memuat karakter kendali. Jadi panel yang keliru tidak dapat merusak dokumen.
 5. **Bahasa.** Ragam diambil dari bahasa pemeriksaan paragraf terbanyak (`LanguageID`), dan dapat diganti di panel. Paragraf yang tidak bertanda bahasa Inggris **tetap diperiksa** bila mesin mengenali isinya sebagai bahasa Inggris; yang dikenali sebagai bahasa lain dilewati dan dihitung. Tombol "Tandai sebagai bahasa Inggris" mengubah tanda bahasa pilihan atau seluruh dokumen dalam satu langkah Urungkan, setelah bertanya.
 6. **Peta posisi.** Untuk tiap paragraf, C# membangun potongan teks beserta letaknya **relatif terhadap awal paragraf**. Untuk tiap paragraf C# memegang satu objek `Range`, yang ikut bergeser ketika dokumen disunting; letak mutlak dihitung saat dipakai. Bila `Range` kosong, terbelah, atau hash-nya berbeda, paragraf dicari lewat hash di sekitarnya; bila tidak ditemukan, statusnya "berubah, belum diperiksa". Beban memegang ribuan `Range` diukur pada langkah (b); bila lebih dari 1 detik untuk 2.000 paragraf, dipakai penanda per bagian. Persamaan, gambar, field, kontrol isi, dan tanda catatan menjadi satu tanda pengganti dengan posisinya sendiri: field yang tampak sebagai angka dibaca "1", sitasi (Zotero, Mendeley, EndNote) dibaca hasil teksnya, sisanya U+FFFC. Yang diperiksa: isi utama, tabel, catatan kaki, catatan akhir. Kotak teks, kepala halaman, dan teks terhapus dilewati dan disebutkan.
 7. **Track Changes.** Teks terhapus dibaca dari `Range.Revisions` dan dikeluarkan dari peta. Bila paragraf memuat lebih dari 200 revisi, paragraf dilewati dan dihitung.

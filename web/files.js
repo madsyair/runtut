@@ -1,8 +1,8 @@
 // Reads text out of .docx and plain text files, here on the device.
 const LIMIT = 6e7;                                          // unpacked size of one part, against zip bombs
 export async function readFile(f, note) {
-  const buf = await f.arrayBuffer(); const head = new TextDecoder('latin1').decode(new Uint8Array(buf, 0, Math.min(1024, buf.byteLength))); if (/%PDF-\d/.test(head)) throw Error('pdf'); if (/^\{\\rtf/.test(head)) throw Error('rtf'); const v = /\.docx$/i.test(f.name) ? await docx(buf, note) : plain(buf);
-  if (/[\0\x01-\x08\x0e-\x1f]/.test(v)) throw Error('binary'); if (v.length > 5e6) throw Error('big'); return v.replace(/\r\n?/g, '\n');
+  const buf = await f.arrayBuffer(); const head = new TextDecoder('latin1').decode(new Uint8Array(buf, 0, Math.min(1024, buf.byteLength))); if (/%PDF-\d/.test(head)) throw Error('pdf'); if (/^\{\\rtf/.test(head)) throw Error('rtf'); const v = /\.docx$/i.test(f.name) ? await docx(buf, note) : plain(buf).replace(/\x1e/g, '-').replace(/[\x1f\x01-\x08]/g, x => x === '\x1f' ? '' : x);
+  if (!v.trim()) throw Error('blank'); if (/[\0\x01-\x08\x0e-\x1f]/.test(v)) throw Error('binary'); if (v.length > 5e6) throw Error('big'); return v.replace(/\r\n?/g, '\n');
 }
 export function plain(buf) {
   const b = new Uint8Array(buf); if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
