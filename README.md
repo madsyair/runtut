@@ -4,14 +4,14 @@
 
 *Petunjuk bahasa Indonesia ada [di bawah](#bahasa-indonesia).*
 
-> Version 0.6.3, a prototype under active testing. Read every suggestion before you accept it.
+> Version 0.6.4, a prototype under active testing. Read every suggestion before you accept it.
 
 Runtut works offline, in three forms with the same checker inside:
 
 | Form | File | Tested on |
 |---|---|---|
 | Page in your browser | `Runtut-luring-<version>.zip`, open `Runtut.html` | Chromium on Linux |
-| LibreOffice Writer | `Runtut-<version>-<system>.oxt`: `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `darwin-x64`, `darwin-arm64` | LibreOffice 24.2 on Linux x64 only; the other five packages have never been run |
+| LibreOffice Writer | `Runtut-<version>-<system>.oxt`: `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `darwin-x64`, `darwin-arm64` | Linux x64 (LibreOffice 24.2), Windows x64 and ARM (LibreOffice 26.8); the Linux ARM and macOS packages have never been run |
 | Word 2019 and Microsoft 365 for Windows | `Runtut-Word-<version>-Setup.exe` | Windows on Intel/AMD and ARM, with a stand-in for Word; **never in the real Word** |
 
 There are no ready-made files on GitHub yet; the sections below say how to build each one. Only English manuscripts are checked. The checker for Indonesian is switched off because it [did not pass its test](docs/uji-bahasa-indonesia.md).
@@ -56,7 +56,7 @@ Measured with `node eval/lock.mjs test` on papers that were not used to write th
 node libreoffice/build.mjs <folder with the unpacked Node.js v26.15.1 downloads> linux-x64
 ```
 
-Install the `.oxt` from `dist/libreoffice/` with *Tools > Extensions* and restart LibreOffice. The Runtut menu checks the whole document, marks text as English, and shows the status and settings. Only the Linux x64 package has been tested (LibreOffice 24.2); the Windows and macOS packages have never been run.
+Install the `.oxt` from `dist/libreoffice/` with *Tools > Extensions* and restart LibreOffice. The Runtut menu checks the whole document, marks text as English, and shows the status and settings. Installing, checking a document, restarting and removing pass on Linux x64, Windows x64 and Windows ARM, also in folders with unusual names ([workflow](.github/workflows/libreoffice.yml)). The Linux ARM and macOS packages have never been run.
 
 To remove it: *Tools > Extensions*, choose Runtut, *Remove*.
 
@@ -73,7 +73,7 @@ node word/build.mjs --paket
 
 This writes the installer to `word/dist/`, on Windows or Linux; it needs the .NET 8 SDK and NSIS. The pane needs the Microsoft Edge WebView2 Runtime, which most Windows computers have. The installer is not signed, so Windows shows a warning. To remove Runtut, close Word and use *Settings > Apps*.
 
-Installation, registration, the pane and removal pass on real Windows with a stand-in for Word ([workflow](.github/workflows/word.yml)). Word for the Mac and Word on the web are not supported: their add-ins need a web server.
+Installation, registration, the pane and removal pass on real Windows with a stand-in for Word ([workflow](.github/workflows/word.yml)), also in folders with an apostrophe, `&`, `#`, `%`, accented or Japanese letters, and in a path of about 190 characters. Word for the Mac and Word on the web are not supported: their add-ins need a web server.
 
 ## Tests
 
@@ -88,7 +88,7 @@ Results on 33 published papers that were not used to write the rules (TETRA corp
 | LanguageTool 6.8 | 25.1 | 14.4% | 9.2% |
 | Harper 3.2 | 29.4 | 13.5% | 5.1% |
 
-"Confirmed" means that at least one of three professional editors changed the same words, so it is a lower bound. All three tools miss most of what a human editor corrects. The deep check was measured before the rules were narrowed in 0.5.10. The rules have not changed since then, so the second row also holds for 0.6.3, and it is the one that counts for the add-ins. Runtut has not been compared with Grammarly.
+"Confirmed" means that at least one of three professional editors changed the same words, so it is a lower bound. All three tools miss most of what a human editor corrects. The deep check was measured before the rules were narrowed in 0.5.10. The rules have not changed since then, so the second row also holds for 0.6.4, and it is the one that counts for the add-ins. Runtut has not been compared with Grammarly.
 
 To find rules that are often wrong, Runtut was also run on published abstracts from arXiv and PubMed. Before the narrowing it gave 4.4 suggestions per 1,000 words on 12,000 abstracts. Version 0.5.10 gives 2.9 per 1,000 words on 6,000 PubMed abstracts (1.16 million words) that were used for nothing before; half of these concern British spelling in a text that is set to American English.
 
@@ -98,14 +98,14 @@ To find rules that are often wrong, Runtut was also run on published abstracts f
 
 ## Bahasa Indonesia
 
-**Versi 0.6.3, purwarupa.** Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, keseragaman, dan istilah sesuai bidang riset. Pemeriksaan berjalan di komputer Anda, tanpa internet. Pemeriksa naskah berbahasa Indonesia sudah dibuat tetapi dimatikan karena [belum lulus uji](docs/uji-bahasa-indonesia.md).
+**Versi 0.6.4, purwarupa.** Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, keseragaman, dan istilah sesuai bidang riset. Pemeriksaan berjalan di komputer Anda, tanpa internet. Pemeriksa naskah berbahasa Indonesia sudah dibuat tetapi dimatikan karena [belum lulus uji](docs/uji-bahasa-indonesia.md).
 
 Pilih berkas sesuai tempat Anda menulis. Berkas siap pakai belum tersedia di GitHub; cara membuatnya ada di bagian bahasa Inggris di atas.
 
 | Tempat menulis | Berkas | Sudah diuji di |
 |---|---|---|
 | Peramban | `Runtut-luring-<versi>.zip` | Chromium di Linux |
-| LibreOffice Writer | `Runtut-<versi>-<sistem>.oxt` | Linux x64 (LibreOffice 24.2); paket lain belum pernah dijalankan |
+| LibreOffice Writer | `Runtut-<versi>-<sistem>.oxt` | Linux x64 (LibreOffice 24.2), Windows x64 dan ARM (LibreOffice 26.8); paket Linux ARM dan macOS belum pernah dijalankan |
 | Word 2019 dan Microsoft 365 di Windows | `Runtut-Word-<versi>-Setup.exe` | Windows Intel/AMD dan ARM dengan pengganti Word; **belum pernah di Word asli** |
 
 **Halaman luring (Windows, Mac, Linux).** Jika Anda menerima berkas `Runtut-luring-….zip`:

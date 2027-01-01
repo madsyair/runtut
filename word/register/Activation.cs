@@ -411,18 +411,27 @@ static partial class Program
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Shortcut));
         var link = (IShellLink)new ShellLink();
-        link.SetPath(Path.Combine(Home, "Runtut.exe"));
-        link.SetWorkingDirectory(Home);
+        var file = Path.Combine(Home, "Runtut.exe");
+        if (Home.IndexOf('%') < 0) { link.SetPath(file); link.SetWorkingDirectory(Home); }
+        else                            // Windows would read "%TEMP%" in a folder's name as a variable; an item list names the file itself
+        {
+            var item = ILCreateFromPath(file);
+            if (item == IntPtr.Zero) throw new FileNotFoundException(file);
+            try { link.SetIDList(item); } finally { ILFree(item); }
+        }
         link.SetDescription(Indonesian ? "Membuka Word dengan Runtut, dan mengaktifkan Runtut jika Word mematikannya" : "Opens Word with Runtut, and switches Runtut on if Word has switched it off");
         ((System.Runtime.InteropServices.ComTypes.IPersistFile)link).Save(Shortcut, true);
     }
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "ILCreateFromPathW")] static extern IntPtr ILCreateFromPath(string file);
+    [DllImport("shell32.dll")] static extern void ILFree(IntPtr item);
 
     [ComImport, Guid("00021401-0000-0000-C000-000000000046")] class ShellLink { }
     /// <summary>In the order of Windows' own IShellLinkW; what is not used has no arguments here.</summary>
     [ComImport, Guid("000214F9-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IShellLink
     {
-        void GetPath(); void GetIDList(); void SetIDList(); void GetDescription();
+        void GetPath(); void GetIDList(); void SetIDList(IntPtr item); void GetDescription();
         void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string text);
         void GetWorkingDirectory();
         void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string folder);

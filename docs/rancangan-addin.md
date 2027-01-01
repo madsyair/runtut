@@ -1,4 +1,4 @@
-# Rancangan add-in LibreOffice dan Word (draf 13, keadaan versi 0.6.3, 1 Januari 2027, sesudah add-in Word dibuat; perbedaan dengan rancangan yang lolos putaran 11 ada di akhir bagian Word)
+# Rancangan add-in LibreOffice dan Word (draf 13, keadaan versi 0.6.4, 1 Januari 2027, sesudah add-in Word dibuat; perbedaan dengan rancangan yang lolos putaran 11 ada di akhir bagian Word)
 
 Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOffice, **tanpa internet**, dengan hasil yang sama seperti halaman web.
 

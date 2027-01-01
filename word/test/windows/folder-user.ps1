@@ -15,6 +15,12 @@ try {
   if ($p.ExitCode) { Say 'FAILED the installer' }
   if (-not (Test-Path -LiteralPath "$to\Runtut.AddIn.dll")) { Say 'FAILED not in that folder' }
   if (Test-Path -LiteralPath "$to\error.log") { Say (Get-Content -LiteralPath "$to\error.log" -Raw) }
+  $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Runtut.lnk"
+  if (-not (Test-Path -LiteralPath $menu)) { Say 'FAILED no shortcut in the Start menu' }
+  else {
+    $target = (New-Object -ComObject Shell.Application).NameSpace((Split-Path $menu)).ParseName('Runtut.lnk').GetLink.Target.Path
+    if ($target -eq "$to\Runtut.exe") { Say 'the shortcut is right' } else { Say "FAILED the shortcut leads to: $target" }
+  }
   foreach ($s in 'System32', 'SysWOW64') {
     Say ((& "$env:WINDIR\$s\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = New-Object Text.UTF8Encoding $false; [IntPtr]::Size; $a = New-Object -ComObject Runtut.AddIn; $a.GetType().Assembly.Location; $p = New-Object -ComObject Runtut.Pane; ''it is '' + $p.GetType().FullName' 2>&1) -join "`r`n")
   }
