@@ -1,0 +1,52 @@
+# The LibreOffice extension in the real LibreOffice, in user folders with unusual names. Started by hand only.
+name: LibreOffice extension
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: |                                         # build.mjs compares the program with its known SHA-256
+          V=$(grep -oE "NODE = 'v[0-9.]+'" libreoffice/build.mjs | grep -oE 'v[0-9.]+'); mkdir nodes; cd nodes
+          curl -fsSL --retry 5 https://nodejs.org/dist/$V/node-$V-linux-x64.tar.xz | tar xJ
+          for s in win-x64 win-arm64; do curl -fsSL --retry 5 -o n.zip https://nodejs.org/dist/$V/node-$V-$s.zip; unzip -q n.zip; done
+          cd ..; node libreoffice/build.mjs "$PWD/nodes" linux-x64 win-x64 win-arm64
+      - uses: actions/upload-artifact@v4
+        with: { name: oxt, path: dist/libreoffice/*.oxt, compression-level: 0 }
+  linux:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: oxt }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -qy --no-install-recommends libreoffice-writer libreoffice-script-provider-python python3-uno > /dev/null; soffice --version
+          /usr/bin/python3 libreoffice/test/folder.py Runtut-*-linux-x64.oxt
+  windows:
+    needs: build
+    strategy: { fail-fast: false, matrix: { include: [ { os: windows-latest, sys: win-x64, folder: x86_64, file: x86-64 }, { os: windows-11-arm, sys: win-arm64, folder: aarch64, file: aarch64 } ] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: oxt }
+      - name: LibreOffice
+        run: |
+          $B = 'https://download.documentfoundation.org/libreoffice/stable'
+          $V = [regex]::Matches((curl.exe -fsSL "$B/" | Out-String), 'href="(\d+\.\d+\.\d+)/') | ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object | Select-Object -Last 1
+          "LibreOffice $V"
+          curl.exe -fsSL --connect-timeout 20 --speed-limit 500000 --speed-time 20 --retry 8 --retry-all-errors -o lo.msi "$B/$V/win/${{ matrix.folder }}/LibreOffice_${V}_Win_${{ matrix.file }}.msi"; if ($LASTEXITCODE) { exit 1 }
+          $p = Start-Process msiexec "/i lo.msi /qn /norestart" -Wait -PassThru; "msiexec $($p.ExitCode)"; if ($p.ExitCode) { exit 1 }
+      - run: |
+          $program = 'C:\Program Files\LibreOffice\program'
+          & "$program\python.exe" libreoffice/test/folder.py (Get-Item Runtut-*-${{ matrix.sys }}.oxt).FullName $program; exit $LASTEXITCODE
