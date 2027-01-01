@@ -1,5 +1,4 @@
 # One case of folders.ps1, run by the user with the unusual name.  ASCII only: Windows PowerShell 5 reads it.
-param([int]$deep)
 Set-Location $PSScriptRoot
 # The process starts with the variables of the administrator.
 $home1 = (Get-ItemProperty ('HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\' + [Security.Principal.WindowsIdentity]::GetCurrent().User.Value)).ProfileImagePath
@@ -8,7 +7,9 @@ try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch { 
 function Say($x) { [IO.File]::AppendAllText("$PSScriptRoot\result.txt", "$x`r`n") }
 try {
   $to = "$env:LOCALAPPDATA\Programs\Runtut"; $arguments = '/S'
-  if ($deep) { $to = "$home1\" + ('folder in folder\' * 20).Substring(0, $deep - $home1.Length - 9).TrimEnd('\', ' ') + '\Runtut'; $arguments = "/S /D=$to" }
+  $name, $sub = [IO.File]::ReadAllText("$PSScriptRoot\case.txt") -split "`n"
+  if (-not $home1.EndsWith("\$name")) { Say "FAILED this account has another folder: $home1" }
+  if ($sub) { $to = "$home1\$sub\Runtut"; $arguments = "/S /D=$to" }
   Say "folder ($($to.Length)): $to"
   $p = Start-Process .\Setup.exe $arguments -PassThru -Wait; Say "installer: $($p.ExitCode)"
   if ($p.ExitCode) { Say 'FAILED the installer' }

@@ -4,17 +4,19 @@
 param($setup, $hostFolder, $out)
 $cases = @(
   @{ name = "O'Brien & Sons (1)" },
-  @{ name = "José Ñandú #1 100%" },
+  @{ name = "José Ñandú #1" },
   @{ name = '山田 太郎' },
-  @{ name = 'Jalur Panjang'; deep = 190 })          # installed with /D= into a path of about this many letters
+  @{ name = 'Seratus Persen'; sub = "Pak's & 100% %TEMP% x%20y #2 (é)" },       # Windows gives no folder of its own to an account with a %, so here with /D=
+  @{ name = 'Jalur Panjang'; sub = ('folder in folder\' * 20).Substring(0, 160).TrimEnd('\', ' ') })
 $n = 0; $bad = 0
 foreach ($c in $cases) {
   $n++; $there = "C:\runtut-folder-$n"; New-Item -ItemType Directory $there | Out-Null
   Copy-Item $setup $there/Setup.exe; Copy-Item "$PSScriptRoot/folder-user.ps1" $there; Copy-Item -Recurse $hostFolder $there/host
+  [IO.File]::WriteAllText("$there/case.txt", "$($c.name)`n$($c.sub)")
   $secret = ConvertTo-SecureString ('Rt-' + [guid]::NewGuid().ToString('N').Substring(0, 12) + '!') -AsPlainText -Force
   New-LocalUser $c.name -Password $secret | Add-LocalGroupMember -Group Users
   $acl = Get-Acl $there; $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new((Get-LocalUser $c.name).SID, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')); Set-Acl $there $acl
-  Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File folder-user.ps1 $([int]$c.deep)" -WorkingDirectory $there -Credential ([PSCredential]::new($c.name, $secret)) -LoadUserProfile
+  Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File folder-user.ps1" -WorkingDirectory $there -Credential ([PSCredential]::new($c.name, $secret)) -LoadUserProfile
   for ($i = 0; $i -lt 240 -and -not (Test-Path $there/done.txt); $i++) { Start-Sleep 1 }
   $r = (Get-Content $there/result.txt -Raw -Encoding utf8) ?? ''
   "===== $($c.name)"; $r
