@@ -35,7 +35,9 @@ const HEAR = {
   keadaan(m) { const other = state !== m.keadaan; state = m.keadaan; changed = m.berubah; if (other) { say = ''; draw(); } else show(); },
   perintah({ perintah }) { if (perintah === 'periksa') check(); const c = document.querySelector('.it'); (perintah === 'fokus' && c || main()).focus(); },
   mulai(m) {
-    if (m.permintaan !== asked) { send({ jenis: 'batal', run: m.run }); return; }
+    if (m.permintaan !== asked) {        // called off; but Word has let go of the places of the last check
+      send({ jenis: 'batal', run: m.run }); run = null; paras = new Map(); order = []; queue = []; ended = checkedAt = sel = null; say = ''; skipped = {}; draw(); return;
+    }
     answer(m); run = m.run; total = m.jumlah; variety = m.ragam; state = m.keadaan; paras = new Map(); order = []; queue = []; done = 0; ended = null; refs = new Set(); terms = new Set(); skipped = {}; changed = 0; stale = false; checkedAt = null; sel = null; limit = wordLimit = MORE; say = ''; notes = []; draw();
   },
   paragraf(m) { if (m.run !== run || ended) return; const p = { id: m.id, hash: m.hash, teks: m.teks, ragam: m.ragam, macam: m.macam, issues: null, extra: [] }; paras.set(p.id, p); const at = order.indexOf(m.sebelum); at >= 0 ? order.splice(at + 1, 0, p.id) : order.push(p.id); queue.push(p.id); pump(); show(); },
@@ -72,7 +74,7 @@ async function pump() {
     while (queue.length) {
       const id = queue.shift(), p = paras.get(id), r = run; if (!p) continue; const text = p.teks; let a;
       try { a = await call('para', { text, field: set.bidang, dialect: variety }); } catch { if (r === run) { if (p.issues == null) done++; paras.delete(id); order = order.filter(x => x !== id); skipped.macet = (skipped.macet || 0) + 1; } if (engine !== 'mati') continue; if (fails < 3) { busy = false; return boot(); } throw 0; }
-      if (r !== run || p.teks !== text) continue; if (p.issues == null) done++; if (a.skip && a.skip !== 'reference') skipped[a.skip === 'long' ? 'panjang' : a.skip] = (skipped[a.skip === 'long' ? 'panjang' : a.skip] || 0) + (p.skip ? 0 : 1); p.skip = a.skip; p.issues = a.issues || []; p.fresh = true; if (queue.length % 8 === 0) draw(); else show();
+      if (r !== run || p.teks !== text) continue; if (p.issues == null) done++; if (a.skip && a.skip !== 'reference') skipped[a.skip === 'long' ? 'panjang' : a.skip] = (skipped[a.skip === 'long' ? 'panjang' : a.skip] || 0) + (p.skip ? 0 : 1); p.skip = a.skip; p.issues = a.issues || []; if (sel?.p === p) sel = { p, i: [...p.issues, ...p.extra].find(i => i.a === sel.i.a && i.rule === sel.i.rule) || sel.i }; p.fresh = true; if (queue.length % 8 === 0) draw(); else show();
     }
     if (ended?.lengkap && !queue.length && (!checkedAt || docWait)) {
       const left = docWait - Date.now(); if (checkedAt && left > 0) { setTimeout(pump, left + 20); return; }
