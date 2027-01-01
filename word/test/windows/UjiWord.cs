@@ -43,7 +43,8 @@ static class UjiWord
         // The installed add-in is tested, not a copy beside this program (run.cmd removes those).
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) =>
         {
-            string file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Runtut", new AssemblyName(e.Name).Name + ".dll");
+            string home = Environment.GetEnvironmentVariable("RUNTUT_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Runtut");
+            string file = Path.Combine(home, new AssemblyName(e.Name).Name + ".dll");
             return File.Exists(file) ? Assembly.LoadFrom(file) : null;
         };
         Console.OutputEncoding = new UTF8Encoding(false);
