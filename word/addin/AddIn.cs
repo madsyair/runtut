@@ -59,6 +59,7 @@ namespace Runtut
 
         public void OnDisconnection(int mode, ref Array custom)
         {
+            foreach (dynamic p in new List<dynamic>(panes.Values)) Log.Try("close", () => ((Pane)p.ContentControl).Dispose());
             panes.Clear();
             ribbon = factory = word = null;
             Log.Try("crash files", Pane.CleanUp);
@@ -114,7 +115,8 @@ namespace Runtut
             }
             pane = factory.CreateCTP("Runtut.Pane", "Runtut", window);
             var control = (Pane)pane.ContentControl;
-            control.Start(word, window, Settings);
+            control.Gone = () => panes.Remove(key);
+            control.Start(word, window, key, Settings);
             pane.Width = 380;
             pane.Visible = true;
             panes[key] = pane;

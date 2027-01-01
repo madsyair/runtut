@@ -4,7 +4,7 @@
       <tab id="RuntutTab" label="Runtut" keytip="RU" insertAfterMso="TabReviewWord">
         <group id="RuntutGroup" getLabel="GetLabel">
           <button id="periksa" keytip="P" size="large" getLabel="GetLabel" getSupertip="GetTip" imageMso="SpellingAndGrammar" onAction="OnButton" />
-          <button id="fokus" keytip="S" size="large" getLabel="GetLabel" getSupertip="GetTip" imageMso="ReviewingPane" onAction="OnButton" />
+          <button id="fokus" keytip="S" size="large" getLabel="GetLabel" getSupertip="GetTip" imageMso="ReviewReviewingPane" onAction="OnButton" />
         </group>
       </tab>
     </tabs>

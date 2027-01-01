@@ -137,6 +137,15 @@ static class Uji
             var s = new Sesi(new string('a', 10001) + "¶Fine.¶" + string.Concat(Enumerable.Range(0, 201).Select(i => "[i:a]b")) + "¶x[f:XE index|]y").Check(); var d = (Dictionary<string, object>)s.Of("selesai")[0]["dilewati"]; Ok((int)d["panjang"] == 1 && (int)d["revisi"] == 1, "skipped and counted"); Ok(s.Of("paragraf").Count == 2 && (string)s.P(1)["teks"] == "xy", "a field without a result");
             var t = new Sesi("Emoji \ud83d\ude00\ud83d\ude01 and datas.").Check(); Ok(t.Change(0, "\ud83d\ude00", "\ud83d\ude01") == "ok" && t.D.All.StartsWith("Emoji \ud83d\ude01\ud83d\ude01"), "no half characters");
         }
+        { // a list of references: one field over many paragraphs
+            var s = new Sesi("The datas is here.¶[f:ADDIN ZOTERO_BIBL x|Lee, A. (2019). The datas of one.¶Smith, B. (2020). The datas of two.¶Wu, C. (2021). The datas of three.]¶The end.").Check(); int k = s.Of("paragraf").FindIndex(m => ((string)m["teks"]).StartsWith("Smith"));
+            Ok(k > 0 && s.Change(k, "datas", "data") == "field", "a paragraph in the middle of it is not changed"); Ok(s.Change(0, "datas", "data") == "ok" && s.Word.Options.SmartCutPaste, "outside it is; Word's option is put back");
+            var t = new Sesi("Many " + string.Concat(Enumerable.Repeat("[m:x] and ", 301)) + "here.¶Fine.").Check(); Ok(t.Of("paragraf").Count == 1 && (int)((Dictionary<string, object>)t.Of("selesai")[0]["dilewati"])["rumit"] == 1, "a paragraph with very many equations is left out");
+        }
+        foreach (var odd in new Exception[] { new UnauthorizedAccessException(), new ArgumentException(), new NotImplementedException(), new System.Reflection.TargetInvocationException(null) })
+        { // errors that .NET does not hand over as COMException
+            var s = new Sesi("One.¶Two.¶Three.").Hello(); s.Ask("periksa"); s.D.Odd = odd; s.Run(); Ok(s.Of("selesai").Count == 1 && !(bool)s.Of("selesai")[0]["lengkap"], "an odd error ends the check: " + odd.GetType().Name); s.B.Look(); s.Run(); s.D.Odd = null; s.Ask("periksa"); s.Run(); Ok((bool)s.Of("selesai").Last()["lengkap"], "and the next one works");
+        }
         { // settings
             var s = new Sesi("Text.").Hello(); Ok(s.Reason(s.Ask("tambahKata", "kata", "Berumus")) == "ok" && (string)s.Of("kataBerubah")[0]["kata"] == "Berumus", "a word"); s.Ask("ubahSetelan", "kunci", "bidang", "nilai", "statistics"); s.Ask("abaikanAturan", "aturan", "quant-sing"); Ok(s.Reason(s.Ask("ubahSetelan", "kunci", "ragam", "nilai", "xx")) == "tidak-sah", "a wrong value");
             var t = new Sesi("Text.", 1033, s.File0).Hello(); var g = (Dictionary<string, object>)t.Of("setelan")[0]["isi"]; Ok((string)g["bidang"] == "statistics" && ((ArrayList)g["aturanDiabaikan"]).Count == 1 && ((ArrayList)t.Of("kamus")[0]["kata"]).Count == 1, "kept in the file");

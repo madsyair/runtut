@@ -26,10 +26,11 @@ namespace Runtut
 
     public class Naskah
     {
-        const int LongText = 10000, ManyRevisions = 200, Room = 400000;
+        const int LongText = 10000, ManyRevisions = 200, ManyPieces = 300, Room = 400000;
         const int DeletedText = 2, Inserted = 1, MovedFrom = 14, MovedTo = 15;
         readonly dynamic doc;
         bool fields, revisions, controls, equations, pictures;
+        readonly List<dynamic> wide = new List<dynamic>();        // the results of fields that run over many paragraphs
 
         public Naskah(dynamic doc) { this.doc = doc; }
 
@@ -44,6 +45,29 @@ namespace Runtut
                 equations |= (int)s.OMaths.Count > 0;
                 pictures |= (int)s.InlineShapes.Count > 0;
             }
+        }
+
+        /// <summary>A table of contents, an index or a list of references is one field over many paragraphs; Word writes it anew,
+        /// so what is changed inside would be lost.</summary>
+        public void LookWide()
+        {
+            wide.Clear();
+            if (!fields) return;
+            foreach (dynamic s in Stories())
+                foreach (dynamic f in s.Fields)
+                {
+                    int type = (int)f.Type;
+                    if (type == 13 || type == 8 || type == 73 || type == 97 || type == 81 && IsBibliography(((string)f.Code.Text) ?? "")) { dynamic r = ResultOf(f); if (r != null) wide.Add(r); }
+                }
+        }
+
+        static bool IsBibliography(string code) { return code.IndexOf("BIBL", StringComparison.Ordinal) >= 0 || code.IndexOf("EN.REFLIST", StringComparison.Ordinal) >= 0; }
+
+        /// <summary>null for a field without a result, such as an index entry.</summary>
+        static dynamic ResultOf(dynamic field)
+        {
+            try { return field.Result; }
+            catch (Exception e) when (e is COMException || e is ArgumentException || e is NotImplementedException) { return null; }
         }
 
         void LookAgain() { fields = revisions = controls = equations = pictures = false; Look(); }
@@ -132,6 +156,9 @@ namespace Runtut
                 paint(a, b, pieces.Count);
             };
 
+            if (equations && (int)r.OMaths.Count > ManyPieces || pictures && (int)r.InlineShapes.Count > ManyPieces || controls && (int)r.ContentControls.Count > ManyPieces || fields && (int)r.Fields.Count > ManyPieces) { p.Skip = "rumit"; p.From = p.To = new int[0]; p.Lock = new byte[0]; return; }
+            foreach (dynamic w in wide)
+                if ((int)w.Start <= start && (int)w.End >= end && (int)w.StoryType == (int)r.StoryType) for (int i = 0; i < size; i++) locked[i] = 1;
             if (equations && (int)r.OMaths.Count > 0) foreach (dynamic o in r.OMaths) piece((int)o.Range.Start, (int)o.Range.End, "\ufffc");
             if (pictures && (int)r.InlineShapes.Count > 0) foreach (dynamic s in r.InlineShapes) piece((int)s.Range.Start, (int)s.Range.End, "\ufffc");
             if (controls && (int)r.ContentControls.Count > 0)
@@ -150,14 +177,14 @@ namespace Runtut
                     int a = (int)f.Code.Start - 1, b;
                     if (a < last) continue;        // inside another field
                     string text = "";
-                    try
+                    dynamic result = ResultOf(f);
+                    if (result == null) b = (int)f.Code.End + 1;
+                    else
                     {
-                        dynamic result = f.Result;
                         int from = Math.Max((int)result.Start, start), to = Math.Min((int)result.End, end);
                         b = (int)result.End + 1;
                         if (to > from) text = TextOf(At(r, from, to));
                     }
-                    catch (COMException) { b = (int)f.Code.End + 1; }      // a field without a result, such as an index entry
                     last = b;
                     piece(a, b, text);
                 }
@@ -303,17 +330,18 @@ namespace Runtut
             else if (a < p.Text.Length && p.Lock[a] == 0) { range = At(p.Range, start + p.From[a], start + p.To[a]); side = -1; }
             else throw new Tolak(a > 0 && p.Lock[a - 1] == 2 ? "terkunci" : "field");
             string hash = p.Hash;
-            dynamic record = word.UndoRecord;
+            dynamic record = word.UndoRecord, options = word.Options;
+            bool smart = (bool)options.SmartCutPaste;
             record.StartCustomRecord("Runtut");
-            Exception failed = null;
             try
             {
+                options.SmartCutPaste = false;        // else Word also takes the space beside what is deleted
                 if (side > 0) range.InsertAfter(now);
                 else if (side < 0) range.InsertBefore(now);
                 else range.Text = now;
             }
-            catch (COMException e) { failed = e; }
-            finally { record.EndCustomRecord(); }
+            catch (Exception e) when (e is COMException || e is UnauthorizedAccessException || e is ArgumentException || e is NotImplementedException) { }      // what the paragraph holds now decides
+            finally { options.SmartCutPaste = smart; record.EndCustomRecord(); }
             if (!Refresh(p)) throw new Tolak("berubah");
             if (p.Text == wanted) return;
             throw new Tolak(p.Hash == hash ? "gagal" : "berubah");

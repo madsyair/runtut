@@ -100,6 +100,12 @@ Section -Register
 SectionEnd
 
 Section Uninstall
+  ${IfNot} ${Silent}
+    ExecWait '"$INSTDIR\Runtut.exe" /close' $0 ; an open Word holds on to these files
+    ${If} $0 = 1
+      Abort
+    ${EndIf}
+  ${EndIf}
   ExecWait '"$INSTDIR\Runtut.exe" /uninstall'
   Sleep 500
   RMDir /r "$INSTDIR\web"

@@ -123,8 +123,7 @@ namespace Runtut
                 Do((string)kind, q);
             }
             catch (Tolak e) { answer = e.Message; }
-            catch (COMException e) { answer = Waiting(e) ? "sibuk" : "gagal"; Failed((string)kind, e); }
-            catch (Exception e) { answer = "gagal"; Failed((string)kind, e); }
+            catch (Exception e) { answer = Waiting(e) ? "sibuk" : "gagal"; Failed((string)kind, e); }
             var a = M("jawab", "permintaan", number, "berhasil", answer == null);
             if (answer != null) a["alasan"] = answer;
             post(a);
@@ -202,7 +201,7 @@ namespace Runtut
 
         // ------------------------------------------------------------ the state of the document
 
-        static bool Waiting(COMException e) { return e.ErrorCode == unchecked((int)0x80010001) || e.ErrorCode == unchecked((int)0x8001010A) || e.ErrorCode == unchecked((int)0x800A11FD); }
+        static bool Waiting(Exception e) { int n = e is COMException ? ((COMException)e).ErrorCode : 0; return n == unchecked((int)0x80010001) || n == unchecked((int)0x8001010A) || n == unchecked((int)0x800A11FD); }
 
         string State()
         {
@@ -211,13 +210,13 @@ namespace Runtut
                 dynamic doc = window.Document;
                 return doc == null ? "tanpa-dokumen" : (int)doc.ProtectionType != -1 || (bool)doc.Final ? "hanya-baca" : "";
             }
-            catch (COMException e) { return Waiting(e) ? "sibuk" : Protected() ? "terproteksi" : "tanpa-dokumen"; }
+            catch (Exception e) { return Waiting(e) ? "sibuk" : Protected() ? "terproteksi" : "tanpa-dokumen"; }
         }
 
         bool Protected()
         {
             try { return (int)word.ProtectedViewWindows.Count > 0; }
-            catch (COMException) { return false; }
+            catch (Exception) { return false; }
         }
 
         void Writable()
@@ -234,6 +233,7 @@ namespace Runtut
             if (state != "" && state != "hanya-baca") throw new Tolak(state);
             var t = new Naskah(window.Document);
             t.Look();
+            t.LookWide();
             int count = t.Count;
             string variety = settings.Variety != "" ? settings.Variety : Sample(t);
             Forget();
@@ -340,9 +340,10 @@ namespace Runtut
                     else if (!counting.MoveNext()) counting = null;
                         }
             }
-            catch (COMException e)
+            catch (Exception e)
             {
-                // Word shows a dialog, or the document was closed: the pane offers to try again.
+                // Word shows a dialog, or the document was closed: the pane offers to try again.  Not every error of Word
+                // arrives as a COMException, and none may leave the timer.
                 Failed("reading", e);
                 bool was = reading != null;
                 reading = counting = null;

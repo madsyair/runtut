@@ -1,0 +1,35 @@
+# The add-in for Word on real Windows, with a stand-in for Word: build, install, registration, pane, uninstall. Started by hand only.
+name: Word add-in
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-11-arm] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: |
+          choco install nsis -y --no-progress | Out-Null
+          $env:PATH += ';C:\Program Files (x86)\NSIS'
+          node word/build.mjs --paket; if ($LASTEXITCODE) { exit 1 }
+          dotnet build word/test/addin -c Release; if ($LASTEXITCODE) { exit 1 }
+          dotnet build word/test/windows -c Release; if ($LASTEXITCODE) { exit 1 }
+      - run: word/test/addin/bin/Release/net48/Uji.exe
+      # Windows ignores a user's own COM classes for administrators, and Word does not run as one.
+      - name: Install, test and uninstall as a normal user
+        run: |
+          $there = 'C:\runtut-test'; New-Item -ItemType Directory $there | Out-Null
+          Copy-Item word/dist/Runtut-Word-*-Setup.exe $there/Setup.exe; Copy-Item word/test/windows/run.cmd $there
+          Copy-Item -Recurse word/test/windows/bin/Release/net48 $there/host
+          word/test/windows/as-user.ps1 $there run.cmd 600; if ($LASTEXITCODE) { exit 1 }
+          $r = Get-Content $there/result.txt -Raw
+          if ($r -match 'FAILED|Exception' -or $r -notmatch 'all right' -or ([regex]::Matches($r, 'it is Runtut\.Pane').Count -ne 2) -or $r -notmatch 'nothing left') { exit 1 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'pictures ${{ matrix.os }}', path: 'C:\runtut-test\out' }

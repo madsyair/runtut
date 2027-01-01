@@ -59,7 +59,7 @@ function recheck(p) { p.fresh = false; if (!queue.includes(p.id)) queue.push(p.i
 const busyNow = () => run != null && (!ended || !checkedAt && ended.lengkap);
 
 async function check() {
-  if (engine === 'memuat') { wantCheck = true; show(); return; } if (engine === 'mati') { if (fails > 2) return; wantCheck = true; return boot(); }
+  if (engine === 'memuat') { wantCheck = true; show(); return; } if (engine === 'mati') { fails = Math.min(fails, 2); wantCheck = true; return boot(); }
   if (busyNow() && run != null) send({ jenis: 'batal', run }); say = ''; asked = askNo + 1; dialogue = asked; show();
   const a = await ask('periksa'); if (asked !== dialogue) return; if (a?.jenis === 'mulai') return;
   if (!a) { say = t('belumJawab'); show(); return; }                  // a "mulai" that comes later is still taken, unless the author tries again
@@ -113,7 +113,7 @@ async function replace(x, f) {
   p.wait = false; draw();
 }
 function show() {
-  const reading = busyNow() && !engine; $('go').textContent = t(run ? 'lagi' : 'periksa'); $('go').disabled = engine === 'memuat' && wantCheck || engine === 'mati' && fails > 2; $('stop').textContent = t('batal'); $('go').hidden = reading; $('stop').hidden = !reading; const s = counted, v = { n: num(done), m: num(total), s: num(s), t: checkedAt?.toLocaleTimeString(set.bahasaPanel, { hour: '2-digit', minute: '2-digit' }) };
+  const reading = busyNow() && !engine; $('go').textContent = t(run ? 'lagi' : 'periksa'); $('go').disabled = engine === 'memuat' && wantCheck; $('stop').textContent = t('batal'); $('go').hidden = reading; $('stop').hidden = !reading; const s = counted, v = { n: num(done), m: num(total), s: num(s), t: checkedAt?.toLocaleTimeString(set.bahasaPanel, { hour: '2-digit', minute: '2-digit' }) };
   let line = engine === 'mati' ? t(fails > 2 ? 'mesin3' : 'mesin') : engine === 'memuat' ? t('memuat') : say && !reading ? say : run == null ? (state ? t(state === 'hanya-baca' ? 'bacaSaja' : state) : t('belum')) : !ended || queue.length && !checkedAt ? t('membaca', v) : !ended.lengkap ? t('berhenti', v) : !checkedAt ? t('dokumen') : stale ? t('belum') : t(s ? 'selesai' : 'bersih', v);
   if (checkedAt && changed && !say && !stale) line += ' ' + t('berubahN', { n: num(changed) }); const S = $('status'), now = Date.now(); if (S.textContent !== line && (!reading || now - (S.at || 0) > 5000 || !S.textContent.includes('…'))) { S.textContent = line; S.at = now; }
 }

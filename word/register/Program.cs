@@ -34,6 +34,7 @@ static partial class Program
         {
             if (mode == "/install") return Install();
             bool seen = args.Length > 1 && args[1] == "5";
+            if (mode == "/close") return CloseWord() ? 0 : 1;
             if (mode == "/ready") return Ready(seen) ? 0 : 1;
             if (mode == "/uninstall") { Unregister(); return 0; }
             if (mode == "/starts") return Starts();

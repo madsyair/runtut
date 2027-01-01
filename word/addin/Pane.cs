@@ -25,17 +25,27 @@ namespace Runtut
         Jembatan bridge;
         Setelan settings;
         WebView2 view;
+        int owner;
+        static string reports;
+        [DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+        readonly System.Windows.Forms.Timer life = new System.Windows.Forms.Timer { Interval = 5000 };
+        /// <summary>Its window was closed.</summary>
+        internal Action Gone = () => { };
 
         public Pane()
         {
             BackColor = SystemColors.Window;
             Dock = DockStyle.Fill;
             timer.Tick += (s, e) => { if (bridge != null) bridge.Tick(); if (bridge == null || !bridge.Busy) timer.Stop(); };
+            // Word hides the pane of a closed window but keeps it, with its browser and the text of the document.
+            life.Tick += (s, e) => { if (owner != 0 && !IsWindow(new IntPtr(owner))) { life.Stop(); Gone(); Dispose(); } };
         }
 
         [ComVisible(false)]
-        public void Start(object word, object window, Setelan settings)
+        public void Start(object word, object window, int owner, Setelan settings)
         {
+            this.owner = owner;
+            life.Start();
             this.settings = settings;
             bridge = new Jembatan(word, window, settings, Post) { Log = Log.Write };
         }
@@ -53,6 +63,7 @@ namespace Runtut
             if (disposing)
             {
                 timer.Dispose();
+                life.Dispose();
                 if (bridge != null) bridge.Dispose();
                 bridge = null;
             }
@@ -72,6 +83,7 @@ namespace Runtut
                 FindLoader();
                 // Reports about crashes of the browser stay on this computer, and CleanUp deletes them.
                 var environment = await CoreWebView2Environment.CreateAsync(null, Profile, new CoreWebView2EnvironmentOptions { IsCustomCrashReportingEnabled = true });
+                try { reports = environment.FailureReportFolderPath; } catch (Exception) { }        // older runtimes do not tell
                 var options = environment.CreateCoreWebView2ControllerOptions();
                 options.IsInPrivateModeEnabled = true;
                 await view.EnsureCoreWebView2Async(environment, options);
@@ -107,6 +119,9 @@ namespace Runtut
                 core.ProcessFailed += (o, e) =>
                 {
                     Log.Write("browser: " + e.ProcessFailedKind);
+                    var later = new System.Windows.Forms.Timer { Interval = 10000 };        // the file is written after this event
+                    later.Tick += (x, y) => { later.Dispose(); CleanUp(); };
+                    later.Start();
                     if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.BrowserProcessExited && e.ProcessFailedKind != CoreWebView2ProcessFailedKind.RenderProcessExited) return;
                     if (bridge != null) bridge.Lost();
                     view = null;
@@ -136,12 +151,14 @@ namespace Runtut
         /// <summary>A crash file of the browser can hold parts of its memory, so also of the document.</summary>
         internal static void CleanUp()
         {
-            string reports = Path.Combine(Profile, "EBWebView", "Crashpad", "reports");
-            if (!Directory.Exists(reports)) return;
-            foreach (string f in Directory.GetFiles(reports))
-                try { File.Delete(f); }
-                catch (IOException) { }
-                catch (UnauthorizedAccessException) { }
+            foreach (string folder in new[] { Path.Combine(Profile, "EBWebView", "Crashpad", "reports"), reports })
+            {
+                if (string.IsNullOrEmpty(folder) || !folder.StartsWith(Log.Data, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(folder)) continue;
+                foreach (string f in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+                    try { File.Delete(f); }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+            }
         }
 
         static bool Ours(string address) { return address.StartsWith("https://" + Address + "/", StringComparison.Ordinal); }
