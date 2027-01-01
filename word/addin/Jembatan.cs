@@ -338,7 +338,7 @@ namespace Runtut
                 {
                     if (reading != null) { if (!reading.MoveNext()) reading = null; }
                     else if (!counting.MoveNext()) counting = null;
-                        }
+                }
             }
             catch (Exception e)
             {

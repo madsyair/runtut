@@ -47,9 +47,9 @@ Measured with `node eval/lock.mjs test` on papers that were not used to write th
 node libreoffice/build.mjs <folder with the unpacked Node.js v26.15.1 downloads> linux-x64
 ```
 
-Install the `.oxt` from `dist/libreoffice/` with *Tools > Extensions* and restart LibreOffice. The Runtut menu checks the whole document, marks text as English, and shows the status and settings. Only the Linux x64 package has been tested (LibreOffice 24.2); the Windows and macOS packages have never been run. An add-in for Word is [designed](docs/rancangan-addin.md) but not built.
+Install the `.oxt` from `dist/libreoffice/` with *Tools > Extensions* and restart LibreOffice. The Runtut menu checks the whole document, marks text as English, and shows the status and settings. Only the Linux x64 package has been tested (LibreOffice 24.2); the Windows and macOS packages have never been run.
 
-**Word for Windows** (`word/`, a COM add-in with a pane, for Word 2019 and Microsoft 365): `node word/build.mjs --paket` writes the installer to `word/dist/`; it needs the .NET SDK and NSIS, on Windows or Linux. The add-in reads the document through Word, checks it in the pane, and changes only the letters of a suggestion that you choose, in one step for Undo. It has been tested against a stand-in for Word, **never in Word itself**. Word for the Mac and Word on the web are not supported: their add-ins need a web server.
+**Word for Windows** (`word/`, a COM add-in with a pane, for Word 2019 and Microsoft 365): `node word/build.mjs --paket` writes the installer to `word/dist/`; it needs the .NET SDK and NSIS, on Windows or Linux. The add-in reads the document through Word, checks it in the pane, and changes only the letters of a suggestion that you choose, in one step for Undo. The installer, the registration, the pane and the removal were tested on Windows (Intel/AMD and ARM) with a stand-in for Word (`.github/workflows/word.yml`). It has never been run in the real Word. The installer is not signed, so Windows shows a warning.
 
 ## Tests
 
@@ -87,7 +87,7 @@ Runtut memeriksa naskah ilmiah berbahasa Inggris: tata bahasa, notasi, nada, kes
 3. Buka naskah. Kalau teksnya belum bertanda bahasa Inggris, pilih **Runtut > Tandai teks sebagai bahasa Inggris**.
 4. Klik kanan kata yang bergaris bawah untuk melihat saran. **Runtut > Periksa seluruh dokumen** memeriksa singkatan, keseragaman ejaan, dan sitasi terhadap daftar pustaka.
 
-Baru paket Linux x64 yang sudah diuji (LibreOffice 24.2). Paket Windows dan Mac belum pernah dijalankan. Add-in Word untuk Windows sudah dibuat (folder `word/`, dibangun dengan `node word/build.mjs --paket`), tetapi belum pernah dijalankan di Word asli.
+Baru paket Linux x64 yang sudah diuji (LibreOffice 24.2). Paket Windows dan Mac belum pernah dijalankan. Add-in Word untuk Windows sudah dibuat (folder `word/`, dibangun dengan `node word/build.mjs --paket`), dan pemasangnya sudah diuji di Windows dengan pengganti Word, tetapi belum pernah dijalankan di Word asli.
 
 **Susun ulang (percobaan).** Di tab **Susun ulang**, satu paragraf tulisan Anda dapat disusun ulang dengan bantuan ChatGPT, Gemini, Claude, DeepSeek, atau Copilot lewat salin-tempel. Runtut tidak tersambung ke layanan itu.
 

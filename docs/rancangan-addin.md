@@ -141,7 +141,7 @@ Tujuan: penulis memeriksa naskah berbahasa Inggris langsung di Word atau LibreOf
 - **Saran gaya** disembunyikan sampai dipilih di Setelan panel, seperti di LibreOffice; pilihan itu berlaku sampai panel ditutup.
 - `keWord` dan `kataBerubah` juga dijawab atau dikirim seperti tabel di atas; pesan `paragraf` memuat nomor urut (`ke`), dan `berubah` dapat memuat alasan `dilewati`.
 
-**Yang diuji:** `word/test/addin` menjalankan `Naskah.cs`, `Setelan.cs`, dan `Jembatan.cs` yang sebenarnya terhadap pengganti Word, dan `word/test/panel.mjs` menghubungkannya dengan panel di peramban. Pengganti itu ditulis dari dokumentasi Microsoft, jadi yang dibuktikan adalah logikanya, bukan perilaku Word. **Belum diuji:** pemasang, pendaftaran COM, panel WebView2, dan Word asli.
+**Yang diuji:** `word/test/addin` menjalankan `Naskah.cs`, `Setelan.cs`, dan `Jembatan.cs` yang sebenarnya terhadap pengganti Word, dan `word/test/panel.mjs` menghubungkannya dengan panel di peramban. Pengganti itu ditulis dari dokumentasi Microsoft, jadi yang dibuktikan adalah logikanya, bukan perilaku Word. `.github/workflows/word.yml` menguji pemasang, pendaftaran COM, panel WebView2, dan pencopotan di Windows asli (Intel/AMD dan ARM), juga dengan pengganti Word. **Belum diuji:** Word asli.
 
 ## Batas keamanan yang tidak bisa dijanjikan
 
