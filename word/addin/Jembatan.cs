@@ -233,7 +233,6 @@ namespace Runtut
             if (state != "" && state != "hanya-baca") throw new Tolak(state);
             var t = new Naskah(window.Document);
             t.Look();
-            t.LookWide();
             int count = t.Count;
             string variety = settings.Variety != "" ? settings.Variety : Sample(t);
             Forget();
@@ -271,6 +270,11 @@ namespace Runtut
             int done = 0, before = 0, story = 0;
             Action<string, int> skip = (why, n) => { int m; skipped.TryGetValue(why, out m); if (n > 0) skipped[why] = m + n; };
             bool tables = (int)window.Document.Tables.Count > 0;
+            foreach (bool _ in text.LookWide())
+            {
+                yield return true;
+                if (cancelled) { post(M("selesai", "run", run, "lengkap", false, "dibaca", 0, "ragam", "", "dilewati", skipped)); yield break; }
+            }
             foreach (dynamic s in text.Stories())
             {
                 for (dynamic w = s.Paragraphs.First; w != null; w = w.Next(1))

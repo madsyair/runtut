@@ -3,7 +3,7 @@ import { FIELDS } from '../../src/fields.js';
 import { T } from './teks.js';
 const $ = id => document.getElementById(id), host = window.chrome?.webview, MORE = 60;
 let set = { bidang: 'general', ragam: '', bahasaPanel: 'id', aturanDiabaikan: [] }, dict = new Set(), style = false, limit = MORE, wordLimit = MORE;
-let run = null, paras = new Map(), order = [], queue = [], busy = false, done = 0, total = 0, variety = 'us', ended = null, state = '', changed = 0, refs = new Set(), terms = new Set(), ignored = new Set(), skipped = {}, checkedAt = null, asked = null, say = '', sel = null, wantCheck = false, asking = false, stale = false, docWait = 0, notes = [];
+let run = null, paras = new Map(), order = [], queue = [], busy = false, done = 0, total = 0, variety = 'us', ended = null, state = '', changed = 0, refs = new Set(), terms = new Set(), ignored = new Set(), skipped = {}, checkedAt = null, asked = null, say = '', sel = null, wantCheck = false, stale = false, docWait = 0, notes = [];
 const t = (k, v = {}) => T[set.bahasaPanel][k].replace(/\{(\w)\}/g, (_, x) => v[x]), el = (tag, props = {}, ...kids) => { const { c, click, ...p } = props, e = Object.assign(document.createElement(tag), p); if (c) e.dataset.c = c; if (click) e.addEventListener('click', click); e.append(...kids.filter(k => k != null && k !== false)); return e; };
 const button = (text, click, className = '') => el('button', { type: 'button', className, click: e => { e.stopPropagation(); click(e); } }, text), num = n => n.toLocaleString(set.bahasaPanel);
 
@@ -29,7 +29,7 @@ function ask(jenis, rest = {}, wait = 10000) {                 // resolves with 
 }
 const answer = m => { const a = asks.get(m.permintaan); if (!a) return false; asks.delete(m.permintaan); clearTimeout(a.timer); a.yes(m); return true; };
 const HEAR = {
-  setelan({ isi }) { const before = set; set = { ...set, ...isi }; if (!Object.hasOwn(FIELDS, set.bidang)) set.bidang = 'general'; if ((run || asking) && (before.bidang !== set.bidang || before.ragam !== set.ragam)) { stale = !!run; if (mine) { mine = false; check(); } } labels(); draw(); },
+  setelan({ isi }) { const before = set; set = { ...set, ...isi }; if (!Object.hasOwn(FIELDS, set.bidang)) set.bidang = 'general'; if ((run || asked) && (before.bidang !== set.bidang || before.ragam !== set.ragam)) { stale = !!run; if (mine) { mine = false; check(); } } labels(); draw(); },
   kamus({ bagian, kata }) { if (bagian === 1) dict = new Set(); for (const w of kata) dict.add(w); tellWords(); draw(); },
   kataBerubah({ kata, ada }) { ada ? dict.add(kata) : dict.delete(kata); words(); const k = kata.toLowerCase(); if (!engine) call('words', { words: [...dict] }).catch(() => {}); for (const p of paras.values()) if (p.issues?.some(i => i.word && low(i, p) === k) || !ada && p.teks.toLowerCase().includes(k)) recheck(p); draw(); },
   keadaan(m) { const other = state !== m.keadaan; state = m.keadaan; changed = m.berubah; if (other) { say = ''; draw(); } else show(); },
@@ -53,7 +53,7 @@ host?.addEventListener('message', e => { const m = e.data; if (m && Object.hasOw
 // What was found stays in place while the paragraph is checked again; what the change touched goes.
 function shift(p, now) {
   const old = p.teks; let a = 0, b = 0; while (a < old.length && a < now.length && old[a] === now[a]) a++; while (b < old.length - a && b < now.length - a && old[old.length - 1 - b] === now[now.length - 1 - b]) b++;
-  const end = old.length - b, d = now.length - old.length, move = L => L && L.filter(i => i.b < a || i.a > end || i.b === a && i.a < a && false).map(i => i.a > end ? { ...i, a: i.a + d, b: i.b + d } : i);
+  const end = old.length - b, d = now.length - old.length, move = L => L && L.filter(i => { if (i.b < a) return true; if (i.a <= end) { i.a = i.b = -1; return false; } i.a += d; i.b += d; return true; });        // in place: the cards and the selection hold the same objects
   p.issues = move(p.issues); p.extra = move(p.extra);
 }
 function recheck(p) { p.fresh = false; if (!queue.includes(p.id)) queue.push(p.id); docWait = Date.now() + 2000; pump(); }
@@ -61,8 +61,8 @@ const busyNow = () => run != null && (!ended || !checkedAt && ended.lengkap);
 
 async function check() {
   if (engine === 'memuat') { wantCheck = true; show(); return; } if (engine === 'mati') { fails = Math.min(fails, 2); wantCheck = true; return boot(); }
-  if (busyNow() && run != null) send({ jenis: 'batal', run }); say = ''; asked = askNo + 1; asking = true; show();
-  const mineNo = asked, a = await ask('periksa'); if (asked !== mineNo) return; asking = false; if (a?.jenis === 'mulai') return;
+  if (busyNow() && run != null) send({ jenis: 'batal', run }); say = ''; asked = askNo + 1; show();
+  const mineNo = asked, a = await ask('periksa'); if (asked !== mineNo) return; if (a?.jenis === 'mulai') return;
   if (!a) { say = t('belumJawab'); show(); return; }                  // a "mulai" that comes later is still taken, unless the author tries again
   asked = null; if (a.alasan !== 'run-lama') { state = ['sibuk', 'tanpa-dokumen', 'terproteksi'].includes(a.alasan) ? a.alasan : state; say = t(a.alasan); } show();
 }
@@ -105,10 +105,11 @@ function card(x) {
   e.role = 'group'; e.ariaLabel = `${t(i.cat)}: ${text(i, p)}. ${t('penanda')}`;
   e.addEventListener('keydown', ev => { if (ev.target !== e && ev.key !== 'Escape') return; if (ev.key === 'Enter') { ev.preventDefault(); same(sel, e.at) ? toWord() : pick(e.at); } else if (ev.key === 'Escape') toWord(); }); return e;
 }
-// Cards that look the same stay the same elements: a click that began on one arrives, and a screen reader is not sent back to it.
+// A card for the same place that looks the same stays the same element: a click that began on one arrives, and a screen reader is not sent back to it.
+const spot = ({ i, p }) => p.id + '|' + i.a + '|' + i.rule;
 function cards(box, L, most, more) {
-  const old = new Map(); for (const e of box.querySelectorAll(':scope > .it')) (old.get(e.face) || old.set(e.face, []).get(e.face)).push(e);
-  const now = L.slice(0, most).map(x => { const f = face(x), e = old.get(f)?.shift() || card(x); e.face = f; e.at = x; e.classList.toggle('on', !!same(sel, x)); return e; });
+  const old = new Map(); for (const e of box.querySelectorAll(':scope > .it')) (old.get(spot(e.at)) || old.set(spot(e.at), []).get(spot(e.at))).push(e);
+  const now = L.slice(0, most).map(x => { const f = face(x), S = old.get(spot(x)), n = S ? S.findIndex(e => e.face === f) : -1, e = n < 0 ? card(x) : S.splice(n, 1)[0]; e.face = f; e.at = x; e.classList.toggle('on', !!same(sel, x)); return e; });
   for (const L of old.values()) for (const e of L) e.remove();
   let next = box.firstChild; for (const e of now) if (e === next) next = e.nextSibling; else box.insertBefore(e, next);
   let M = box.querySelector(':scope > button'); if (L.length <= most) { M?.remove(); return; }
@@ -121,7 +122,7 @@ function group(box, shows, make, other) {
 }
 const toWord = () => ask('keWord'), tell = async q => { const a = await q; say = a ? a.berhasil ? '' : a.alasan === 'run-lama' ? '' : t(a.alasan) : t('belumJawab'); show(); return a; };
 // The list is drawn anew after every change; the focus stays on the same suggestion, or goes to the one that takes its place.
-function keep(f) { const L = [...document.querySelectorAll('.it')], at = document.activeElement?.closest?.('.it'), n = L.indexOf(at), was = at?.at, inner = at && document.activeElement !== at ? [...at.querySelectorAll('button')].indexOf(document.activeElement) : -1; f(); if (n < 0 || at.isConnected) return; const N = [...document.querySelectorAll('.it')], e = N.find(x => same(x.at, was)), g = e || N[Math.min(n, N.length - 1)]; (e && inner >= 0 && e.querySelectorAll('button')[inner] || g || main()).focus({ preventScroll: !!e }); }
+function keep(f) { const L = [...document.querySelectorAll('.it')], at = document.activeElement?.closest?.('.it'), n = L.indexOf(at), was = at?.at, inner = at && document.activeElement !== at ? [...at.querySelectorAll('button')].indexOf(document.activeElement) : -1; f(); if (n < 0 || at.contains(document.activeElement)) return; const N = [...document.querySelectorAll('.it')], e = N.find(x => same(x.at, was)), g = e || N[Math.min(n, N.length - 1)]; (e && inner >= 0 && e.querySelectorAll('button')[inner] || g || main()).focus({ preventScroll: !!e }); }
 async function pick(x) { sel = x; draw(); const { i, p } = x; await tell(ask('pilih', { run, id: p.id, hash: p.hash, awal: i.a, akhir: i.b })); }
 async function replace(x, f) {
   const { i, p } = x, r = run; if (x.wait || p.wait) return; p.wait = true; const old = text(i, p), was = p.teks, want = p.want = was.slice(0, i.a) + f + was.slice(i.b); say = '';
@@ -155,8 +156,12 @@ function labels() {
   group($('rules'), [set.bahasaPanel, set.aturanDiabaikan], () => (set.aturanDiabaikan.length ? set.aturanDiabaikan.map(r => el('li', {}, el('span', {}, r), button(t('pulihkan'), () => tell(ask('pulihkanAturan', { aturan: r }))))) : [el('li', {}, t('kosong'))]), () => $('set').firstElementChild); words();
 }
 function words() { const q = $('find').value.toLowerCase(), L = [...dict].filter(w => w.toLowerCase().includes(q)).slice(0, 50); group($('words'), [set.bahasaPanel, L], () => (L.length ? L.map(w => el('li', {}, el('span', {}, w), button(t('keluarkan'), () => tell(ask('hapusKata', { kata: w }))))) : [el('li', {}, t('kosong'))]), () => $('set').firstElementChild); $('find').hidden = dict.size < 10; }
-const change = (id, kunci) => { $(id).onchange = async e => { mine = kunci !== 'bahasaPanel' && (run != null || asking); const a = await tell(ask('ubahSetelan', { kunci, nilai: e.target.value })); if (!a?.berhasil) { mine = false; labels(); } }; };
+const change = (id, kunci) => { $(id).onchange = async e => { mine = kunci !== 'bahasaPanel' && (run != null || asked != null); const a = await tell(ask('ubahSetelan', { kunci, nilai: e.target.value })); if (!a?.berhasil) { mine = false; labels(); } }; };
 change('field', 'bidang'); change('variety', 'ragam'); change('lang', 'bahasaPanel'); $('style').onchange = e => { style = e.target.checked; draw(); }; $('find').oninput = words; $('spell').addEventListener('toggle', () => draw()); $('set').addEventListener('toggle', words);
-$('go').onclick = check; $('stop').onclick = () => { send({ jenis: 'batal', run }); queue = []; ended = { ...ended, lengkap: false }; draw(); $('go').focus(); };
+let begun = 0; $('go').onclick = () => { begun = Date.now(); check(); };
+$('stop').onclick = () => { if (Date.now() - begun < 500) return;        // the second half of a double click on Check
+  send({ jenis: 'batal', run }); asked = null; wantCheck = false; queue = []; ended = { ...ended, lengkap: false }; draw(); $('go').focus(); };
+// A key that is held down presses once.
+document.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest?.('button, .it')) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest?.('.it')) toWord(); });
 labels(); draw(); boot(); send({ jenis: 'siap' });

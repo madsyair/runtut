@@ -17,6 +17,16 @@ if exist "%LOCALAPPDATA%\Runtut\log.txt" type "%LOCALAPPDATA%\Runtut\log.txt"
 rem installed again over itself
 start /wait Setup.exe /S
 echo installer again: %errorlevel%
+rem while a Word is open nothing may be taken away
+mkdir word
+copy %WINDIR%\System32\PING.EXE word\WINWORD.EXE > nul
+start "" /b word\WINWORD.EXE -n 30 127.0.0.1 > nul
+ping -n 3 127.0.0.1 > nul
+start /wait "" "%F%\Uninstall.exe" /S
+ping -n 6 127.0.0.1 > nul
+if exist "%F%\Runtut.AddIn.dll" (echo an open Word stops the removal) else echo FAILED removed under an open Word
+reg query HKCU\Software\Microsoft\Office\Word\Addins\Runtut.AddIn > nul 2>&1 || echo FAILED not registered any more
+taskkill /f /im WINWORD.EXE > nul
 start /wait "" "%F%\Uninstall.exe" /S
 ping -n 8 127.0.0.1 > nul
 reg query HKCU\Software\Microsoft\Office\Word\Addins\Runtut.AddIn > nul 2>&1 && echo FAILED still registered

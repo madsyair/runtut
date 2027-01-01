@@ -100,11 +100,15 @@ Section -Register
 SectionEnd
 
 Section Uninstall
-  ${IfNot} ${Silent}
-    ExecWait '"$INSTDIR\Runtut.exe" /close' $0 ; an open Word holds on to these files
-    ${If} $0 = 1
-      Abort
-    ${EndIf}
+  ; an open Word holds on to these files
+  ${If} ${Silent}
+    ExecWait '"$INSTDIR\Runtut.exe" /open' $0
+  ${Else}
+    ExecWait '"$INSTDIR\Runtut.exe" /close' $0
+  ${EndIf}
+  ${If} $0 = 1
+    SetErrorLevel 1
+    Abort
   ${EndIf}
   ExecWait '"$INSTDIR\Runtut.exe" /uninstall'
   Sleep 500
@@ -116,7 +120,16 @@ Section Uninstall
   Delete "$INSTDIR\Microsoft.Web.WebView2.WinForms.dll"
   Delete "$INSTDIR\WebView2-LICENSE.txt"
   RMDir /r "$INSTDIR\runtimes"
-  RMDir /r "$LOCALAPPDATA\Runtut"
+  ; the browser of the pane ends some seconds after Word
+  StrCpy $1 0
+  ${Do}
+    RMDir /r "$LOCALAPPDATA\Runtut"
+    ${IfNot} ${FileExists} "$LOCALAPPDATA\Runtut\*.*"
+      ${ExitDo}
+    ${EndIf}
+    Sleep 500
+    IntOp $1 $1 + 1
+  ${LoopUntil} $1 = 20
   Delete "$INSTDIR\icon.ico"
   Delete "$INSTDIR\LICENSE.txt"
   Delete "$INSTDIR\THIRD-PARTY.txt"

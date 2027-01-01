@@ -49,7 +49,7 @@ node libreoffice/build.mjs <folder with the unpacked Node.js v26.15.1 downloads>
 
 Install the `.oxt` from `dist/libreoffice/` with *Tools > Extensions* and restart LibreOffice. The Runtut menu checks the whole document, marks text as English, and shows the status and settings. Only the Linux x64 package has been tested (LibreOffice 24.2); the Windows and macOS packages have never been run.
 
-**Word for Windows** (`word/`, a COM add-in with a pane, for Word 2019 and Microsoft 365): `node word/build.mjs --paket` writes the installer to `word/dist/`; it needs the .NET SDK and NSIS, on Windows or Linux. The add-in reads the document through Word, checks it in the pane, and changes only the letters of a suggestion that you choose, in one step for Undo. The installer, the registration, the pane and the removal were tested on Windows (Intel/AMD and ARM) with a stand-in for Word (`.github/workflows/word.yml`). It has never been run in the real Word. The installer is not signed, so Windows shows a warning.
+**Word for Windows** (`word/`, a COM add-in with a pane, for Word 2019 and Microsoft 365): `node word/build.mjs --paket` writes the installer to `word/dist/`; it needs the .NET SDK and NSIS, on Windows or Linux. The add-in reads the document through Word, checks it in the pane, and changes only the letters of a suggestion that you choose, in one step for Undo. The installer, the registration, the pane and the removal were tested on Windows (Intel/AMD and ARM) with a stand-in for Word (`.github/workflows/word.yml`). It has **never been run in the real Word**. Word for the Mac and Word on the web are not supported: their add-ins need a web server. The installer is not signed, so Windows shows a warning.
 
 ## Tests
 

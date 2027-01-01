@@ -48,8 +48,8 @@ static partial class Program
                 continue;
             }
             // It may also be another program's Word, so it is not ended without a question.
-            if (!Ask("Word is still running in the background, without a window. Until it ends, it will not notice Runtut. End it now?\n\nChoose No if another program is working with Word at this moment.",
-                "Word masih berjalan di latar belakang, tanpa jendela. Selama belum berhenti, Word tidak akan mengenali Runtut. Hentikan sekarang?\n\nPilih No/Tidak jika ada program lain yang sedang memakai Word.", 0x44)) return false;
+            if (!Ask("Word is still running in the background, without a window. Until it ends, this change does not take effect. End it now?\n\nChoose No if another program is working with Word at this moment.",
+                "Word masih berjalan di latar belakang, tanpa jendela. Selama belum berhenti, perubahan ini belum berlaku. Hentikan sekarang?\n\nPilih No/Tidak jika ada program lain yang sedang memakai Word.", 0x44)) return false;
             foreach (var p in running.Where(p => !HasWindow(p)))
                 try { p.Kill(); p.WaitForExit(5000); }
                 catch (Exception e) when (e is Win32Exception || e is InvalidOperationException) { }

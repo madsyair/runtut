@@ -26,7 +26,7 @@ namespace Runtut
 
     public class Naskah
     {
-        const int LongText = 10000, ManyRevisions = 200, ManyPieces = 300, Room = 400000;
+        const int LongText = 10000, ManyRevisions = 200, ManyPieces = 300, ManyWide = 50, Room = 400000;
         const int DeletedText = 2, Inserted = 1, MovedFrom = 14, MovedTo = 15;
         readonly dynamic doc;
         bool fields, revisions, controls, equations, pictures;
@@ -48,16 +48,18 @@ namespace Runtut
         }
 
         /// <summary>A table of contents, an index or a list of references is one field over many paragraphs; Word writes it anew,
-        /// so what is changed inside would be lost.</summary>
-        public void LookWide()
+        /// so what is changed inside would be lost.  Step by step: a document can hold thousands of fields.</summary>
+        public IEnumerable<bool> LookWide()
         {
             wide.Clear();
-            if (!fields) return;
+            if (!fields) yield break;
             foreach (dynamic s in Stories())
                 foreach (dynamic f in s.Fields)
                 {
+                    yield return true;
+                    if (wide.Count >= ManyWide) yield break;        // each is asked for at every paragraph
                     int type = (int)f.Type;
-                    if (type == 13 || type == 8 || type == 73 || type == 97 || type == 81 && IsBibliography(((string)f.Code.Text) ?? "")) { dynamic r = ResultOf(f); if (r != null) wide.Add(r); }
+                    if (type == 13 || type == 8 || type == 73 || type == 97 || type == 81 && IsBibliography(((string)f.Code.Text) ?? "")) { dynamic r = ResultOf(f); if (r != null && (int)r.Paragraphs.Count > 1) wide.Add(r); }
                 }
         }
 
@@ -158,7 +160,10 @@ namespace Runtut
 
             if (equations && (int)r.OMaths.Count > ManyPieces || pictures && (int)r.InlineShapes.Count > ManyPieces || controls && (int)r.ContentControls.Count > ManyPieces || fields && (int)r.Fields.Count > ManyPieces) { p.Skip = "rumit"; p.From = p.To = new int[0]; p.Lock = new byte[0]; return; }
             foreach (dynamic w in wide)
-                if ((int)w.Start <= start && (int)w.End >= end && (int)w.StoryType == (int)r.StoryType) for (int i = 0; i < size; i++) locked[i] = 1;
+            {
+                int from = Math.Max((int)w.Start, start), to = Math.Min((int)w.End, end);
+                if (to > from && (int)w.StoryType == (int)r.StoryType) for (int i = from; i < to; i++) locked[i - start] = 1;
+            }
             if (equations && (int)r.OMaths.Count > 0) foreach (dynamic o in r.OMaths) piece((int)o.Range.Start, (int)o.Range.End, "\ufffc");
             if (pictures && (int)r.InlineShapes.Count > 0) foreach (dynamic s in r.InlineShapes) piece((int)s.Range.Start, (int)s.Range.End, "\ufffc");
             if (controls && (int)r.ContentControls.Count > 0)
@@ -335,13 +340,18 @@ namespace Runtut
             record.StartCustomRecord("Runtut");
             try
             {
-                options.SmartCutPaste = false;        // else Word also takes the space beside what is deleted
+                if (smart) options.SmartCutPaste = false;        // else Word also takes the space beside what is deleted
                 if (side > 0) range.InsertAfter(now);
                 else if (side < 0) range.InsertBefore(now);
                 else range.Text = now;
             }
             catch (Exception e) when (e is COMException || e is UnauthorizedAccessException || e is ArgumentException || e is NotImplementedException) { }      // what the paragraph holds now decides
-            finally { options.SmartCutPaste = smart; record.EndCustomRecord(); }
+            finally
+            {
+                try { if (smart) options.SmartCutPaste = true; }
+                catch (Exception) { }        // the change itself is done
+                finally { record.EndCustomRecord(); }
+            }
             if (!Refresh(p)) throw new Tolak("berubah");
             if (p.Text == wanted) return;
             throw new Tolak(p.Hash == hash ? "gagal" : "berubah");

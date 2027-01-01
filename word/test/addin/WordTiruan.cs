@@ -12,7 +12,7 @@ public class Cell { public char C; public bool Hidden, Silent; public int Lang =
 public class Mark { public string Kind, Tag; public int A, B, R; public bool Lock; }
 public class Fmt { public bool IncludeFieldCodes = true, IncludeHiddenText = true; }
 public class Few<T> : IEnumerable { public List<T> L; public int Count { get { return L.Count; } } public T First { get { return L[0]; } } public IEnumerator GetEnumerator() { return L.GetEnumerator(); } }
-public class FField { public int Type; public FRange Code; public Func<FRange> Get; public FRange Result { get { return Get(); } } }
+public class FField { public int Type; public Func<FRange> At; public FRange Code { get { return At(); } } public Func<FRange> Get; public FRange Result { get { return Get(); } } }
 public class FHas { public FRange Range; }
 public class FRev { public int Type; public FRange Range; }
 public class FCtl { public FRange Range; public int Type; public bool LockContents; public string Tag; }
@@ -24,7 +24,7 @@ public class FPara
 }
 public class FRange
 {
-    public FDoc D; int a, b;
+    public FDoc D; int a, b; public bool Code;
     public FRange(FDoc d, int a, int b) { D = d; this.a = a; this.b = b; d.Live.Add(new WeakReference(this)); d.Calls++; }
     public int Start { get { D.Busy(); return a; } set { a = value; } }
     public int End { get { return b; } set { b = value; } }
@@ -36,14 +36,14 @@ public class FRange
     public bool Information(int what) { return false; }
     public string Text
     {
-        get { D.Calls++; D.Busy(); return a == b ? null : new string(D.X.Skip(a).Take(b - a).Where(c => !c.Silent && !(c.Hidden && !TextRetrievalMode.IncludeHiddenText)).Select(c => c.C).ToArray()); }
+        get { D.Calls++; D.Busy(); return a == b ? null : new string(D.X.Skip(a).Take(b - a).Where(c => (Code || !c.Silent) && !(c.Hidden && !TextRetrievalMode.IncludeHiddenText)).Select(c => c.C).ToArray()); }
         set { D.Edit(a, b, value); }
     }
     public void InsertAfter(string t) { D.Edit(b, b, t); }
     public void InsertBefore(string t) { D.Edit(a, a, t); }
     public void Select() { D.Selected = new[] { a, b }; }
     IEnumerable<Mark> In(string k) { return D.Marks.Where(m => m.Kind == k && m.A < Math.Max(b, a + 1) && m.B > a); }
-    public Few<FField> Fields { get { return new Few<FField> { L = In("f").Select(m => new FField { Type = D.All.Substring(m.A + 1, 3) == "TOC" ? 13 : D.All.Substring(m.A + 1, 5) == "ADDIN" ? 81 : 3, Code = new FRange(D, m.A + 1, m.R), Get = () => { if (m.R + 1 == m.B) throw new COMException("no result"); return new FRange(D, m.R + 1, m.B - 1); } }).ToList() }; } }
+    public Few<FField> Fields { get { return new Few<FField> { L = In("f").Where(m => m.A >= a).Select(m => new FField { Type = D.All.Substring(m.A + 1, 3) == "TOC" ? 13 : D.All.Substring(m.A + 1, 5) == "ADDIN" ? 81 : 3, At = () => new FRange(D, m.A + 1, m.R) { Code = true }, Get = () => { if (m.R + 1 == m.B) throw new COMException("no result"); return new FRange(D, m.R + 1, m.B - 1); } }).ToList() }; } }
     public Few<FHas> OMaths { get { return new Few<FHas> { L = In("m").Select(m => new FHas { Range = new FRange(D, m.A, m.B) }).ToList() }; } }
     public Few<FHas> InlineShapes { get { return new Few<FHas> { L = In("p").Select(m => new FHas { Range = new FRange(D, m.A, m.B) }).ToList() }; } }
     public Few<FRev> Revisions { get { return new Few<FRev> { L = In("d").Concat(In("i")).OrderBy(m => m.A).Select(m => new FRev { Type = m.Kind == "d" ? 2 : 1, Range = new FRange(D, m.A, m.B) }).ToList() }; } }
@@ -124,5 +124,5 @@ public class FDoc
     public string All { get { return new string(X.Select(c => c.C).ToArray()); } }
 }
 public class FWindow { public FDoc D; public bool Closed; public int Activated, Scrolled; public FDoc Document { get { if (Closed) throw new COMException("closed", unchecked((int)0x800A1066)); return D; } } public void Activate() { Activated++; } public void ScrollIntoView(FRange r) { Scrolled++; } }
-public class FOptions { public bool SmartCutPaste = true; }
+public class FOptions { bool smart = true; public int Refuse = 99; public bool SmartCutPaste { get { return smart; } set { if (--Refuse < 0) throw new COMException("no"); smart = value; } } }
 public class FWord { public FOptions Options = new FOptions(); public FUndo UndoRecord; public FNone ProtectedViewWindows = new FNone(); public FHas Selection = new FHas(); }

@@ -77,7 +77,7 @@ namespace Runtut
                 // Without this the rest would go on in another thread than Word's.
                 if (!(SynchronizationContext.Current is WindowsFormsSynchronizationContext))
                     SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
-                Controls.Clear();
+                Empty();
                 view = new WebView2 { Dock = DockStyle.Fill };
                 Controls.Add(view);
                 FindLoader();
@@ -163,10 +163,19 @@ namespace Runtut
 
         static bool Ours(string address) { return address.StartsWith("https://" + Address + "/", StringComparison.Ordinal); }
 
+        /// <summary>A control that is only taken out would keep its browser.</summary>
+        void Empty()
+        {
+            var old = new Control[Controls.Count];
+            Controls.CopyTo(old, 0);
+            Controls.Clear();
+            foreach (var c in old) Log.Try("browser", c.Dispose);
+        }
+
         void Apologise(string text, string link)
         {
             view = null;
-            Controls.Clear();
+            Empty();
             var label = new LinkLabel { Dock = DockStyle.Fill, Padding = new Padding(16), Font = new Font("Segoe UI", 10), LinkArea = new LinkArea(0, 0) };
             label.Text = link == null ? text : text + "\n\n" + link;
             if (link != null)
@@ -177,6 +186,11 @@ namespace Runtut
             Controls.Add(label);
         }
 
-        void Post(object message) { if (view != null && view.CoreWebView2 != null) view.CoreWebView2.PostWebMessageAsJson(json.Serialize(message)); }
+        /// <summary>The browser can end at any moment; its event comes later than the error here.</summary>
+        void Post(object message)
+        {
+            try { if (view != null && view.CoreWebView2 != null) view.CoreWebView2.PostWebMessageAsJson(json.Serialize(message)); }
+            catch (Exception e) when (e is InvalidOperationException || e is COMException) { Log.Write("message: " + e.GetType().Name); }
+        }
     }
 }

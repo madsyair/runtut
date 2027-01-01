@@ -139,7 +139,9 @@ static class Uji
         }
         { // a list of references: one field over many paragraphs
             var s = new Sesi("The datas is here.¶[f:ADDIN ZOTERO_BIBL x|Lee, A. (2019). The datas of one.¶Smith, B. (2020). The datas of two.¶Wu, C. (2021). The datas of three.]¶The end.").Check(); int k = s.Of("paragraf").FindIndex(m => ((string)m["teks"]).StartsWith("Smith"));
-            Ok(k > 0 && s.Change(k, "datas", "data") == "field", "a paragraph in the middle of it is not changed"); Ok(s.Change(0, "datas", "data") == "ok" && s.Word.Options.SmartCutPaste, "outside it is; Word's option is put back");
+            Ok(k > 0 && s.Change(k - 1, "datas", "data") == "field" && s.Change(k, "datas", "data") == "field" && s.Change(k + 1, "datas", "data") == "field", "its first, middle and last paragraph are not changed: " + string.Join(" ", new[] { k - 1, k, k + 1 }.Select(x => s.Change(x, "datas", "data")))); Ok(s.Change(0, "datas", "data") == "ok" && s.Word.Options.SmartCutPaste, "outside it is; Word's option is put back");
+            s = new Sesi("The datas is here."); s.Check(); s.Word.Options.Refuse = 1; Ok(s.Change(0, "datas", "data") == "ok" && s.Of("berubah").Count == 1, "Word refuses its option back: the change is still told");
+            s = new Sesi(string.Concat(Enumerable.Repeat("[f:REF x|3] ", 4000)) + "here."); s.Hello(); int calls = s.D.Calls; s.Ask("periksa"); Ok(s.D.Calls - calls < 300, "thousands of fields are not read at once: " + (s.D.Calls - calls));
             var t = new Sesi("Many " + string.Concat(Enumerable.Repeat("[m:x] and ", 301)) + "here.¶Fine.").Check(); Ok(t.Of("paragraf").Count == 1 && (int)((Dictionary<string, object>)t.Of("selesai")[0]["dilewati"])["rumit"] == 1, "a paragraph with very many equations is left out");
         }
         foreach (var odd in new Exception[] { new UnauthorizedAccessException(), new ArgumentException(), new NotImplementedException(), new System.Reflection.TargetInvocationException(null) })

@@ -29,7 +29,7 @@ jobs:
           Copy-Item -Recurse word/test/windows/bin/Release/net48 $there/host
           word/test/windows/as-user.ps1 $there run.cmd 600; if ($LASTEXITCODE) { exit 1 }
           $r = Get-Content $there/result.txt -Raw
-          if ($r -match 'FAILED|Exception' -or $r -notmatch 'all right' -or ([regex]::Matches($r, 'it is Runtut\.Pane').Count -ne 2) -or $r -notmatch 'nothing left') { exit 1 }
+          if ($r -match 'FAILED|Exception' -or $r -notmatch 'all right' -or ([regex]::Matches($r, 'it is Runtut\.Pane').Count -ne 2) -or $r -notmatch 'stops the removal' -or $r -notmatch 'nothing left') { exit 1 }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'pictures ${{ matrix.os }}', path: 'C:\runtut-test\out' }
